@@ -146,9 +146,10 @@ def main():
 
 if __name__ == "__main__":
     main()
-    try:                                                   # the supervisor also keeps the experiments moving (innovate.py), not just watching
-        import innovate
-        sys.argv = [sys.argv[0]]
-        innovate.main()
-    except Exception as e:
-        print("innovator failed:", e)
+    if os.environ.get("INNOVATE") == "1":                  # OFF since 2026-11-28 (Kylar's cleanup): it kept inventing v_x experiments that all lost. Set INNOVATE=1 to turn back on.
+        try:
+            import innovate
+            sys.argv = [sys.argv[0]]
+            innovate.main()
+        except Exception as e:
+            print("innovator failed:", e)

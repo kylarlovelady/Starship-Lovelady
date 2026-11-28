@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-11-28 08:10 Kalshi cleanup: 7 practice wallets left, innovator off, new flip forward test
+- markets/sim.py: only v_mult25, v_edge10_s100, v_edge10_s100_dd, v_hold_s100, v_take25, v_take25_flip (new), v_snipe keep trading; 38 other variants moved to VARIANTS_RETIRED (code kept). Auto-invented v_x experiments no longer load (variants.json untouched; INNOVATE=1 turns back on); supervisor.py no longer runs innovate.py. collector.py marker v10.4 so the Pi restarts. Results and verdict: memory/kalshi-retired.md. Queue 129 checks it after the restart (memory/inbox/kalshi-cleanup-check.md). Live stays OFF. Status: pushed, waiting for the Pi.
+
 ## 2026-11-28 07:30 Kalshi cleanup step 1: leaderboard + flip test (queue 128, waiting on Pi)
 - New markets/leaderboard.py (ranking of every practice strategy, flip test, where losers lose by side and entry price). Queue 128 runs it read-only on the Pi: memory/inbox/kalshi-leaderboard.md. Next: retire the losers/duplicates from sim.py (kept in memory/kalshi-retired.md with their results, data files untouched), test the best flip candidates forward on unseen rounds only.
 

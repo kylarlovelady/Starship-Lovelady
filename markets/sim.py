@@ -79,6 +79,7 @@ VARIANTS = {
     "v_late": ("Reaction test: wait 5 minutes before the first bet", "distance", {"ENTRY_AFTER": 300}),
     # TAKE-PROFIT EARLY (Kylar, 2026-11-07 10:20): bet early, sell everything the moment the bet is up X% after fees, otherwise hold to the end. No loss-cutting, no odds-selling.
     "v_take25": ("Reaction test: bet early, sell at +25% (Kylar's idea), else hold", "distance", {"TAKE_PCT": 0.25, "STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "MIN_PROFIT_USD": 0.25}),
+    "v_take25_flip": ("Forward test (2026-11-28): the OPPOSITE side of v_take25 (same early bet, sell at +25%, else hold). Leaderboard flip test looked good but was biased, so this tests it on unseen rounds", "distance", {"FLIP": 1, "TAKE_PCT": 0.25, "STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "MIN_PROFIT_USD": 0.25}),
     "v_take15": ("Reaction test: bet early, sell at +15%, else hold", "distance", {"TAKE_PCT": 0.15, "STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "MIN_PROFIT_USD": 0.25}),
     "v_take40": ("Reaction test: bet early, sell at +40%, else hold", "distance", {"TAKE_PCT": 0.40, "STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "MIN_PROFIT_USD": 0.25}),
     "v_take5": ("Reaction test: bet early, sell at +5%, else hold", "distance", {"TAKE_PCT": 0.05, "STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "MIN_PROFIT_USD": 0.25}),
@@ -119,8 +120,13 @@ VARIANTS = {
     "v_snipe": ("Reaction test: SNIPE one late favourite buy (last 2 min, up to 97\u00a2), hold to the end", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "ENTRY_AFTER": 780, "MAX_TRADES": 1, "ENTRY_MAX": 0.97, "MAX_PRICE": 0.97}),
     # SNIPING ALL-IN (Kylar, 2026-11-05 19:41): the whole $1,000 wallet on the favourite in the last ~15 s of every round, hold to the end. Practice only. Whatever the book cannot fill stays in cash.
 }
+# CLEANUP (Kylar 2026-11-28): weeks of tests, almost all lost after fees (see memory/kalshi-retired.md). Only this short list keeps trading.
+# Everything else stays defined in VARIANTS_RETIRED (nothing deleted) and its history stays in trades.jsonl. To bring one back, add its key here.
+KEEP_VARIANTS = {"v_mult25", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_take25_flip", "v_snipe"}
+VARIANTS_RETIRED = {k: v for k, v in VARIANTS.items() if k not in KEEP_VARIANTS}
+VARIANTS = {k: v for k, v in VARIANTS.items() if k in KEEP_VARIANTS}
 STRATS.update({k: v[0] for k, v in VARIANTS.items()})
-_STATIC_V = set(VARIANTS)
+_STATIC_V = set(VARIANTS) | set(VARIANTS_RETIRED)
 _DYN = {"mt": None, "keys": set()}
 _OV_OK = {"STOP_ON": (0, 1), "STOP_PCT": (0.1, 0.9), "STOP_SMALL": (0, 100), "EXIT_ON": (0, 1), "EXIT_P": (3, 80), "EXIT_D": (2, 40), "MAX_TRADES": (1, 12),
           "STAGE_GAP": (5, 300), "ODDS_SELL": (0, 1), "ODDS_MARGIN": (0.0, 0.2), "ENTRY_AFTER": (0, 600), "FLIP": (0, 1), "TAKE_PCT": (0.0, 2.0), "FLAT_BET": (0.0, 1000.0), "MIN_PROFIT_USD": (0.0, 10.0)}
@@ -138,7 +144,7 @@ def load_dynamic(DIR):
         return
     _DYN["mt"] = mt
     try:
-        raw = json.load(open(p)) if mt else {}
+        raw = json.load(open(p)) if (mt and os.environ.get("INNOVATE") == "1") else {}   # auto-invented v_x experiments are OFF since 2026-11-28 (file kept; INNOVATE=1 turns them back on)
     except (OSError, ValueError):
         raw = {}
     new = {}

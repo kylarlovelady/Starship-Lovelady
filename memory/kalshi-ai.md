@@ -190,3 +190,6 @@ Updated 2026-11-04. Details and code: markets/PLAN.md. Imported from Hub Notes.
 
 - Verified 2026-11-09 20:32 (queue 109): agent active after the v9.9 restart; both new wallets (v_hold_s250_cheap100, v_hold_s250_agree) placed their first buys at 21:45 local-round and the BUY log now records book depth (sz, 75 buys so far). Code check: sim.py caps every buy at the contracts on offer at the best price (avail * px), so the $5 rounds are thin-book rounds (about 8-10 contracts), confirmed. Judge the forward tests after about 100 rounds (about 1.5 days) against v_hold_s250 on the same rounds. Decide the live stake from the account size, not from the $500 test.
 
+
+## 2026-11-28 CLEANUP (Kylar: "get rid of stuff we dont need")
+Leaderboard of all 91 practice strategies: nearly everything loses after fees; only the edge10 pair is positive overall and both lost in their second half. Flipping hold strategies also loses (no free opposite). The big flip gains on take-profit strategies are selection-biased (only rounds where the original never sold), so the honest test is the forward wallet v_take25_flip. 7 wallets kept; the rest and the auto v_x experiments retired with results in memory/kalshi-retired.md. Innovator OFF (INNOVATE=1 to re-enable).
