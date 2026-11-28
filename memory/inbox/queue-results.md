@@ -1,6 +1,4 @@
-9:45  UP     10 @ 51c  stake      5  result UP       +4.72  total  +5385.24
-
-RUNNING TOTAL every 10 rounds: -502, +970, -1256, +63, +629, +517, +1303, +1506, -344, +1132, +1947, +5603, +4280, +1293, +2535, +5245, +6723, +4854
+4, +1132, +1947, +5603, +4280, +1293, +2535, +5245, +6723, +4854
 
 ---- v_hold_s100 (same entries, 1/5 the size) ----
 WALLET CURVE v_hold_s100 (pretend money, after fees): 186 settled rounds, Sat 07 10:30 to Mon 09 19:45, 1 unsettled skipped
@@ -516,5 +514,11 @@ agent: active; repo: 8afb9cf Queue 127: check v_mult25
 live flags: {"active": true, "id": 1794764597, "strategy": "auto", "start": 1000.0}
 v_mult25 rows: 0
 ```
+(exit 0)
+```
+
+## 2026-11-28 07:10:02 tasks/queue/128-kalshi-leaderboard.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/kalshi-leaderboard.md (165 lines)
 (exit 0)
 ```
