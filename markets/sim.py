@@ -103,6 +103,9 @@ VARIANTS = {
     "v_hold_s500": ("Size test: hold to the end, $500 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 500.0, "FLAT_BET": 500.0}),
     # FORWARD TESTS (Kylar's go 2026-11-09 20:22): same distance entries and $250 stake as v_hold_s250, one change each; judge only on rounds after this date.
     "v_mult25": ("Kylar's strategy (2026-11-28): 1 minute in, bet 25% of the whole wallet on the side with the biggest multiplier (the cheaper side), sell everything at +25%, otherwise hold to the end; no new bet after 6 minutes; one bet per round", "distance", {"MULT_SIDE": 1, "PCT_BET": 0.25, "ENTRY_AFTER": 60, "ENTRY_UNTIL": 360, "TAKE_PCT": 0.25, "STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "MIN_PROFIT_USD": 0.25, "CAP": 1.0e9, "ENTRY_MIN": 0.03}),
+    "v_mult25_stop40": ("Kylar's strategy plus a loss cut (2026-11-28): same as v_mult25 but sells the bet if it is down 40%", "distance", {'MULT_SIDE': 1, 'PCT_BET': 0.25, 'ENTRY_AFTER': 60, 'ENTRY_UNTIL': 360, 'TAKE_PCT': 0.25, 'STOP_ON': 1, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'MIN_PROFIT_USD': 0.25, 'CAP': 1000000000.0, 'ENTRY_MIN': 0.03, 'STOP_PCT': 0.4, 'STOP_SMALL': 0}),
+    "v_mult40": ("Kylar's strategy with a bigger target (2026-11-28): same as v_mult25 but sells at +40% profit", "distance", {'MULT_SIDE': 1, 'PCT_BET': 0.25, 'ENTRY_AFTER': 60, 'ENTRY_UNTIL': 360, 'TAKE_PCT': 0.4, 'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'MIN_PROFIT_USD': 0.25, 'CAP': 1000000000.0, 'ENTRY_MIN': 0.03}),
+    "v_mult40_stop40": ("Kylar's strategy, sell at +40% and cut a loss at -40% (2026-11-28)", "distance", {'MULT_SIDE': 1, 'PCT_BET': 0.25, 'ENTRY_AFTER': 60, 'ENTRY_UNTIL': 360, 'TAKE_PCT': 0.4, 'STOP_ON': 1, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'MIN_PROFIT_USD': 0.25, 'CAP': 1000000000.0, 'ENTRY_MIN': 0.03, 'STOP_PCT': 0.4, 'STOP_SMALL': 0}),
     "v_hold_s250_wild": ("Forward test (2026-11-16): hold to the end, $250 per round, but only $25 when Bitcoin moved 3%+ in the last 6 hours (wild days lose most)", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 250.0, "FLAT_BET": 250.0, "WILD_CAP": 25.0, "WILD_RANGE": 3.0}),
     "v_hold_s250_cheap100": ("Forward test: hold to the end, $250 per round but long shots (under 40c) capped at $100", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 250.0, "FLAT_BET": 250.0, "CHEAP_CAP": 100.0}),
     "v_hold_s250_agree": ("Forward test: hold to the end, $250 base stake sized by how well the signals agree (Kylar's rule)", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 250.0, "FLAT_BET": 250.0, "AGREE_SIZE": 1}),
@@ -122,7 +125,7 @@ VARIANTS = {
 }
 # CLEANUP (Kylar 2026-11-28): weeks of tests, almost all lost after fees (see memory/kalshi-retired.md). Only this short list keeps trading.
 # Everything else stays defined in VARIANTS_RETIRED (nothing deleted) and its history stays in trades.jsonl. To bring one back, add its key here.
-KEEP_VARIANTS = {"v_mult25", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_take25_flip", "v_snipe"}
+KEEP_VARIANTS = {"v_mult25", "v_mult25_stop40", "v_mult40", "v_mult40_stop40", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_take25_flip", "v_snipe"}
 VARIANTS_RETIRED = {k: v for k, v in VARIANTS.items() if k not in KEEP_VARIANTS}
 VARIANTS = {k: v for k, v in VARIANTS.items() if k in KEEP_VARIANTS}
 STRATS.update({k: v[0] for k, v in VARIANTS.items()})

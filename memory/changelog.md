@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-11-28 16:30 Three new practice wallets on Kylar's strategy (stop 40%, sell at +40%, both)
+- markets/sim.py: v_mult25_stop40 (v_mult25 plus cut the bet if down 40%), v_mult40 (sell at +40%), v_mult40_stop40 (both); each starts at $1,000. v_mult25 left untouched as the control. collector.py marker v10.5 so the Pi restarts. Queue 131 compares them and checks why v_mult25 only found 14 rounds in 9 hours. Live OFF. Status: pushed, waiting for the Pi.
+
 ## 2026-11-28 16:12 v_mult25 first read (queue 130)
 - 14 rounds since 07:16: -$817 (about $183 left of $1,000), 57% wins, 12 of 14 rounds had a sell. v_take25_flip: 17 rounds, -$107. Too few rounds to judge, but the math is hard: a 25% sell gains about $60 on a $250 bet while a miss loses the whole stake. Only 14 rounds in 9 hours is low; checking why (entry window / price filter). Output: memory/inbox/kalshi-mult25-wallet.md. Status: reported to Kylar.
 

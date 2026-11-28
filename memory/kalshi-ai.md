@@ -195,3 +195,5 @@ Updated 2026-11-04. Details and code: markets/PLAN.md. Imported from Hub Notes.
 Leaderboard of all 91 practice strategies: nearly everything loses after fees; only the edge10 pair is positive overall and both lost in their second half. Flipping hold strategies also loses (no free opposite). The big flip gains on take-profit strategies are selection-biased (only rounds where the original never sold), so the honest test is the forward wallet v_take25_flip. 7 wallets kept; the rest and the auto v_x experiments retired with results in memory/kalshi-retired.md. Innovator OFF (INNOVATE=1 to re-enable).
 
 2026-11-28 16:10 first read of v_mult25: 14 rounds, -$817, 57% wins (needs roughly 80% to break even because a miss loses the full stake while a win gains 25%). Too early to judge; looking into why only 14 rounds in 9 hours.
+
+2026-11-28 16:30 Kylar asked for variants of his strategy: v_mult25_stop40, v_mult40, v_mult40_stop40 added (practice). Judge on the same rounds vs v_mult25 after about 300 rounds.
