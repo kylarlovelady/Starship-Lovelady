@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-11-28 16:12 v_mult25 first read (queue 130)
+- 14 rounds since 07:16: -$817 (about $183 left of $1,000), 57% wins, 12 of 14 rounds had a sell. v_take25_flip: 17 rounds, -$107. Too few rounds to judge, but the math is hard: a 25% sell gains about $60 on a $250 bet while a miss loses the whole stake. Only 14 rounds in 9 hours is low; checking why (entry window / price filter). Output: memory/inbox/kalshi-mult25-wallet.md. Status: reported to Kylar.
+
 ## 2026-11-28 08:10 Kalshi cleanup: 7 practice wallets left, innovator off, new flip forward test
 - markets/sim.py: only v_mult25, v_edge10_s100, v_edge10_s100_dd, v_hold_s100, v_take25, v_take25_flip (new), v_snipe keep trading; 38 other variants moved to VARIANTS_RETIRED (code kept). Auto-invented v_x experiments no longer load (variants.json untouched; INNOVATE=1 turns back on); supervisor.py no longer runs innovate.py. collector.py marker v10.4 so the Pi restarts. Results and verdict: memory/kalshi-retired.md. Queue 129 checks it after the restart (memory/inbox/kalshi-cleanup-check.md). Live stays OFF. Status: pushed, waiting for the Pi.
 
