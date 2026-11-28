@@ -56,6 +56,9 @@ ODDS_SELL = 1           # sell when its own odds say selling beats holding (off 
 FLAT_BET = 0.0          # size test: bet exactly this many dollars per round (in steps) whenever the strategy wants in, ignoring the edge-based sizing (0 = off)
 WILD_CAP = 0.0          # forward test (2026-11-16): when Bitcoin has swung this much in the last 6 hours (WILD_RANGE %), never put more than this many dollars into a round (0 = off)
 WILD_RANGE = 3.0
+MULT_SIDE = 0           # Kylar's strategy (2026-11-28): 1 = open one bet per round on the side with the biggest multiplier (the cheaper side), no edge test, no staging
+PCT_BET = 0.0           # ...stake = this share of the whole wallet (0.25 = 25%); 0 = off
+ENTRY_UNTIL = 0         # ...and no new bet once this many seconds into the round (360 = nothing after 6 minutes); 0 = off
 CHEAP_CAP = 0.0         # forward test (2026-11-09): when the side costs under 40c, never put more than this many dollars into it (0 = off)
 DD_THROTTLE = 0.0       # forward test (2026-11-10): shrink stakes while the wallet is below its own profit peak: down 20% of the start balance = half stake, down 40% = quarter stake (0 = off)
 AGREE_SIZE = 0          # forward test (2026-11-09): 1 = scale the stake by how well the signal score agrees with the side (full / 0.6 / 0.3 / 0.15), Kylar's "bigger when signals line up" rule (0 = off)
@@ -98,6 +101,7 @@ VARIANTS = {
     "v_hold_s250": ("Size test: hold to the end, $250 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 250.0, "FLAT_BET": 250.0}),
     "v_hold_s500": ("Size test: hold to the end, $500 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 500.0, "FLAT_BET": 500.0}),
     # FORWARD TESTS (Kylar's go 2026-11-09 20:22): same distance entries and $250 stake as v_hold_s250, one change each; judge only on rounds after this date.
+    "v_mult25": ("Kylar's strategy (2026-11-28): 1 minute in, bet 25% of the whole wallet on the side with the biggest multiplier (the cheaper side), sell everything at +25%, otherwise hold to the end; no new bet after 6 minutes; one bet per round", "distance", {"MULT_SIDE": 1, "PCT_BET": 0.25, "ENTRY_AFTER": 60, "ENTRY_UNTIL": 360, "TAKE_PCT": 0.25, "STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "MIN_PROFIT_USD": 0.25, "CAP": 1.0e9, "ENTRY_MIN": 0.03}),
     "v_hold_s250_wild": ("Forward test (2026-11-16): hold to the end, $250 per round, but only $25 when Bitcoin moved 3%+ in the last 6 hours (wild days lose most)", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 250.0, "FLAT_BET": 250.0, "WILD_CAP": 25.0, "WILD_RANGE": 3.0}),
     "v_hold_s250_cheap100": ("Forward test: hold to the end, $250 per round but long shots (under 40c) capped at $100", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 250.0, "FLAT_BET": 250.0, "CHEAP_CAP": 100.0}),
     "v_hold_s250_agree": ("Forward test: hold to the end, $250 base stake sized by how well the signals agree (Kylar's rule)", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 250.0, "FLAT_BET": 250.0, "AGREE_SIZE": 1}),
@@ -511,6 +515,8 @@ def conv_mult(sigs, side, edge):
 
 def size(edge, bal, pos_cost, mult=1.0, ref=None):
     ref = ref or START
+    if PCT_BET > 0:
+        return max(0.0, min(PCT_BET * (bal + pos_cost) - pos_cost, bal))      # Kylar: a fixed share of the whole wallet
     if ALL_IN:
         return max(0.0, bal)                                  # sniping all-in test: the whole wallet; the book depth and the cash left decide the fill
     if FLAT_BET > 0:
@@ -527,7 +533,7 @@ def size(edge, bal, pos_cost, mult=1.0, ref=None):
 
 def stage(dollars, pname, first):
     """Build a position in steps: the first buy of a round is only a share of the intended size."""
-    if ALL_IN:
+    if ALL_IN or PCT_BET > 0:
         return dollars
     if first and pname != "hold" and dollars > FLOOR:
         return max(FLOOR, dollars * STAGE_FIRST)
@@ -877,7 +883,7 @@ def run_equity(a, bid, ask):
 
 
 def step(S, now, win, window_len, price, strike, pm, kal, sigs, score, enabled, DIR, C=None, run_cfg=None, result_fn=None):
-    global WILD_CAP, WILD_RANGE, AGG, PRACTICE, _DIR, _QUOTE, BROKER, _LIVE, _SIM, _TK, ROUND_FRAC, KELLY, MIN_BET, CAP, SLICE, MAX_TRADES, EDGE_MIN, MIN_PRICE, MAX_PRICE, ENTRY_MIN, ENTRY_MAX, STAGE_FIRST, STAGE_GAP, ENTRY_BLOCK, BLACKOUT, EXIT_ON, EXIT_P, EXIT_D, STOP_ON, STOP_PCT, STOP_SMALL, UNPROVEN_CAP, PATTERN_BAD, _FEAT, _QSRC, MIN_HOLD, MIN_PROFIT_USD, MIN_PROFIT_PCT, _SZ, _EV, _CUR, _T, _W, _MIX, _TRACE, _TRUST
+    global MULT_SIDE, PCT_BET, ENTRY_UNTIL, WILD_CAP, WILD_RANGE, AGG, PRACTICE, _DIR, _QUOTE, BROKER, _LIVE, _SIM, _TK, ROUND_FRAC, KELLY, MIN_BET, CAP, SLICE, MAX_TRADES, EDGE_MIN, MIN_PRICE, MAX_PRICE, ENTRY_MIN, ENTRY_MAX, STAGE_FIRST, STAGE_GAP, ENTRY_BLOCK, BLACKOUT, EXIT_ON, EXIT_P, EXIT_D, STOP_ON, STOP_PCT, STOP_SMALL, UNPROVEN_CAP, PATTERN_BAD, _FEAT, _QSRC, MIN_HOLD, MIN_PROFIT_USD, MIN_PROFIT_PCT, _SZ, _EV, _CUR, _T, _W, _MIX, _TRACE, _TRUST
     if C:
         MIN_BET, MAX_TRADES = C["min_bet"], int(C["max_trades"])
         CAP = C["cap"] if C["cap"] > 0 else 1e9               # 0 = no limit: it may use the whole wallet
@@ -1010,7 +1016,7 @@ def step(S, now, win, window_len, price, strike, pm, kal, sigs, score, enabled, 
     items = [(n, n, a, enabled and (PRACTICE == "auto" or n == PRACTICE)) for n, a in sim["acc"].items() if n in STRATS]
     if run and run["status"] == "running":
         items.append(("run", auto_pick(sim) if run["strategy"] == "auto" else run["strategy"], run["acc"], True))
-    _OVK = ("STOP_ON", "STOP_PCT", "STOP_SMALL", "EXIT_ON", "EXIT_P", "EXIT_D", "MAX_TRADES", "STAGE_GAP", "ODDS_SELL", "ODDS_MARGIN", "ENTRY_AFTER", "FLIP", "ENTRY_MAX", "MAX_PRICE", "ALL_IN", "CAP", "TAKE_PCT", "MIN_PROFIT_USD", "FLAT_BET", "CHEAP_CAP", "WILD_CAP", "WILD_RANGE", "AGREE_SIZE", "DD_THROTTLE", "MIN_BET", "EDGE_MIN")
+    _OVK = ("STOP_ON", "STOP_PCT", "STOP_SMALL", "EXIT_ON", "EXIT_P", "EXIT_D", "MAX_TRADES", "STAGE_GAP", "ODDS_SELL", "ODDS_MARGIN", "ENTRY_AFTER", "FLIP", "ENTRY_MAX", "MAX_PRICE", "ALL_IN", "CAP", "TAKE_PCT", "MIN_PROFIT_USD", "FLAT_BET", "CHEAP_CAP", "WILD_CAP", "WILD_RANGE", "AGREE_SIZE", "DD_THROTTLE", "MIN_BET", "EDGE_MIN", "MULT_SIDE", "PCT_BET", "ENTRY_UNTIL", "ENTRY_MIN")
     _g = globals()
     _BASE = {k: _g[k] for k in _OVK}
     for name, pname, a, enabled in items:
@@ -1087,7 +1093,9 @@ def step(S, now, win, window_len, price, strike, pm, kal, sigs, score, enabled, 
             act, why = swing_step(a, w, now, window_len - left, left, price, (bid + ask) / 2.0, ask, bid, pm, sigs, score, sim, why)
         elif w["first"] is None and w["trades"] == 0 and window_len - left < ENTRY_AFTER:
             act = "waiting"; why += " Waiting %d s before the first bet (reaction test)." % int(ENTRY_AFTER - (window_len - left))
-        elif w["first"] is None and w["trades"] == 0 and (MIN_BET > 0 or ALL_IN or max(eU, eD) > EDGE_MIN):   # min bet above 0 = must bet every round
+        elif MULT_SIDE and w["first"] is None and w["trades"] == 0 and ENTRY_UNTIL > 0 and window_len - left > ENTRY_UNTIL:
+            act = "skipped"; why += " More than %d minutes into the round, so no new bet this round (Kylar's rule)." % (ENTRY_UNTIL // 60)
+        elif w["first"] is None and w["trades"] == 0 and (MIN_BET > 0 or ALL_IN or MULT_SIDE or max(eU, eD) > EDGE_MIN):   # min bet above 0 = must bet every round
             s = "UP" if p >= 0.5 else "DOWN"
             e = side_p(s) - ask_s(s) - fee(ask_s(s))
             if MIN_BET <= 0:
@@ -1095,7 +1103,14 @@ def step(S, now, win, window_len, price, strike, pm, kal, sigs, score, enabled, 
             if ALL_IN:
                 s = "UP" if (ask + bid) / 2.0 >= 0.5 else "DOWN"; e = 1.0      # the market's favourite; no edge test
             cm, cwhy = conv_mult(sigs, s, e) if (gate and not ALL_IN) else (1.0, "")
-            if gate and cm == 0.0 and MIN_BET <= 0:
+            if MULT_SIDE:
+                s = "UP" if ask_s("UP") <= ask_s("DOWN") else "DOWN"          # biggest multiplier = the cheaper side
+                if buy(a, s, size(1.0, a["bal"], 0.0, 1.0, ref), ask, bid, "Opening bet (Kylar's rule): %s has the bigger multiplier (%.2fx for Up, %.2fx for Down), so it puts %d%% of the wallet on %s and sells everything at +%d%%." % (
+                        s, 1.0 / max(0.01, ask_s("UP")), 1.0 / max(0.01, ask_s("DOWN")), round(PCT_BET * 100), s, round(TAKE_PCT * 100))):
+                    act = "opened"
+                    if w.get("mix") is None:
+                        w["mix"] = _MIX; w["p_open"] = round(p, 3)
+            elif gate and cm == 0.0 and MIN_BET <= 0:
                 act = "waiting"; why += " Sitting out: not enough agreement between its sources (" + cwhy + ")."
             else:
                 buy(a, s, stage(size(e, a["bal"], 0.0, max(cm, 0.4) if MIN_BET > 0 else cm, ref) if e > EDGE_MIN else max(MIN_BET, FLOOR), pname, True), ask, bid,
@@ -1159,7 +1174,7 @@ def step(S, now, win, window_len, price, strike, pm, kal, sigs, score, enabled, 
                         continue
                     if not a["pos"] and ENTRY_AFTER and window_len - left < ENTRY_AFTER:
                         break
-                    if e > EDGE_MIN:
+                    if e > EDGE_MIN and not MULT_SIDE:        # Kylar's rule: one bet per round, no adding
                         cm, cwhy = conv_mult(sigs, s, e) if gate else (1.0, "")
                         if cm == 0.0:
                             why += " Not adding: " + cwhy + "."

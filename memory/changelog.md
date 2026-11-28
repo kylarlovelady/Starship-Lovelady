@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-11-28 07:40 New practice wallet v_mult25 (Kylar's strategy), practice money only
+- markets/sim.py: variant v_mult25 + MULT_SIDE/PCT_BET/ENTRY_UNTIL; collector.py marker v10.3 so the Pi restarts the agent after the next pull. Live stays OFF. Status: pushed; waiting for the Pi to pick it up, then check with a queue job that it is making rounds.
+
 ## 2026-11-28 06:20 Daily check (scheduled)
 - Read inbox and Pi status (fresh, 6:00 am): all services active, 41.1 C, disk 13%, memory 25%, no failures, up 1 week 2 days 18 h (no new restart). No new Jarvis notes to file (inbox holds only auto reports and studies). Kalshi data fresh (snapshots 4:13 am); supervisor scoreboard (05:07) shows v_edge10_s100_dd +$601.75 over 1,427 rounds and v_edge10_s100 +$332, 14% wins, swinging and still unproven. kalshi-digest.md still empty. Home Jarvis 0 wake-ups in 24 h (mic muted), threshold left at 0.8. Phone Jarvis idle 513 h. Updated projects.md header and wrote memory/brief.md. Stalled and waiting on Kylar: Kalshi API key (19 days), KDP re-upload (19 days), pink choice (6 days), kitchen screen Pi (17 days). Did not touch the Pi or Kalshi. Push status: see git log.
 
