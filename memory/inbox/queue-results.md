@@ -1,8 +1,4 @@
-l  +5119.98
-  Mon 09 08:30  DOWN  763 @ 64c  stake    487  result DOWN   +263.25  total  +5383.23
-  Mon 09 09:00  DOWN    9 @ 58c  stake      5  result UP       -5.38  total  +5377.85
-  Mon 09 19:30  DOWN    8 @ 65c  stake      5  result DOWN     +2.67  total  +5380.52
-  Mon 09 19:45  UP     10 @ 51c  stake      5  result UP       +4.72  total  +5385.24
+9:45  UP     10 @ 51c  stake      5  result UP       +4.72  total  +5385.24
 
 RUNNING TOTAL every 10 rounds: -502, +970, -1256, +63, +629, +517, +1303, +1506, -344, +1132, +1947, +5603, +4280, +1293, +2535, +5245, +6723, +4854
 
@@ -509,5 +505,16 @@ KDP black-gold + pink build started in the background (log ~/kdp-build-h.log)
 ## 2026-11-23 12:58:01 tasks/queue/126-kalshi-update-1123.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-update-1123.md (163 lines)
+(exit 0)
+```
+
+## 2026-11-28 07:07:02 tasks/queue/127-check-mult25.sh
+```
+# v_mult25 check (queue 127, Sat 28 07:07)
+```
+agent: active; repo: 8afb9cf Queue 127: check v_mult25
+live flags: {"active": true, "id": 1794764597, "strategy": "auto", "start": 1000.0}
+v_mult25 rows: 0
+```
 (exit 0)
 ```
