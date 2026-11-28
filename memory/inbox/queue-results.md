@@ -1,7 +1,4 @@
-4, +1132, +1947, +5603, +4280, +1293, +2535, +5245, +6723, +4854
-
----- v_hold_s100 (same entries, 1/5 the size) ----
-WALLET CURVE v_hold_s100 (pretend money, after fees): 186 settled rounds, Sat 07 10:30 to Mon 09 19:45, 1 unsettled skipped
+ney, after fees): 186 settled rounds, Sat 07 10:30 to Mon 09 19:45, 1 unsettled skipped
   profit now +1050.33 | peak +1427.02 (Mon 09 03:00) | worst drop 1037.55 (Sun 08 16:30 -> Sun 08 22:16) | drop right now 376.69 from the peak
   wins 119 (64%), avg win +52.53, avg loss -77.62, avg stake 60.53, avg entry price 53.8 c
   entry price  0- 40 c:  35 rounds, won  29%, profit   +738.81
@@ -520,5 +517,11 @@ v_mult25 rows: 0
 ## 2026-11-28 07:10:02 tasks/queue/128-kalshi-leaderboard.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-leaderboard.md (165 lines)
+(exit 0)
+```
+
+## 2026-11-28 07:16:01 tasks/queue/129-kalshi-after-cleanup.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/kalshi-cleanup-check.md
 (exit 0)
 ```
