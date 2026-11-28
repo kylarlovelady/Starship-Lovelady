@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-11-28 07:30 Kalshi cleanup step 1: leaderboard + flip test (queue 128, waiting on Pi)
+- New markets/leaderboard.py (ranking of every practice strategy, flip test, where losers lose by side and entry price). Queue 128 runs it read-only on the Pi: memory/inbox/kalshi-leaderboard.md. Next: retire the losers/duplicates from sim.py (kept in memory/kalshi-retired.md with their results, data files untouched), test the best flip candidates forward on unseen rounds only.
+
 ## 2026-11-28 07:40 New practice wallet v_mult25 (Kylar's strategy), practice money only
 - markets/sim.py: variant v_mult25 + MULT_SIDE/PCT_BET/ENTRY_UNTIL; collector.py marker v10.3 so the Pi restarts the agent after the next pull. Live stays OFF. Status: pushed; waiting for the Pi to pick it up, then check with a queue job that it is making rounds.
 
