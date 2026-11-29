@@ -1,6 +1,4 @@
-ake 60.53, avg entry price 53.8 c
-  entry price  0- 40 c:  35 rounds, won  29%, profit   +738.81
-  entry price 40- 60 c:  56 rounds, won  66%, profit    +11.68
+profit    +11.68
   entry price 60- 80 c:  95 rounds, won  76%, profit   +299.84
   bet UP  : 100 rounds, won  62%, profit   -475.25
   bet DOWN:  86 rounds, won  66%, profit  +1525.58
@@ -533,5 +531,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/kalshi-mult25-wallet.md
 ## 2026-11-28 16:19:01 tasks/queue/131-mult-family.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-mult-family.md
+(exit 0)
+```
+
+## 2026-11-29 07:16:01 tasks/queue/132-mult-family.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/kalshi-mult-family2.md
 (exit 0)
 ```
