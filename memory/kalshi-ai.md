@@ -197,3 +197,5 @@ Leaderboard of all 91 practice strategies: nearly everything loses after fees; o
 2026-11-28 16:10 first read of v_mult25: 14 rounds, -$817, 57% wins (needs roughly 80% to break even because a miss loses the full stake while a win gains 25%). Too early to judge; looking into why only 14 rounds in 9 hours.
 
 2026-11-28 16:30 Kylar asked for variants of his strategy: v_mult25_stop40, v_mult40, v_mult40_stop40 added (practice). Judge on the same rounds vs v_mult25 after about 300 rounds.
+
+2026-11-29 07:20 v_mult25 +$26 over 43 rounds (74% wins); stop40 variants worse (-$570, -$649); v_mult40 -$185. Sample small; judge at about 300 rounds (about a week at 40-50 rounds a day).
