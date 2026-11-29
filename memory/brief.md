@@ -1,18 +1,18 @@
-# Morning brief, Sat 2026-11-28 (written by the daily check)
+# Morning brief, Sun 2026-11-29 (written by the daily check)
 
 ## What happened since yesterday
-- The Pi is healthy: every service running, cool (41 C), disk 13% full, nothing failed. Notes sync worked (last one 6:00 am). Up 1 week 2 days, no new restart.
-- Kalshi practice agent: running, live trading OFF, practice money only. Data files are fresh (written about 2 hours ago). The "big edge" practice wallets swung up: v_edge10_s100_dd is about +$602 over 1,427 rounds (14% wins), v_edge10_s100 about +$332. They swing a lot day to day, so still not proven. Nothing real is at risk.
+- The Pi is healthy: every service running, cool (42 C), disk 13% full, nothing failed. Notes sync worked (last one 6:00 am). Up 1 week 3 days, no new restart.
+- Kalshi practice agent: running, live trading OFF, practice money only. Data files are fresh. The "big edge" practice wallets are up again (v_edge10_s100 about +$1,028, v_edge10_s100_dd about +$953, 15% wins) but they swing hard day to day, so still not proven. Your strategy wallets are early: v_mult25 is -$308 after 54 rounds, v_mult40 is -$348 after 30. Too few rounds to judge. Nothing real is at risk.
 - The daily Kalshi digest is still empty. Not urgent.
 - Phone Jarvis: idle, no errors. Home Jarvis: 0 wake-ups in 24 hours (mic still muted), wake bar still 0.8.
 - No new Jarvis voice notes to file.
 
 ## What is broken or needs a look
 - Nothing is down.
-- Kalshi API key expired Nov 9, still not renewed (19 days). The practice agent does not need it; the real-fills file does.
-- KDP re-upload of the 4 Process Operator covers and interior has waited on you 19 days (files: memory/inbox/kdp-ready).
-- KDP pink choice (cotton candy or bubblegum) has waited 6 days.
-- Kitchen screen Pi quiet since Nov 11 (17 days, waiting on you at home).
+- Kalshi API key expired Nov 9, still not renewed (20 days). The practice agent does not need it; the real-fills file does.
+- KDP re-upload of the 4 Process Operator covers and interior has waited on you 20 days (files: memory/inbox/kdp-ready).
+- KDP pink choice (cotton candy or bubblegum) has waited 7 days.
+- Kitchen screen Pi quiet since Nov 11 (18 days, waiting on you at home).
 - ElevenLabs renewed Nov 26 with no answer from you on keep or cancel; decide before the next renewal.
 - Pi-hole stats stay blank until it gets its password.
 

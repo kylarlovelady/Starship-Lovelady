@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-11-29 06:20 Daily check (scheduled)
+- Read inbox and Pi status (fresh, 6:00 am): all services active, 41.7 C, disk 13%, memory 24%, no failures, up 1 week 3 days 18 h (no new restart). No new Jarvis notes to file (inbox holds only auto reports and studies; queue 130/131 results already logged). Kalshi data fresh (snapshots 4:13 am); supervisor scoreboard (05:07): v_edge10_s100 +$1,028 and _dd +$953 over 1,487 rounds (15% wins, swinging, unproven), v_mult25 -$308 over 54 rounds, v_mult40 -$348 over 30, v_take25_flip -$70 over 54. kalshi-digest.md still empty. Home Jarvis 0 wake-ups in 24 h (mic muted), threshold left at 0.8. Phone Jarvis idle 537 h. Nothing in todo.md due today or tomorrow. Updated projects.md header and Kalshi row, wrote memory/brief.md. Stalled and waiting on Kylar: Kalshi API key (20 days), KDP re-upload (20 days), pink choice (7 days), kitchen screen Pi (18 days). Did not touch the Pi or Kalshi. Push status: see git log.
+
 ## 2026-11-28 16:30 Three new practice wallets on Kylar's strategy (stop 40%, sell at +40%, both)
 - markets/sim.py: v_mult25_stop40 (v_mult25 plus cut the bet if down 40%), v_mult40 (sell at +40%), v_mult40_stop40 (both); each starts at $1,000. v_mult25 left untouched as the control. collector.py marker v10.5 so the Pi restarts. Queue 131 compares them and checks why v_mult25 only found 14 rounds in 9 hours. Live OFF. Status: pushed, waiting for the Pi.
 
