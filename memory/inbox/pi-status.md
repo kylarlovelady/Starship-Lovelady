@@ -2,7 +2,7 @@
 Freshness = the git commit time of this file. Ages below are counted at the moment of the snapshot.
 
 ## Pi
-- up 1 week, 4 days, 12 hours, 42 minutes; temp 42.8'C; throttled flags 0x0 (0x0 is clean); memory 24%; disk 13%
+- up 1 week, 4 days, 13 hours, 12 minutes; temp 45.0'C; throttled flags 0x0 (0x0 is clean); memory 35%; disk 13%
 
 ## Services
 - active: market-agent, phone-voice, tailscaled, docker, hub-dashboard, hub-devices, hub-kdp, hub-lights, hub-memlog, hub-oled, hub-outage, hub-satellite, hub-voice, hub-watchdog
@@ -11,41 +11,41 @@ Freshness = the git commit time of this file. Ages below are counted at the mome
 - containers: openwakeword Up 11 days; whisper Up 11 days (healthy); piper Up 11 days (healthy); pihole Up 11 days (healthy); homeassistant Up 11 days
 
 ## Sync and schedule
-- Pi repo copy at: eebf391 30 minutes ago: Jarvis notes and feedback summary sync
+- Pi repo copy at: ca42868 30 minutes ago: Jarvis notes and feedback summary sync
 - last notes sync result: notes pushed to the repo
 - cron jobs (script names): crew-update.sh, market-watchdog, market-supervisor, market-lab, memory_sync.sh, starship-alerts, kalshi-data-sync, task-queue, series-catalog, jarvis-mic, jarvis-watch
 
 ## Markets agent (practice money)
 - agent data last written: 0 min ago; mode shown by the agent: ?; live-run flags: {"live_run_active": false, "last_run_live": false}
-- supervisor report (53 min ago), first lines:
-    MARKET AGENT PROGRESS  Sun 29 Nov 23:07
+- supervisor report (23 min ago), first lines:
+    MARKET AGENT PROGRESS  Mon 30 Nov 00:07
     
     1. ALIVE
       OK    service market-agent is active
-      STUCK live file updated 7 min ago
+      OK    live file updated 0 min ago
       OK    per-second recording last wrote 0 min ago
     
     2. LEARNING (rounds turned into lessons)
-      STUCK 50 of the last 96 rounds were settled by Kalshi and logged
-      OK    +2 new written lessons since the last check (2006 total)
-      OK    entry_stats.json updated 12 min ago
-      OK    exit_rules.json updated 4 min ago
-      OK    patterns.json updated 1 min ago
-      OK    learn_report.json updated 21 min ago
+      STUCK 52 of the last 96 rounds were settled by Kalshi and logged
+      OK    +3 new written lessons since the last check (2009 total)
+      OK    entry_stats.json updated 2 min ago
+      OK    exit_rules.json updated 15 min ago
+      OK    patterns.json updated 12 min ago
+      OK    learn_report.json updated 1 min ago
     
     3. PRACTICE SCOREBOARD (fake money, after fees)
-            v_edge10_s100_dd  +402.35 over 1533 rounds, wins 15%   (+3.72 over +2 rounds since last check)
-            v_snipe_all    +2.70 over 1921 rounds, wins 0%   (+0.00 over +2 rounds since last check)
-            v_hold_s5    +0.00 over 1766 rounds, wins 0%   (+0.00 over +2 rounds since last check)
-            v_edge10_s100  -126.55 over 1533 rounds, wins 15%   (+14.52 over +2 rounds since last check)
-            v_snipe    -135.37 over 1922 rounds, wins 25%   (+0.00 over +2 rounds since last check)
-            v_take25_flip  -186.82 over  100 rounds, wins 53%   (-15.61 over +2 rounds since last check)
-            v_hold_s10  -380.91 over 1766 rounds, wins 53%   (+0.00 over +2 rounds since last check)
-            v_x64216772  -381.46 over 2019 rounds, wins 52%   (+0.00 over +2 rounds since last check)
-            v_x60222032  -412.23 over 1984 rounds, wins 52%   (+0.00 over +2 rounds since last check)
+            v_edge10_s100_dd  +278.93 over 1536 rounds, wins 15%   (-123.42 over +3 rounds since last check)
+            v_snipe_all    +2.70 over 1924 rounds, wins 0%   (+0.00 over +3 rounds since last check)
+            v_hold_s5    +0.00 over 1769 rounds, wins 0%   (+0.00 over +3 rounds since last check)
+            v_snipe    -135.37 over 1925 rounds, wins 25%   (+0.00 over +3 rounds since last check)
+            v_take25_flip  -227.34 over  103 rounds, wins 52%   (-40.52 over +3 rounds since last check)
+            v_edge10_s100  -325.99 over 1536 rounds, wins 15%   (-199.44 over +3 rounds since last check)
+            v_hold_s10  -380.91 over 1769 rounds, wins 53%   (+0.00 over +3 rounds since last check)
+            v_x64216772  -381.46 over 2022 rounds, wins 52%   (+0.00 over +3 rounds since last check)
+            v_x60222032  -412.23 over 1987 rounds, wins 52%   (+0.00 over +3 rounds since last check)
 
 ## Jarvis (phone voice), last 24 h
-- turns: 0; errors: 0; ignored blips: 0; last activity: 555.4 h ago
+- turns: 0; errors: 0; ignored blips: 0; last activity: 555.9 h ago
 - hang-ups: none
 - time to first words: no answers logged yet
 
