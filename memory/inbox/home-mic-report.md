@@ -35,7 +35,7 @@ floor = background noise level (16-bit scale, 0 to 32767); speech% = share of th
 | Wed 10:37:52 | 1062511479214128-wake.wav | 2.0 | 2074 | 348 | 240 | 4 | 0.6 |
 | Wed 10:38:23 | 1062511479214128-stt.wav | 30.8 | 8531 | 562 | 292 | 12 | 0.0 |
 
-Median background noise floor: 258. Clips with less than 0.8 s of tail quiet: 17 of 38.
+Median background noise floor: 258. Clips with less than 0.8 s of tail quiet: 17 of 37.
 
 ## Satellite restarts by the watchdog (last 24 h)
 none
