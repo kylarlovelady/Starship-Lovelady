@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-08 06:25 Daily check (scheduled)
+- Read inbox and Pi status (fresh, Pi repo copy 30 min old): all services active, 42.2 C, disk 13%, memory 26%, no failures, up 2 weeks 5 days 18 h (no new restart). No new Jarvis notes to file (inbox holds only auto reports and studies). Kalshi data fresh (snapshots 4:12 am); supervisor 05:07: STUCK flag 9th day, 46 of last 96 rounds settled and logged (was 42), still stalled, needs a read-only diagnosis job when Kylar says go (not run here); v_snipe -$201 (was -$204), practice only, live OFF. Home Jarvis 0 wake-ups in 24 h (mic muted, threshold 0.8); phone Jarvis idle. Nothing in todo.md due today or tomorrow. Waiting on Kylar: Kalshi key 29 days, KDP re-upload 29 days, pink 16 days, kitchen screen Pi 27 days. Updated projects.md and brief.md. Status: done; nothing run on the Pi.
+
 ## 2026-12-07 06:25 Daily check (scheduled)
 - Read inbox and Pi status (fresh, Pi repo copy 30 min old): all services active, 40.6 C, disk 13%, memory 25%, no failures, up 2 weeks 4 days 18 h (no new restart). No new Jarvis notes to file (inbox holds only auto reports and studies). Kalshi data fresh (snapshots 4:07 am); supervisor 05:07: STUCK flag 8th day, 42 of last 96 rounds settled and logged (was 44), still stalled, needs a read-only diagnosis job when Kylar says go; v_snipe -$204 (was -$179), practice only, live OFF. Home Jarvis 0 wake-ups in 24 h (mic muted, threshold 0.8); phone Jarvis idle. Nothing in todo.md due today or tomorrow. Waiting on Kylar: Kalshi key 28 days, KDP re-upload 28 days, pink 15 days, kitchen screen Pi 26 days. Updated projects.md and brief.md. Status: done; nothing run on the Pi.
 
