@@ -1,19 +1,19 @@
-# Morning brief, Tue 2026-12-08 (written by the daily check)
+# Morning brief, Wed 2026-12-09 (written by the daily check)
 
 ## What happened since yesterday
-- The Pi is healthy: every service running, cool (42 C), disk 13% full, nothing failed. Notes sync is working (last copy 30 minutes old). Up 2 weeks 5 days, no restart.
-- Kalshi practice agent: running, live trading OFF, practice money only. Data files are fresh. The practice wallet v_snipe is at about -$201 on paper (was -$204). Nothing real is at risk.
-- Yellow flag, 9th day in a row: only 46 of the last 96 rounds were settled and logged (42 yesterday). Cause still not found. I did not run anything on the Pi. Say "check the rounds flag" and I will queue a look-only job.
+- The Pi is healthy: every service running, cool (39 C), disk 13% full, nothing failed. Notes sync is working (last copy 30 minutes old). Up 2 weeks 6 days, no restart.
+- Kalshi practice agent: running, live trading OFF, practice money only. Data files are fresh. The practice wallet v_snipe is at about -$210 on paper (was -$201). Nothing real is at risk.
+- Yellow flag, 10th day in a row: only 44 of the last 96 rounds were settled and logged (46 yesterday). Cause still not found. I did not run anything on the Pi. Say "check the rounds flag" and I will queue a look-only job.
 - The daily Kalshi digest is still empty. Not urgent.
-- Phone Jarvis: idle, no errors. Home Jarvis: 0 wake-ups in 24 hours (mic is muted), wake bar still 0.8.
+- Phone Jarvis: idle, no errors, first words average 2.0 s. Home Jarvis: 0 wake-ups in 24 hours (mic is muted), wake bar still 0.8.
 - No new Jarvis voice notes to file.
 
 ## What is broken or needs a look
 - Nothing is down.
-- Kalshi API key expired Nov 9, still not renewed (29 days). The practice agent does not need it; the real-fills file does.
-- KDP re-upload of the 4 Process Operator covers and interior has waited on you 29 days (files: memory/inbox/kdp-ready).
-- KDP pink choice (cotton candy or bubblegum) has waited 16 days.
-- Kitchen screen Pi quiet since Nov 11 (27 days, waiting on you at home).
+- Kalshi API key expired Nov 9, still not renewed (30 days). The practice agent does not need it; the real-fills file does.
+- KDP re-upload of the 4 Process Operator covers and interior has waited on you 30 days (files: memory/inbox/kdp-ready).
+- KDP pink choice (cotton candy or bubblegum) has waited 17 days.
+- Kitchen screen Pi quiet since Nov 11 (28 days, waiting on you at home).
 - ElevenLabs renews again around Dec 26; decide keep or cancel before then.
 - Pi-hole stats stay blank until it gets its password.
 
