@@ -203,3 +203,5 @@ Leaderboard of all 91 practice strategies: nearly everything loses after fees; o
 2026-12-12 19:20 After 2 weeks every wallet is negative; none beat the plain baselines. The mult wallets stopped trading about a week ago (wiped or under the minimum bet; to confirm). The old edge10 positives did not hold (edge10_s100 -$4.5k since). Details in memory/inbox/kalshi-update-1212.md.
 
 2026-12-12 20:10 Time-of-day study: no proven edge (32 candidates vs 48 by luck). Best: weekday NY 9:30-12 (+4.4% all strategies); worst: weekday NY 12-4 (-14.8%). Forward wallets v_hold_s100_nyam/nypm/wkend/london test it. Read after about 300 rounds each (nyam gets about 10 per weekday, so about a month; widen if too slow).
+
+2026-12-12 21:15 aggr-style tape recording started (7 exchanges + liquidations + OI + funding). Research notes in memory/kalshi-research.md. Published evidence (6,298 windows) says no 15-minute edge after fees; we test on our own data anyway. Re-run tape_study.py after about a week of tape data.
