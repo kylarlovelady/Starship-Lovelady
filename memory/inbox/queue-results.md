@@ -1,7 +1,4 @@
-profit    +11.68
-  entry price 60- 80 c:  95 rounds, won  76%, profit   +299.84
-  bet UP  : 100 rounds, won  62%, profit   -475.25
-  bet DOWN:  86 rounds, won  66%, profit  +1525.58
+unds, won  66%, profit  +1525.58
   5 best rounds: +469, +406, +406, +379, +358  (= 192% of total profit)
   5 worst rounds: -100, -100, -100, -100, -100
   longest losing streak: 4 rounds
@@ -537,5 +534,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/kalshi-mult-family.md
 ## 2026-11-29 07:16:01 tasks/queue/132-mult-family.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-mult-family2.md
+(exit 0)
+```
+
+## 2026-12-12 19:16:01 tasks/queue/133-kalshi-update-1212.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/kalshi-update-1212.md
 (exit 0)
 ```
