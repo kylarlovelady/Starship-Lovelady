@@ -11,6 +11,10 @@ import glob, json, os, random, sys, time
 from collections import deque
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import exit_learn as X
+try:
+    import orjson as _oj
+except Exception:
+    _oj = None
 from hypothesis import fee
 from wallet_curve import outcomes
 D = os.environ.get("MARKET_DIR", os.path.join(os.path.expanduser("~"), "market-data"))
@@ -46,10 +50,22 @@ def candles(pxh, t):
     if abs(body) > 1.5 * abs(prev) and body * prev < 0: f["engulf"] = 1.0 if body > 0 else -1.0
     return f
 
+def _rows(pth):
+    """Rows of a tick file; uses orjson when the Pi has it (several times faster), otherwise the normal json reader."""
+    if _oj is None:
+        for r in X._lines(pth): yield r
+        return
+    import gzip
+    op = gzip.open if pth.endswith(".gz") else open
+    with op(pth, "rb") as fh:
+        for ln in fh:
+            try: yield _oj.loads(ln)
+            except Exception: pass
+
 def extract(pth, cut):
     """One tick file -> [(t, checkpoint, features, up ask, down ask, ticker)]. Results are attached later, so a finished day can be cached."""
     pxh = deque(); state = {}; out = []
-    for r in X._lines(pth):
+    for r in _rows(pth):
         t = r.get("t"); k = r.get("k") or {}; tk = k.get("ticker")
         if not t or t < cut or not tk or r.get("left") is None: continue
         if r.get("px"):
@@ -100,6 +116,7 @@ def extract(pth, cut):
 
 def main():
     days = float(sys.argv[1]) if len(sys.argv) > 1 else 14
+    budget = float(os.environ.get("TAPE_BUDGET", "0")); t_start = time.time(); skipped = 0
     cut = time.time() - days * 86400
     res = outcomes()
     cdir = os.path.join(D, "tape-cache"); os.makedirs(cdir, exist_ok=True)
@@ -111,6 +128,8 @@ def main():
         if os.path.exists(cf) and time.strftime("%Y%m%d") != day:
             try: rows = json.load(open(cf))
             except Exception: rows = None
+        if rows is None and budget and time.time() - t_start > budget:
+            skipped += 1; continue                       # out of time for this run: the days already done are cached, run again to continue
         if rows is None:
             rows = extract(pth, cut)
             if time.strftime("%Y%m%d") != day and cut <= time.mktime(time.strptime(day, "%Y%m%d")):
@@ -119,6 +138,7 @@ def main():
         for t, cp, f, ua, da, tk in rows:
             if tk in res: samples.append((t, cp, f, ua, da, res[tk])); rounds.add(tk)
         print("  read %s: %d moments so far" % (day, len(samples)), file=sys.stderr, flush=True)
+    if skipped: print("PARTIAL RUN: %d days not read yet (time budget). Run again; finished days are cached." % skipped)
     samples.sort(key=lambda s: s[0]); half = len(samples) // 2
     print("TAPE + CANDLE STUDY: %d round-moments from %d rounds, last %g days. Merged-exchange tape signals exist only since the recorder update (2026-12-12), so they have fewer rows." % (len(samples), len(rounds), days))
     idx = list(enumerate(samples))
