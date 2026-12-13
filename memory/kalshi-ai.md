@@ -199,3 +199,5 @@ Leaderboard of all 91 practice strategies: nearly everything loses after fees; o
 2026-11-28 16:30 Kylar asked for variants of his strategy: v_mult25_stop40, v_mult40, v_mult40_stop40 added (practice). Judge on the same rounds vs v_mult25 after about 300 rounds.
 
 2026-11-29 07:20 v_mult25 +$26 over 43 rounds (74% wins); stop40 variants worse (-$570, -$649); v_mult40 -$185. Sample small; judge at about 300 rounds (about a week at 40-50 rounds a day).
+
+2026-12-12 19:20 After 2 weeks every wallet is negative; none beat the plain baselines. The mult wallets stopped trading about a week ago (wiped or under the minimum bet; to confirm). The old edge10 positives did not hold (edge10_s100 -$4.5k since). Details in memory/inbox/kalshi-update-1212.md.
