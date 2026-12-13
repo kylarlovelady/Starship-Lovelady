@@ -1,4 +1,4 @@
-88(8)  08:+74(7)  09:-65(5)  10:-115(6)  11:+652(8)  12:-92(8)  13:+296(8)  14:+659(8)  15:-300(7)  16:+50(8)  17:-207(8)  18:+117(8)  19:+10(9)  20:-453(8)  21:-200(8)  22:+385(8)  23:+119(8)
+453(8)  21:-200(8)  22:+385(8)  23:+119(8)
 
 LATEST 6 ROUNDS (time, bet, contracts, avg price c, stake, result, profit, running total)
 ```
@@ -548,5 +548,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/kalshi-time-of-day.md (101 lines
 ## 2026-12-12 19:43:02 tasks/queue/135-tape-probe.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/tape-probe.md
+(exit 0)
+```
+
+## 2026-12-12 19:49:01 tasks/queue/136-tape-study.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/kalshi-tape-study.md (5 lines)
 (exit 0)
 ```
