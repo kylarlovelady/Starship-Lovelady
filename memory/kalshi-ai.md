@@ -205,3 +205,5 @@ Leaderboard of all 91 practice strategies: nearly everything loses after fees; o
 2026-12-12 20:10 Time-of-day study: no proven edge (32 candidates vs 48 by luck). Best: weekday NY 9:30-12 (+4.4% all strategies); worst: weekday NY 12-4 (-14.8%). Forward wallets v_hold_s100_nyam/nypm/wkend/london test it. Read after about 300 rounds each (nyam gets about 10 per weekday, so about a month; widen if too slow).
 
 2026-12-12 21:15 aggr-style tape recording started (7 exchanges + liquidations + OI + funding). Research notes in memory/kalshi-research.md. Published evidence (6,298 windows) says no 15-minute edge after fees; we test on our own data anyway. Re-run tape_study.py after about a week of tape data.
+
+2026-12-12 22:00 Study of 14 days: flow, liquidations, OI, RSI, Bollinger fade have no edge; engulfing 1-minute candle +2.7c per contract (both halves, rough t 1.4) and 3-candle momentum +0.9c are leads. Wallets v_engulf100, v_mom3_100 test them forward. Tape from 7 exchanges recording since 12-12 21:15; re-run tape_study.py in about a week.
