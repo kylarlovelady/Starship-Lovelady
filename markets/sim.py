@@ -58,6 +58,8 @@ WILD_CAP = 0.0          # forward test (2026-11-16): when Bitcoin has swung this
 WILD_RANGE = 3.0
 MULT_SIDE = 0           # Kylar's strategy (2026-11-28): 1 = open one bet per round on the side with the biggest multiplier (the cheaper side), no edge test, no staging
 PCT_BET = 0.0           # ...stake = this share of the whole wallet (0.25 = 25%); 0 = off
+GATE_DAYS = 0           # time-of-day study (2026-12-12): 0 = any day, 1 = weekdays only, 2 = weekends only (New York clock) ...
+GATE_FROM, GATE_TO = 0.0, 24.0   # ...and new bets only between these New York hours (9.5 = 9:30 am). Open positions are still managed.
 ENTRY_UNTIL = 0         # ...and no new bet once this many seconds into the round (360 = nothing after 6 minutes); 0 = off
 CHEAP_CAP = 0.0         # forward test (2026-11-09): when the side costs under 40c, never put more than this many dollars into it (0 = off)
 DD_THROTTLE = 0.0       # forward test (2026-11-10): shrink stakes while the wallet is below its own profit peak: down 20% of the start balance = half stake, down 40% = quarter stake (0 = off)
@@ -99,6 +101,10 @@ VARIANTS = {
     "v_hold_s25": ("Size test: hold to the end, $25 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 25.0, "FLAT_BET": 25.0}),
     "v_hold_s50": ("Size test: hold to the end, $50 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 50.0, "FLAT_BET": 50.0}),
     "v_hold_s100": ("Size test: hold to the end, $100 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 100.0, "FLAT_BET": 100.0}),
+    "v_hold_s100_nyam": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York mornings 9:30 to 12 (the best session in the study)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 9.5, 'GATE_TO': 12.0}),
+    "v_hold_s100_nypm": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York afternoons 12 to 4 pm (the worst session; control to see if it keeps losing)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 12.0, 'GATE_TO': 16.0}),
+    "v_hold_s100_wkend": ('Time-of-day test (2026-12-12): v_hold_s100 but only on weekends (all hours)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 2}),
+    "v_hold_s100_london": ('Time-of-day test (2026-12-12): v_hold_s100 but only London hours 3 to 9:30 am New York time (weekdays)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 3.0, 'GATE_TO': 9.5}),
     "v_hold_s250": ("Size test: hold to the end, $250 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 250.0, "FLAT_BET": 250.0}),
     "v_hold_s500": ("Size test: hold to the end, $500 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 500.0, "FLAT_BET": 500.0}),
     # FORWARD TESTS (Kylar's go 2026-11-09 20:22): same distance entries and $250 stake as v_hold_s250, one change each; judge only on rounds after this date.
@@ -125,7 +131,7 @@ VARIANTS = {
 }
 # CLEANUP (Kylar 2026-11-28): weeks of tests, almost all lost after fees (see memory/kalshi-retired.md). Only this short list keeps trading.
 # Everything else stays defined in VARIANTS_RETIRED (nothing deleted) and its history stays in trades.jsonl. To bring one back, add its key here.
-KEEP_VARIANTS = {"v_mult25", "v_mult25_stop40", "v_mult40", "v_mult40_stop40", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_take25_flip", "v_snipe"}
+KEEP_VARIANTS = {"v_hold_s100_nyam", "v_hold_s100_nypm", "v_hold_s100_wkend", "v_hold_s100_london", "v_mult25", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_snipe"}
 VARIANTS_RETIRED = {k: v for k, v in VARIANTS.items() if k not in KEEP_VARIANTS}
 VARIANTS = {k: v for k, v in VARIANTS.items() if k in KEEP_VARIANTS}
 STRATS.update({k: v[0] for k, v in VARIANTS.items()})
@@ -891,6 +897,21 @@ def run_equity(a, bid, ask):
     return a["bal"] + (p["c"] * (bid if p["side"] == "UP" else 1 - ask) if p else 0.0)
 
 
+def _in_session(t):
+    """True when a round starting at epoch t is inside this strategy's day/hour gate (New York clock). No gate set = always True."""
+    if GATE_DAYS == 0 and GATE_FROM <= 0 and GATE_TO >= 24:
+        return True
+    try:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        d = datetime.fromtimestamp(t, ZoneInfo("America/New_York")); h = d.hour + d.minute / 60.0
+    except Exception:
+        return True
+    if GATE_DAYS == 1 and d.weekday() >= 5: return False
+    if GATE_DAYS == 2 and d.weekday() < 5: return False
+    return GATE_FROM <= h < GATE_TO
+
+
 def step(S, now, win, window_len, price, strike, pm, kal, sigs, score, enabled, DIR, C=None, run_cfg=None, result_fn=None):
     global MULT_SIDE, PCT_BET, ENTRY_UNTIL, WILD_CAP, WILD_RANGE, AGG, PRACTICE, _DIR, _QUOTE, BROKER, _LIVE, _SIM, _TK, ROUND_FRAC, KELLY, MIN_BET, CAP, SLICE, MAX_TRADES, EDGE_MIN, MIN_PRICE, MAX_PRICE, ENTRY_MIN, ENTRY_MAX, STAGE_FIRST, STAGE_GAP, ENTRY_BLOCK, BLACKOUT, EXIT_ON, EXIT_P, EXIT_D, STOP_ON, STOP_PCT, STOP_SMALL, UNPROVEN_CAP, PATTERN_BAD, _FEAT, _QSRC, MIN_HOLD, MIN_PROFIT_USD, MIN_PROFIT_PCT, _SZ, _EV, _CUR, _T, _W, _MIX, _TRACE, _TRUST
     if C:
@@ -1025,7 +1046,7 @@ def step(S, now, win, window_len, price, strike, pm, kal, sigs, score, enabled, 
     items = [(n, n, a, enabled and (PRACTICE == "auto" or n == PRACTICE)) for n, a in sim["acc"].items() if n in STRATS]
     if run and run["status"] == "running":
         items.append(("run", auto_pick(sim) if run["strategy"] == "auto" else run["strategy"], run["acc"], True))
-    _OVK = ("STOP_ON", "STOP_PCT", "STOP_SMALL", "EXIT_ON", "EXIT_P", "EXIT_D", "MAX_TRADES", "STAGE_GAP", "ODDS_SELL", "ODDS_MARGIN", "ENTRY_AFTER", "FLIP", "ENTRY_MAX", "MAX_PRICE", "ALL_IN", "CAP", "TAKE_PCT", "MIN_PROFIT_USD", "FLAT_BET", "CHEAP_CAP", "WILD_CAP", "WILD_RANGE", "AGREE_SIZE", "DD_THROTTLE", "MIN_BET", "EDGE_MIN", "MULT_SIDE", "PCT_BET", "ENTRY_UNTIL", "ENTRY_MIN")
+    _OVK = ("STOP_ON", "STOP_PCT", "STOP_SMALL", "EXIT_ON", "EXIT_P", "EXIT_D", "MAX_TRADES", "STAGE_GAP", "ODDS_SELL", "ODDS_MARGIN", "ENTRY_AFTER", "FLIP", "ENTRY_MAX", "MAX_PRICE", "ALL_IN", "CAP", "TAKE_PCT", "MIN_PROFIT_USD", "FLAT_BET", "CHEAP_CAP", "WILD_CAP", "WILD_RANGE", "AGREE_SIZE", "DD_THROTTLE", "MIN_BET", "EDGE_MIN", "MULT_SIDE", "PCT_BET", "ENTRY_UNTIL", "ENTRY_MIN", "GATE_DAYS", "GATE_FROM", "GATE_TO")
     _g = globals()
     _BASE = {k: _g[k] for k in _OVK}
     for name, pname, a, enabled in items:
@@ -1102,6 +1123,8 @@ def step(S, now, win, window_len, price, strike, pm, kal, sigs, score, enabled, 
             act, why = swing_step(a, w, now, window_len - left, left, price, (bid + ask) / 2.0, ask, bid, pm, sigs, score, sim, why)
         elif w["first"] is None and w["trades"] == 0 and window_len - left < ENTRY_AFTER:
             act = "waiting"; why += " Waiting %d s before the first bet (reaction test)." % int(ENTRY_AFTER - (window_len - left))
+        elif w["first"] is None and w["trades"] == 0 and not _in_session(win):
+            act = "skipped"; why += " Outside this strategy's trading hours (time-of-day test), so no new bet this round."
         elif MULT_SIDE and w["first"] is None and w["trades"] == 0 and ENTRY_UNTIL > 0 and window_len - left > ENTRY_UNTIL:
             act = "skipped"; why += " More than %d minutes into the round, so no new bet this round (Kylar's rule)." % (ENTRY_UNTIL // 60)
         elif w["first"] is None and w["trades"] == 0 and (MIN_BET > 0 or ALL_IN or MULT_SIDE or max(eU, eD) > EDGE_MIN):   # min bet above 0 = must bet every round

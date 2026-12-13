@@ -58,3 +58,6 @@ Kylar asked for a cleanup after weeks of testing. Results are practice money, af
 ## Next
 - Read `v_take25_flip` and `v_mult25` after about 300 rounds each, with paired comparisons against `v_take25` and `hold` on the same rounds.
 - Live stays OFF until Kylar says go.
+
+## 2026-12-12 retired from the active set (results since the Nov 28 restart)
+- `v_mult25_stop40` -$984 (112 rounds), `v_mult40` -$981 (58), `v_mult40_stop40` -$983 (59): wiped out and stopped trading; the loss cut and the +40% target both made Kylar's strategy worse. `v_take25_flip` -$1,306 (624 rounds): the opposite bet loses too. Code kept in `VARIANTS_RETIRED`. `v_mult25` (Kylar's original) stays.
