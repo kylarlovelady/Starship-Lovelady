@@ -1,7 +1,4 @@
-## 2026-11-09 20:07:01 tasks/queue/106-kalshi-signal-check.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-signal-check.md
-# Kalshi signal check (queue 106, Mon 09 20:07, practice money only)
+ check (queue 106, Mon 09 20:07, practice money only)
 
 ```
 SIGNAL CHECK v_hold_s500: 186 settled rounds with a BUY
@@ -553,5 +550,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/kalshi-tape-study.md (5 lines)
 ## 2026-12-12 19:58:01 tasks/queue/137-tape-study.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-tape-study2.md (59 lines)
+(exit 0)
+```
+
+## 2026-12-12 20:04:02 tasks/queue/138-tape-study.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/kalshi-tape-study3.md (57 lines)
 (exit 0)
 ```
