@@ -146,7 +146,7 @@ def main():
 
 if __name__ == "__main__":
     main()
-    if os.environ.get("INNOVATE") == "1":                  # OFF since 2026-11-28 (Kylar's cleanup): it kept inventing v_x experiments that all lost. Set INNOVATE=1 to turn back on.
+    if os.environ.get("INNOVATE") != "0":                  # ON again since 2026-12-12 (Kylar wants experiments; board capped at 12, laggards auto-retired). INNOVATE=0 turns it off.
         try:
             import innovate
             sys.argv = [sys.argv[0]]

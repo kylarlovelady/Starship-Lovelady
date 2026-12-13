@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# v10.5 restart: Kylar 2026-11-28 16:16: new practice wallets v_mult25_stop40, v_mult40, v_mult40_stop40 (his strategy with a -40% loss cut and/or a +40% target); v10.4 was: Kalshi cleanup
+# v10.6 restart: 2026-12-12 Kylar: innovator ON again (12 experiments max, laggards retired to variants-retired.json), time-of-day study; v10.5 was: v_mult wallets
 """BTC 15-minute call engine. PAPER MODE ONLY: it reads public data, makes one
 call per 15-minute window (UP / DOWN / NONE), scores itself, and writes
 market.json for the Markets page. It never places orders and never touches

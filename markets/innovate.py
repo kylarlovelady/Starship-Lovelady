@@ -9,7 +9,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 D = os.environ.get("MARKET_DIR", os.path.join(os.path.expanduser("~"), "market-data"))
-MAXDYN = 40         # nothing is ever retired: experiments only get added. When the board is full it stops inventing and says so.
+MAXDYN = 12         # board size (was 40 and became clutter). Experiments that lag their base by 10+ points after 40+ rounds are moved to variants-retired.json (kept, never deleted) so the board turns over.
 MIN_RETIRE_ROUNDS = 40
 LADDER = {"STOP_PCT": (0.15, 0.25, 0.35, 0.5, 0.65, 0.8), "EXIT_P": (5, 8, 15, 30, 50), "EXIT_D": (3, 4, 8, 12, 20), "MAX_TRADES": (1, 2, 3, 6, 10), "STAGE_GAP": (10, 25, 45, 90, 180),
           "ODDS_MARGIN": (0.0, 0.02, 0.04, 0.08, 0.15), "ENTRY_AFTER": (0, 60, 120, 240, 360, 480), "STOP_SMALL": (0, 5, 10, 25), "STOP_ON": (0, 1), "ODDS_SELL": (0, 1), "EXIT_ON": (0, 1), "FLIP": (0, 1)}
@@ -94,9 +94,15 @@ def main():
     for k in dyn:
         r = ret.get(k); refv = ret.get(dyn[k]["base"])
         if r and refv and r[1] >= MIN_RETIRE_ROUNDS and r[0] < refv[0] - 0.10:
-            lag.append("%s %+.1f%% vs %+.1f%% for plain %s (%d rounds)" % (dyn[k]["label"], 100 * r[0], 100 * refv[0], dyn[k]["base"], r[1]))
+            lag.append((k, "%s %+.1f%% vs %+.1f%% for plain %s (%d rounds)" % (dyn[k]["label"], 100 * r[0], 100 * refv[0], dyn[k]["base"], r[1])))
     if lag:
-        say("Lagging experiments (still trading, nothing is removed): " + "; ".join(lag[:3]), action="lag")
+        rp = os.path.join(D, "variants-retired.json")
+        try: old = json.load(open(rp))
+        except Exception: old = {}
+        for k, _ in lag:
+            old[k] = dyn.pop(k); changed = True
+        json.dump(old, open(rp, "w"))
+        say("Retired lagging experiments (moved to variants-retired.json, history kept): " + "; ".join(t for _, t in lag[:3]), action="lag")
     if len(dyn) >= MAXDYN:
         say("Experiment board is full (%d). Not inventing more until you clear space; every experiment keeps trading." % len(dyn), action="board")
     # 3) invent up to 2 new experiments by changing one thing about the best performers

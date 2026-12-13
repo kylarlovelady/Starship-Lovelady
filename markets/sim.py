@@ -147,7 +147,7 @@ def load_dynamic(DIR):
         return
     _DYN["mt"] = mt
     try:
-        raw = json.load(open(p)) if (mt and os.environ.get("INNOVATE") == "1") else {}   # auto-invented v_x experiments are OFF since 2026-11-28 (file kept; INNOVATE=1 turns them back on)
+        raw = json.load(open(p)) if (mt and os.environ.get("INNOVATE") != "0") else {}   # auto-invented v_x experiments are ON again since 2026-12-12 (Kylar wants experiments); INNOVATE=0 turns them off
     except (OSError, ValueError):
         raw = {}
     new = {}
