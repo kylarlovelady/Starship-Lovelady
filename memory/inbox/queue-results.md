@@ -1,4 +1,4 @@
-53% up) ', 5), ('Opening bet: it thinks UP is more likely (56% up) ', 5), ('Opening bet: it thinks DOWN is more likely (47% up', 5), ('Opening bet: it thinks UP is more likely (57% up) ', 4)]
+Opening bet: it thinks UP is more likely (57% up) ', 4)]
 
 SIGNAL SCORE vs the bet (score > 0 leans Up). 186 rounds have a score
   signals AGREE with the bet         108 rounds, won  66%, profit per $   +9.5%, total at the real stakes  +2977.93
@@ -576,5 +576,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/kalshi-errors.md
 ## 2026-12-13 19:55:02 tasks/queue/143-rounds-flag.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-rounds-flag.md
+(exit 0)
+```
+
+## 2026-12-13 19:58:02 tasks/queue/144-kalshi-sync.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/kalshi-sync.md
 (exit 0)
 ```
