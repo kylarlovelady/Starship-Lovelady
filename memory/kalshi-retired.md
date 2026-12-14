@@ -61,3 +61,6 @@ Kylar asked for a cleanup after weeks of testing. Results are practice money, af
 
 ## 2026-12-12 retired from the active set (results since the Nov 28 restart)
 - `v_mult25_stop40` -$984 (112 rounds), `v_mult40` -$981 (58), `v_mult40_stop40` -$983 (59): wiped out and stopped trading; the loss cut and the +40% target both made Kylar's strategy worse. `v_take25_flip` -$1,306 (624 rounds): the opposite bet loses too. Code kept in `VARIANTS_RETIRED`. `v_mult25` (Kylar's original) stays.
+
+## 2026-12-13 retired: `v_mult25` (filtered copy)
+Result -$486 over 107 rounds (64% wins). Not a fair test: the agent's old learned filters in buy() blocked most of its bets. Replaced by `v_mult25_raw` (same rule, filters off, fresh $1,000). Same bug had limited the candle wallets for their first day; fixed at the same time.

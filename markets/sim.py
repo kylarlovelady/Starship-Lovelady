@@ -58,6 +58,7 @@ WILD_CAP = 0.0          # forward test (2026-11-16): when Bitcoin has swung this
 WILD_RANGE = 3.0
 MULT_SIDE = 0           # Kylar's strategy (2026-11-28): 1 = open one bet per round on the side with the biggest multiplier (the cheaper side), no edge test, no staging
 PCT_BET = 0.0           # ...stake = this share of the whole wallet (0.25 = 25%); 0 = off
+RAW = 0                # 1 = a test of ONE rule: skip the old learned filters in buy() (entry cap, price minimum, news blackout, bad-price buckets, hindsight memory). Found 2026-12-13: they were silently blocking Kylar's strategy and the candle tests.
 CANDLE = 0             # candle test (2026-12-12): 1 = bet WITH an engulfing 1-minute candle at minute 2, 5 or 8; 2 = bet with 3-candle momentum at minute 5 or 8. 0 = off
 GATE_DAYS = 0           # time-of-day study (2026-12-12): 0 = any day, 1 = weekdays only, 2 = weekends only (New York clock) ...
 GATE_FROM, GATE_TO = 0.0, 24.0   # ...and new bets only between these New York hours (9.5 = 9:30 am). Open positions are still managed.
@@ -102,8 +103,8 @@ VARIANTS = {
     "v_hold_s25": ("Size test: hold to the end, $25 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 25.0, "FLAT_BET": 25.0}),
     "v_hold_s50": ("Size test: hold to the end, $50 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 50.0, "FLAT_BET": 50.0}),
     "v_hold_s100": ("Size test: hold to the end, $100 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 100.0, "FLAT_BET": 100.0}),
-    "v_engulf100": ('Candle test (2026-12-12): bet $100 WITH an engulfing 1-minute candle at minute 2, 5 or 8, hold to the end (history: +2.7c per contract after fees, both halves)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 1, 'MAX_TRADES': 1}),
-    "v_mom3_100": ('Candle test (2026-12-12): bet $100 WITH 3-candle momentum at minute 5 or 8, hold to the end (history: +0.9c per contract, small)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 2, 'MAX_TRADES': 1}),
+    "v_engulf100": ('Candle test (2026-12-12): bet $100 WITH an engulfing 1-minute candle at minute 2, 5 or 8, hold to the end (history: +2.7c per contract after fees, both halves)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 1, 'MAX_TRADES': 1, 'RAW': 1}),
+    "v_mom3_100": ('Candle test (2026-12-12): bet $100 WITH 3-candle momentum at minute 5 or 8, hold to the end (history: +0.9c per contract, small)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 2, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_hold_s100_nyam": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York mornings 9:30 to 12 (the best session in the study)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 9.5, 'GATE_TO': 12.0}),
     "v_hold_s100_nypm": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York afternoons 12 to 4 pm (the worst session; control to see if it keeps losing)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 12.0, 'GATE_TO': 16.0}),
     "v_hold_s100_wkend": ('Time-of-day test (2026-12-12): v_hold_s100 but only on weekends (all hours)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 2}),
@@ -112,6 +113,7 @@ VARIANTS = {
     "v_hold_s500": ("Size test: hold to the end, $500 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 500.0, "FLAT_BET": 500.0}),
     # FORWARD TESTS (Kylar's go 2026-11-09 20:22): same distance entries and $250 stake as v_hold_s250, one change each; judge only on rounds after this date.
     "v_mult25": ("Kylar's strategy (2026-11-28): 1 minute in, bet 25% of the whole wallet on the side with the biggest multiplier (the cheaper side), sell everything at +25%, otherwise hold to the end; no new bet after 6 minutes; one bet per round", "distance", {"MULT_SIDE": 1, "PCT_BET": 0.25, "ENTRY_AFTER": 60, "ENTRY_UNTIL": 360, "TAKE_PCT": 0.25, "STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "MIN_PROFIT_USD": 0.25, "CAP": 1.0e9, "ENTRY_MIN": 0.03}),
+    "v_mult25_raw": ("Kylar's strategy exactly, no old filters (2026-12-13): 1 minute in, bet 25% of the whole wallet on the side with the biggest multiplier (the cheaper side), sell everything at +25%, otherwise hold to the end; no new bet after 6 minutes; one bet per round", "distance", {"RAW": 1, "MULT_SIDE": 1, "PCT_BET": 0.25, "ENTRY_AFTER": 60, "ENTRY_UNTIL": 360, "TAKE_PCT": 0.25, "STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "MIN_PROFIT_USD": 0.25, "CAP": 1.0e9, "ENTRY_MIN": 0.03}),
     "v_mult25_stop40": ("Kylar's strategy plus a loss cut (2026-11-28): same as v_mult25 but sells the bet if it is down 40%", "distance", {'MULT_SIDE': 1, 'PCT_BET': 0.25, 'ENTRY_AFTER': 60, 'ENTRY_UNTIL': 360, 'TAKE_PCT': 0.25, 'STOP_ON': 1, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'MIN_PROFIT_USD': 0.25, 'CAP': 1000000000.0, 'ENTRY_MIN': 0.03, 'STOP_PCT': 0.4, 'STOP_SMALL': 0}),
     "v_mult40": ("Kylar's strategy with a bigger target (2026-11-28): same as v_mult25 but sells at +40% profit", "distance", {'MULT_SIDE': 1, 'PCT_BET': 0.25, 'ENTRY_AFTER': 60, 'ENTRY_UNTIL': 360, 'TAKE_PCT': 0.4, 'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'MIN_PROFIT_USD': 0.25, 'CAP': 1000000000.0, 'ENTRY_MIN': 0.03}),
     "v_mult40_stop40": ("Kylar's strategy, sell at +40% and cut a loss at -40% (2026-11-28)", "distance", {'MULT_SIDE': 1, 'PCT_BET': 0.25, 'ENTRY_AFTER': 60, 'ENTRY_UNTIL': 360, 'TAKE_PCT': 0.4, 'STOP_ON': 1, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'MIN_PROFIT_USD': 0.25, 'CAP': 1000000000.0, 'ENTRY_MIN': 0.03, 'STOP_PCT': 0.4, 'STOP_SMALL': 0}),
@@ -134,7 +136,7 @@ VARIANTS = {
 }
 # CLEANUP (Kylar 2026-11-28): weeks of tests, almost all lost after fees (see memory/kalshi-retired.md). Only this short list keeps trading.
 # Everything else stays defined in VARIANTS_RETIRED (nothing deleted) and its history stays in trades.jsonl. To bring one back, add its key here.
-KEEP_VARIANTS = {"v_engulf100", "v_mom3_100", "v_hold_s100_nyam", "v_hold_s100_nypm", "v_hold_s100_wkend", "v_hold_s100_london", "v_mult25", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_snipe"}
+KEEP_VARIANTS = {"v_mult25_raw", "v_engulf100", "v_mom3_100", "v_hold_s100_nyam", "v_hold_s100_nypm", "v_hold_s100_wkend", "v_hold_s100_london", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_snipe"}
 VARIANTS_RETIRED = {k: v for k, v in VARIANTS.items() if k not in KEEP_VARIANTS}
 VARIANTS = {k: v for k, v in VARIANTS.items() if k in KEEP_VARIANTS}
 STRATS.update({k: v[0] for k, v in VARIANTS.items()})
@@ -354,7 +356,7 @@ def buy(a, side, dollars, ask_up, bid_up, why=""):
     used = a["pos"]["cost"] if a["pos"] else 0.0
     if not _LIVE and _QSRC == "list":                  # no live order-book price this second: do not trade on the lagging list quote
         return False
-    if px > ENTRY_MAX + 1e-9 and _CUR != "hold":
+    if px > ENTRY_MAX + 1e-9 and _CUR != "hold" and not RAW:
         if not any(e.get("a") == "SKIP" and e.get("s") == _CUR and _T - e["t"] < 60 for e in _EV[-6:]):
           log_trade({"t": _T, "s": _CUR, "a": "SKIP", "side": side, "c": 0, "px": round(px, 3), "d": 0, "bal": round(a["bal"], 2), "why": "entry cap"})
           _EV.append({"t": _T, "s": _CUR, "a": "SKIP", "side": side, "c": 0, "px": round(px, 3), "d": 0, "bal": round(a["bal"], 2),
@@ -363,7 +365,7 @@ def buy(a, side, dollars, ask_up, bid_up, why=""):
             a["w"]["capped"] = a["w"].get("capped", 0) + 1
         return False
     why_no = None
-    if _CUR != "hold":
+    if _CUR != "hold" and not RAW:
         if _CUR == "swing":                            # swing has its own price rules; only the news blackout applies to it
             if BLACKOUT:
                 why_no = "a big US news release is due or just out (%s)" % BLACKOUT
@@ -389,7 +391,7 @@ def buy(a, side, dollars, ask_up, bid_up, why=""):
             _EV.append({"t": _T, "s": _CUR, "a": "SKIP", "side": side, "c": 0, "px": round(px, 3), "d": 0, "bal": round(a["bal"], 2), "why": "Not buying %s: %s." % (side, why_no), "mix": _MIX, "trace": _TRACE})
             log_trade({"t": _T, "s": _CUR, "a": "SKIP", "side": side, "c": 0, "px": round(px, 3), "d": 0, "bal": round(a["bal"], 2), "why": why_no})
         return False
-    if not (MIN_PRICE <= px <= MAX_PRICE):
+    if not (MIN_PRICE <= px <= MAX_PRICE) and not RAW:
         dollars = min(dollars, max(MIN_BET, FLOOR))   # no big bets on long shots or near-sure things
     if AGREE_SIZE > 0 and _FEAT.get("score") is not None:   # forward test: bigger stake when the signals agree with this side, smaller when they do not
         sc_ = _FEAT["score"] * (1 if side == "UP" else -1)
@@ -1077,7 +1079,7 @@ def step(S, now, win, window_len, price, strike, pm, kal, sigs, score, enabled, 
     items = [(n, n, a, enabled and (PRACTICE == "auto" or n == PRACTICE)) for n, a in sim["acc"].items() if n in STRATS]
     if run and run["status"] == "running":
         items.append(("run", auto_pick(sim) if run["strategy"] == "auto" else run["strategy"], run["acc"], True))
-    _OVK = ("STOP_ON", "STOP_PCT", "STOP_SMALL", "EXIT_ON", "EXIT_P", "EXIT_D", "MAX_TRADES", "STAGE_GAP", "ODDS_SELL", "ODDS_MARGIN", "ENTRY_AFTER", "FLIP", "ENTRY_MAX", "MAX_PRICE", "ALL_IN", "CAP", "TAKE_PCT", "MIN_PROFIT_USD", "FLAT_BET", "CHEAP_CAP", "WILD_CAP", "WILD_RANGE", "AGREE_SIZE", "DD_THROTTLE", "MIN_BET", "EDGE_MIN", "MULT_SIDE", "PCT_BET", "ENTRY_UNTIL", "ENTRY_MIN", "GATE_DAYS", "GATE_FROM", "GATE_TO", "CANDLE")
+    _OVK = ("STOP_ON", "STOP_PCT", "STOP_SMALL", "EXIT_ON", "EXIT_P", "EXIT_D", "MAX_TRADES", "STAGE_GAP", "ODDS_SELL", "ODDS_MARGIN", "ENTRY_AFTER", "FLIP", "ENTRY_MAX", "MAX_PRICE", "ALL_IN", "CAP", "TAKE_PCT", "MIN_PROFIT_USD", "FLAT_BET", "CHEAP_CAP", "WILD_CAP", "WILD_RANGE", "AGREE_SIZE", "DD_THROTTLE", "MIN_BET", "EDGE_MIN", "MULT_SIDE", "PCT_BET", "ENTRY_UNTIL", "ENTRY_MIN", "GATE_DAYS", "GATE_FROM", "GATE_TO", "CANDLE", "RAW")
     _g = globals()
     _BASE = {k: _g[k] for k in _OVK}
     for name, pname, a, enabled in items:

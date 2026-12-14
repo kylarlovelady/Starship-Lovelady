@@ -207,3 +207,5 @@ Leaderboard of all 91 practice strategies: nearly everything loses after fees; o
 2026-12-12 21:15 aggr-style tape recording started (7 exchanges + liquidations + OI + funding). Research notes in memory/kalshi-research.md. Published evidence (6,298 windows) says no 15-minute edge after fees; we test on our own data anyway. Re-run tape_study.py after about a week of tape data.
 
 2026-12-12 22:00 Study of 14 days: flow, liquidations, OI, RSI, Bollinger fade have no edge; engulfing 1-minute candle +2.7c per contract (both halves, rough t 1.4) and 3-candle momentum +0.9c are leads. Wallets v_engulf100, v_mom3_100 test them forward. Tape from 7 exchanges recording since 12-12 21:15; re-run tape_study.py in about a week.
+
+2026-12-13 19:55 BUG FOUND: old learned filters in buy() silently blocked single-rule tests (v_mult25 got 107 rounds in 2 weeks; candle wallets 1 bet). RAW flag added; v_mult25_raw replaces v_mult25. Earlier verdicts on v_mult25 and its variants (stop40, mult40) came from filtered runs and are not trustworthy; they ran with the filters too, so retest if wanted. Test rules one at a time with RAW=1.
