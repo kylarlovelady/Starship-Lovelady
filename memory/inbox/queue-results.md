@@ -1,8 +1,4 @@
-me/kylarlovelady/starship/memory/inbox/kalshi-size-rules.md
-# Kalshi size rules replay (queue 107, Mon 09 20:10, practice money only)
-
-```
-SIZE RULES REPLAY on 186 settled v_hold_s500 rounds (same entries, new stakes). Treat as hints, not proof.
+LES REPLAY on 186 settled v_hold_s500 rounds (same entries, new stakes). Treat as hints, not proof.
 
 rule                                                                                     profit worst drop  avg stake profit/$
 A. as recorded (about $5 or $480)                                                         +5385      5307        294    +9.8%
@@ -653,5 +649,11 @@ ok 159
 ## 2026-12-13 23:51:05 tasks/queue/160-multi-report.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/multi-backtest.md
+(exit 0)
+```
+
+## 2026-12-14 01:22:02 tasks/queue/161-multi-report.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/multi-backtest-volume.md
 (exit 0)
 ```
