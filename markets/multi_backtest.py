@@ -20,7 +20,8 @@ NY = ZoneInfo("America/New_York")
 SERIES = ["KXGOLD15M", "KXBTC15M", "KXWTI15M", "KXBRENT15M", "KXSILVER15M", "KXCOPPER15M", "KXNATGAS15M", "KXPLATINUM15M", "KXPALLADIUM15M",
           "KXEURUSD15M", "KXGBPUSD15M", "KXAUDUSD15M", "KXUSDJPY15M", "KXINX15M", "KXNDQ15M", "KX10YRRATE15M"]
 ENTRY = (14, 12, 10, 8, 6, 4, 2)
-SIDES = ("fav", "dog", "prev_same", "prev_opp", "mom_with", "mom_fade", "eng_with", "eng_fade")
+SIDES = ("fav", "dog", "prev_same", "prev_opp", "mom_with", "mom_fade", "eng_with", "eng_fade",
+         "vsp_with", "vsp_fade", "vhi_fav", "vhi_dog", "vlo_fav", "vlo_dog", "vhi_mom", "vlo_mom", "vhi_eng", "vsp_fav")
 EXITS = (("hold", None, None), ("tp10", 0.10, None), ("tp25", 0.25, None), ("tp40", 0.40, None), ("tp50", 0.50, None), ("tp25_sl40", 0.25, 0.40))
 
 def fee(p): return 0.07 * p * (1 - p)
@@ -74,7 +75,19 @@ def state(rows, close, mins):
         if r[0] <= tgt and tgt - r[0] <= 90: best = r
     return (best[1], best[2]) if best else None
 
-def decide(rnd, prev, ent, side):
+def cumvol(rnd, ent):
+    tgt = rnd["close"] - ent * 60
+    return sum(r[4] for r in rnd["c"] if r[0] <= tgt)
+
+def lastvol(rnd, ent):
+    """(volume of the last minute, mean volume of the earlier minutes) at the entry moment"""
+    tgt = rnd["close"] - ent * 60
+    v = [r[4] for r in rnd["c"] if r[0] <= tgt]
+    if len(v) < 3: return None
+    return v[-1], sum(v[:-1]) / (len(v) - 1)
+
+def decide(rnd, prev, ent, side, vr=None):
+    """vr = cumulative volume so far / median of the previous 100 rounds at the same minute (None if unknown)"""
     """-> 'U', 'D' or None"""
     rows = rnd["c"]; st = state(rows, rnd["close"], ent)
     if not st: return None
@@ -87,6 +100,23 @@ def decide(rnd, prev, ent, side):
         if prev is None: return None
         s = "U" if prev["res"] else "D"
         return s if side == "prev_same" else ("D" if s == "U" else "U")
+    if side.startswith("v"):
+        hi = vr is not None and vr >= 1.5; lo = vr is not None and vr <= 0.6
+        if side in ("vsp_with", "vsp_fade", "vsp_fav"):
+            lv = lastvol(rnd, ent); s1 = state(rows, rnd["close"], ent + 1)
+            if not lv or not s1 or lv[1] <= 0 or lv[0] < 2.5 * lv[1]: return None
+            mv = mid - (s1[0] + s1[1]) / 2.0
+            if side == "vsp_fav": return "U" if mid > 0.5 else "D"
+            if abs(mv) < 0.02: return None
+            up = mv > 0
+            if side == "vsp_fade": up = not up
+            return "U" if up else "D"
+        if side in ("vhi_fav", "vhi_dog") and hi: return ("U" if mid > 0.5 else "D") if side == "vhi_fav" else ("D" if mid > 0.5 else "U")
+        if side in ("vlo_fav", "vlo_dog") and lo: return ("U" if mid > 0.5 else "D") if side == "vlo_fav" else ("D" if mid > 0.5 else "U")
+        if side in ("vhi_mom", "vlo_mom", "vhi_eng"):
+            if not ((side != "vlo_mom" and hi) or (side == "vlo_mom" and lo)): return None
+            return decide(rnd, prev, ent, "eng_with" if side == "vhi_eng" else "mom_with")
+        return None
     s0 = state(rows, rnd["close"], ent + 3)
     if side.startswith("mom"):
         if not s0: return None
@@ -141,10 +171,15 @@ def report():
         sp = sorted((r["c"][len(r["c"]) // 2][2] - r["c"][len(r["c"]) // 2][1]) for r in rr)
         info[s] = (len(rr), sp[len(sp) // 2])
         for ent in ENTRY:
+            cv = [cumvol(r, ent) for r in rr]
+            vrs = []
+            for i in range(len(rr)):
+                w = sorted(cv[max(0, i - 100):i]); m = w[len(w) // 2] if len(w) >= 20 else 0
+                vrs.append(cv[i] / m if m > 0 else None)
             for side in SIDES:
                 decs = []
                 for i, r in enumerate(rr):
-                    sd = decide(r, rr[i - 1] if i else None, ent, side)
+                    sd = decide(r, rr[i - 1] if i else None, ent, side, vrs[i])
                     if sd: decs.append((r, sd))
                 if len(decs) < 40: continue
                 for ex, tp, sl in EXITS:

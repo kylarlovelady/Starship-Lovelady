@@ -32,3 +32,6 @@ Series: KXGOLD15M, KXSILVER15M, KXWTI15M, KXBRENT15M, KXCOPPER15M, KXNATGAS15M, 
 
 ## 2026-12-13 multi-market backtest, partial (gold, WTI, Brent, silver, copper, BTC)
 0 of 1,788 tests pass; all sessions negative after fees. Not an edge anywhere yet. Final report: memory/inbox/multi-backtest.md (queue 160).
+
+## 2026-12-14 volume signals
+Added to markets/multi_backtest.py (spike, high/low round volume). Per-minute volume comes from the Kalshi candles. Result: memory/inbox/multi-backtest-volume.md.
