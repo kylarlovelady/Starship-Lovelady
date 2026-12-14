@@ -1,8 +1,4 @@
- check (queue 106, Mon 09 20:07, practice money only)
-
-```
-SIGNAL CHECK v_hold_s500: 186 settled rounds with a BUY
-feature keys seen: [('el', 186), ('left', 186), ('pm', 186), ('score', 186)]
+'left', 186), ('pm', 186), ('score', 186)]
 
 SIZE: 115 big rounds (stake >= $50), 71 small (< $50)
   big   won  55%, avg price 50c, profit per $ staked +9.7%
@@ -556,5 +552,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/kalshi-tape-study2.md (59 lines)
 ## 2026-12-12 20:04:02 tasks/queue/138-tape-study.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-tape-study3.md (57 lines)
+(exit 0)
+```
+
+## 2026-12-13 19:37:02 tasks/queue/139-kalshi-update-1213.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/kalshi-update-1213.md
 (exit 0)
 ```
