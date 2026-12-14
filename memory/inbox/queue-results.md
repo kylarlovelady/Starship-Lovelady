@@ -1,18 +1,4 @@
-%, total at the real stakes  -1378.11
-  |score| 25-50, disagree              1 rounds, won 100%, profit per $  +34.4%, total at the real stakes     +1.79
-
-CHEAP SIDE (under 40c) by agreement:
-  cheap, signals agree                19 rounds, won  32%, profit per $  +12.0%, total at the real stakes  +1002.00
-  cheap, signals disagree             16 rounds, won  25%, profit per $  +41.8%, total at the real stakes  +3055.83
-
-TIME INTO THE ROUND of the first buy: [(0, 140), (1, 29), (3, 7), (2, 5), (5, 2), (4, 2)]
-```
-(exit 0)
-```
-
-## 2026-11-09 20:10:02 tasks/queue/107-kalshi-size-rules.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-size-rules.md
+me/kylarlovelady/starship/memory/inbox/kalshi-size-rules.md
 # Kalshi size rules replay (queue 107, Mon 09 20:10, practice money only)
 
 ```
@@ -624,6 +610,47 @@ ok
 ```
 
 ## 2026-12-13 22:58:23 tasks/queue/153-multi-report.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/multi-backtest.md
+(exit 0)
+```
+
+## 2026-12-13 23:31:02 tasks/queue/154-multi-fetch.sh
+```
+ok 154
+(exit 0)
+```
+
+## 2026-12-13 23:34:52 tasks/queue/155-multi-fetch.sh
+```
+(exit 0)
+```
+
+## 2026-12-13 23:38:42 tasks/queue/156-multi-fetch.sh
+```
+ok 156
+(exit 0)
+```
+
+## 2026-12-13 23:42:32 tasks/queue/157-multi-fetch.sh
+```
+ok 157
+(exit 0)
+```
+
+## 2026-12-13 23:46:23 tasks/queue/158-multi-fetch.sh
+```
+ok 158
+(exit 0)
+```
+
+## 2026-12-13 23:50:13 tasks/queue/159-multi-fetch.sh
+```
+ok 159
+(exit 0)
+```
+
+## 2026-12-13 23:51:05 tasks/queue/160-multi-report.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/multi-backtest.md
 (exit 0)
