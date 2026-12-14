@@ -1,4 +1,4 @@
- likely (56% up) ', 7), ('Opening bet: it thinks UP is more likely (65% up) ', 5), ('Opening bet: it thinks UP is more likely (54% up) ', 5), ('Opening bet: it thinks UP is more likely (53% up) ', 5)]
+5), ('Opening bet: it thinks UP is more likely (53% up) ', 5)]
   reasons logged on small rounds: [('Opening bet: it thinks UP is more likely (53% up) ', 5), ('Opening bet: it thinks UP is more likely (56% up) ', 5), ('Opening bet: it thinks DOWN is more likely (47% up', 5), ('Opening bet: it thinks UP is more likely (57% up) ', 4)]
 
 SIGNAL SCORE vs the bet (score > 0 leans Up). 186 rounds have a score
@@ -565,5 +565,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/kalshi-diagnose.md
 ## 2026-12-13 19:49:02 tasks/queue/141-verify-everything.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-verify.md
+(exit 0)
+```
+
+## 2026-12-13 19:52:02 tasks/queue/142-agent-errors.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/kalshi-errors.md
 (exit 0)
 ```
