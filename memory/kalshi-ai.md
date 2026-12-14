@@ -209,3 +209,5 @@ Leaderboard of all 91 practice strategies: nearly everything loses after fees; o
 2026-12-12 22:00 Study of 14 days: flow, liquidations, OI, RSI, Bollinger fade have no edge; engulfing 1-minute candle +2.7c per contract (both halves, rough t 1.4) and 3-candle momentum +0.9c are leads. Wallets v_engulf100, v_mom3_100 test them forward. Tape from 7 exchanges recording since 12-12 21:15; re-run tape_study.py in about a week.
 
 2026-12-13 19:55 BUG FOUND: old learned filters in buy() silently blocked single-rule tests (v_mult25 got 107 rounds in 2 weeks; candle wallets 1 bet). RAW flag added; v_mult25_raw replaces v_mult25. Earlier verdicts on v_mult25 and its variants (stop40, mult40) came from filtered runs and are not trustworthy; they ran with the filters too, so retest if wanted. Test rules one at a time with RAW=1.
+
+2026-12-13 20:10 Full re-check: agent healthy, new wallets trading, tape recording, results settled by Kalshi 96/96. The "rounds flag" (41 of 96) concerns the legacy calls.jsonl log, not the wallets; cause still open (low priority).
