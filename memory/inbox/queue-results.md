@@ -1,5 +1,4 @@
-nds, won  62%, profit per $  +12.7%, total at the real stakes  +2907.30
-  score exactly 0                      1 rounds, won   0%, profit per $ -100.0%, total at the real stakes   -499.99
+ -100.0%, total at the real stakes   -499.99
   |score| 0-10, agree                 72 rounds, won  65%, profit per $  +12.9%, total at the real stakes  +2651.28
   |score| 0-10, disagree              57 rounds, won  63%, profit per $  +12.3%, total at the real stakes  +2204.12
   |score| 10-25, agree                29 rounds, won  69%, profit per $  +18.9%, total at the real stakes  +1704.76
@@ -590,5 +589,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/kalshi-wallets-now.md
 ## 2026-12-13 20:04:01 tasks/queue/146-sim-alive.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-sim-alive.md
+(exit 0)
+```
+
+## 2026-12-13 22:34:01 tasks/queue/147-commodity-probe.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/commodity-probe.md
 (exit 0)
 ```
