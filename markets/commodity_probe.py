@@ -18,11 +18,11 @@ def main():
         except Exception as e:
             print("category %s: %s" % (cat, str(e)[:80])); continue
         n = 0
-        for x in d.get("series", []):
+        for x in (d.get("series") or []):
             t = x.get("ticker", ""); title = x.get("title", "")
             if "15M" in t.upper() or "15 min" in title.lower() or "15-min" in title.lower() or x.get("frequency") in ("fifteen_min",):
-                found[t] = (cat, title, x.get("frequency")); n += 1
-        print("category %-24s %3d series, %d are 15-minute" % (cat, len(d.get("series", [])), n))
+                found[t] = (cat, title, x.get("frequency")); n += 1; print("   found", t, "|", title[:60])
+        print("category %-24s %3d series, %d are 15-minute" % (cat, len(d.get("series") or []), n))
     # also look for likely tickers directly
     for t in ("KXGOLD15M", "KXSILVER15M", "KXWTI15M", "KXWTIOIL15M", "KXOIL15M", "KXBRENT15M", "KXCOPPER15M", "KXNATGAS15M", "KXXAU15M", "KXXAG15M", "KXWTI15", "KXGOLD", "KXSILVER"):
         if t not in found:
