@@ -1,5 +1,4 @@
-he bet         108 rounds, won  66%, profit per $   +9.5%, total at the real stakes  +2977.93
-  signals DISAGREE with the bet       77 rounds, won  62%, profit per $  +12.7%, total at the real stakes  +2907.30
+nds, won  62%, profit per $  +12.7%, total at the real stakes  +2907.30
   score exactly 0                      1 rounds, won   0%, profit per $ -100.0%, total at the real stakes   -499.99
   |score| 0-10, agree                 72 rounds, won  65%, profit per $  +12.9%, total at the real stakes  +2651.28
   |score| 0-10, disagree              57 rounds, won  63%, profit per $  +12.3%, total at the real stakes  +2204.12
@@ -585,5 +584,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/kalshi-sync.md
 ## 2026-12-13 20:01:01 tasks/queue/145-new-wallets-trading.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-wallets-now.md
+(exit 0)
+```
+
+## 2026-12-13 20:04:01 tasks/queue/146-sim-alive.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/kalshi-sim-alive.md
 (exit 0)
 ```
