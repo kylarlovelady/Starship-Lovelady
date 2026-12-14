@@ -1,7 +1,4 @@
-'left', 186), ('pm', 186), ('score', 186)]
-
-SIZE: 115 big rounds (stake >= $50), 71 small (< $50)
-  big   won  55%, avg price 50c, profit per $ staked +9.7%
+ staked +9.7%
   small won  79%, avg price 60c, profit per $ staked +27.4%
   reasons logged on big rounds : [('Opening bet: it thinks UP is more likely (56% up) ', 7), ('Opening bet: it thinks UP is more likely (65% up) ', 5), ('Opening bet: it thinks UP is more likely (54% up) ', 5), ('Opening bet: it thinks UP is more likely (53% up) ', 5)]
   reasons logged on small rounds: [('Opening bet: it thinks UP is more likely (53% up) ', 5), ('Opening bet: it thinks UP is more likely (56% up) ', 5), ('Opening bet: it thinks DOWN is more likely (47% up', 5), ('Opening bet: it thinks UP is more likely (57% up) ', 4)]
@@ -558,5 +555,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/kalshi-tape-study3.md (57 lines)
 ## 2026-12-13 19:37:02 tasks/queue/139-kalshi-update-1213.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-update-1213.md
+(exit 0)
+```
+
+## 2026-12-13 19:40:02 tasks/queue/140-candle-diagnose.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/kalshi-diagnose.md
 (exit 0)
 ```
