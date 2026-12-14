@@ -1,0 +1,28 @@
+## fetch run 149 (Sun 13 22:43)
+KXGOLD15M        cached +447, still to fetch 0
+KXBTC15M         cached +275, still to fetch 389
+fetched 722 rounds this run
+cached rounds so far: 722
+## fetch run 150 (Sun 13 22:46)
+KXGOLD15M        cached +1, still to fetch 0
+KXBTC15M         cached +389, still to fetch 0
+KXWTI15M         cached +339, still to fetch 141
+fetched 729 rounds this run
+cached rounds so far: 1451
+## fetch run 151 (Sun 13 22:50)
+KXGOLD15M        cached +0, still to fetch 0
+KXBTC15M         cached +0, still to fetch 0
+KXWTI15M         cached +141, still to fetch 0
+KXBRENT15M       cached +496, still to fetch 0
+KXSILVER15M      cached +85, still to fetch 362
+fetched 722 rounds this run
+cached rounds so far: 2173
+## fetch run 152 (Sun 13 22:54)
+KXGOLD15M        cached +0, still to fetch 0
+KXBTC15M         cached +0, still to fetch 0
+KXWTI15M         cached +0, still to fetch 0
+KXBRENT15M       cached +0, still to fetch 0
+KXSILVER15M      cached +362, still to fetch 0
+KXCOPPER15M      cached +350, still to fetch 97
+fetched 712 rounds this run
+cached rounds so far: 2885

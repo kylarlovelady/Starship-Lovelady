@@ -1,8 +1,4 @@
-stakes  +2651.28
-  |score| 0-10, disagree              57 rounds, won  63%, profit per $  +12.3%, total at the real stakes  +2204.12
-  |score| 10-25, agree                29 rounds, won  69%, profit per $  +18.9%, total at the real stakes  +1704.76
-  |score| 10-25, disagree             19 rounds, won  58%, profit per $  +14.1%, total at the real stakes   +701.39
-  |score| 25-50, agree                 7 rounds, won  57%, profit per $  -80.1%, total at the real stakes  -1378.11
+%, total at the real stakes  -1378.11
   |score| 25-50, disagree              1 rounds, won 100%, profit per $  +34.4%, total at the real stakes     +1.79
 
 CHEAP SIDE (under 40c) by agreement:
@@ -600,5 +596,35 @@ wrote /home/kylarlovelady/starship/memory/inbox/commodity-probe.md
 ## 2026-12-13 22:37:02 tasks/queue/148-commodity-probe.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/commodity-probe2.md
+(exit 0)
+```
+
+## 2026-12-13 22:43:02 tasks/queue/149-multi-fetch.sh
+```
+ok 
+(exit 0)
+```
+
+## 2026-12-13 22:46:52 tasks/queue/150-multi-fetch.sh
+```
+ok 
+(exit 0)
+```
+
+## 2026-12-13 22:50:42 tasks/queue/151-multi-fetch.sh
+```
+ok 
+(exit 0)
+```
+
+## 2026-12-13 22:54:32 tasks/queue/152-multi-fetch.sh
+```
+ok 
+(exit 0)
+```
+
+## 2026-12-13 22:58:23 tasks/queue/153-multi-report.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/multi-backtest.md
 (exit 0)
 ```
