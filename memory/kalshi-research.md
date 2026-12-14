@@ -29,3 +29,6 @@ Honest read: published evidence says no easy edge. Still worth testing on OUR da
 
 ## 2026-12-13 other Kalshi 15-minute markets
 Series: KXGOLD15M, KXSILVER15M, KXWTI15M, KXBRENT15M, KXCOPPER15M, KXNATGAS15M, KXPLATINUM15M, KXPALLADIUM15M, 20 currency pairs (KXEURUSD15M ...), Treasury yields (KX2YRRATE15M ...), KXINX15M, KXNDQ15M. Gold median $535k per round, Brent $14k, copper $19k, FX $2-8k, yields $1-2k. Backtest: markets/multi_backtest.py.
+
+## 2026-12-13 multi-market backtest, partial (gold, WTI, Brent, silver, copper, BTC)
+0 of 1,788 tests pass; all sessions negative after fees. Not an edge anywhere yet. Final report: memory/inbox/multi-backtest.md (queue 160).
