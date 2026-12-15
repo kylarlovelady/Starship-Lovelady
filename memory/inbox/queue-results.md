@@ -1,5 +1,4 @@
-e profit/$
-A. as recorded (about $5 or $480)                                                         +5385      5307        294    +9.8%
+                       +5385      5307        294    +9.8%
 B. flat $250 every round                                                                  +7518      1842        250   +16.2%
 C. flat $100 every round                                                                  +3007       737        100   +16.2%
 D. cheap side (<40c) capped at $100, rest $250                                            +6275      1635        222   +15.2%
@@ -663,6 +662,12 @@ wrote /home/kylarlovelady/starship/memory/inbox/home-inventory.md
 ```
 
 ## 2026-12-15 09:07:02 tasks/queue/163-unmute-mic.sh
+```
+done
+(exit 0)
+```
+
+## 2026-12-15 09:13:02 tasks/queue/164-why-no-reply.sh
 ```
 done
 (exit 0)
