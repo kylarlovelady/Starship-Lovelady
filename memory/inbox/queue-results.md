@@ -1,6 +1,4 @@
-r": "KXBTC15M-26NOV092130-30", "live": false, "ask": 0.18, "bid": 0.17, "v": 5, "q": "book", "f": {"el": 4
-{"t": 1794277845, "s": "v_hold_s250", "a": "BUY", "side": "DOWN", "c": 8, "px": 0.7, "d": 5.6, "bal": 3127.52, "why": "Opening bet: it thinks DOWN is more likely (37% up) and has to bet every round.", "g": null, "ticker": "KXBTC15M-26NOV092145-45", "live": false, "ask": 0.31, "bid": 0.3, "v": 5, "q": "book", "f": {"el": 45, "lef
-{"t": 1794277845, "s": "v_hold_s250_cheap100", "a": "BUY", "side": "DOWN", "c": 8, "px": 0.7, "d": 5.6, "bal": 994.28, "why": "Opening bet: it thinks DOWN is more likely (37% up) and has to bet every round.", "g": null, "ticker": "KXBTC15M-26NOV092145-45", "live": false, "ask": 0.31, "bid": 0.3, "v": 5, "q": "book", "f": {"el": 
+"DOWN", "c": 8, "px": 0.7, "d": 5.6, "bal": 994.28, "why": "Opening bet: it thinks DOWN is more likely (37% up) and has to bet every round.", "g": null, "ticker": "KXBTC15M-26NOV092145-45", "live": false, "ask": 0.31, "bid": 0.3, "v": 5, "q": "book", "f": {"el": 
 {"t": 1794277845, "s": "v_hold_s250_agree", "a": "BUY", "side": "DOWN", "c": 8, "px": 0.7, "d": 5.6, "bal": 994.28, "why": "Opening bet: it thinks DOWN is more likely (37% up) and has to bet every round.", "g": null, "ticker": "KXBTC15M-26NOV092145-45", "live": false, "ask": 0.31, "bid": 0.3, "v": 5, "q": "book", "f": {"el": 45,
 buys with sz logged: 75
 (exit 0)
@@ -784,5 +782,29 @@ wrote /home/kylarlovelady/starship/memory/inbox/oracle-study-186.md
 ## 2026-12-15 14:25:20 tasks/queue/187-oracle-study.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/oracle-study-187.md
+(exit 0)
+```
+
+## 2026-12-15 14:28:02 tasks/queue/1810-oracle-delay40.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/oracle-delay40.md
+(exit 0)
+```
+
+## 2026-12-15 14:28:24 tasks/queue/188-oracle-delay10.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/oracle-delay10.md
+(exit 0)
+```
+
+## 2026-12-15 14:28:45 tasks/queue/189-oracle-delay20.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/oracle-delay20.md
+(exit 0)
+```
+
+## 2026-12-15 14:29:07 tasks/queue/191-quote-staleness.sh
+```
+done
 (exit 0)
 ```
