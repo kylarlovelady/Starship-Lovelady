@@ -81,3 +81,6 @@ Updated 2026-11-04. Imported from the old "Hub Notes" doc (kept as an untouched 
 
 ## 2026-12-15 home inventory (queue 162)
 HA integrations: wyoming (whisper, piper, openwakeword, main hub), OpenAI conversation/STT/TTS, ElevenLabs, mobile apps (2 phones), jarvis_hub, HACS. No Blink, thermostat, timers or alarms yet. Plan and order: see changelog 2026-12-15 08:55.
+
+## 2026-12-15 screen
+The touch screen (own Pi + case, kitchen-screen project) is the Pi 5 hub's screen; main purpose is the Home Assistant dashboard (alarms, timers, Blink cameras, thermostat).
