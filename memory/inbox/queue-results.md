@@ -1,8 +1,4 @@
-ome/kylarlovelady/market-data/sim.json'
-(exit 0)
-```
-
-## 2026-11-09 20:31:02 tasks/queue/109-kalshi-new-wallets-check.sh
+-wallets-check.sh
 ```
 agent: active  now: 20:31
 v_hold_s250 buys: 306
@@ -747,3 +743,6 @@ done
 done
 (exit 0)
 ```
+
+## 2026-12-15 11:31:01 tasks/queue/179-time-the-reply.sh
+REFUSED: contains a command on the deny list

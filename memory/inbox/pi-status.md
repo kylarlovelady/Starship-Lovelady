@@ -2,22 +2,22 @@
 Freshness = the git commit time of this file. Ages below are counted at the moment of the snapshot.
 
 ## Pi
-- up 3 weeks, 6 days, 12 minutes; temp 40.0'C; throttled flags 0x0 (0x0 is clean); memory 36%; disk 14%
+- up 3 weeks, 6 days, 13 minutes; temp 38.9'C; throttled flags 0x0 (0x0 is clean); memory 36%; disk 14%
 
 ## Services
 - active: market-agent, phone-voice, tailscaled, docker, hub-dashboard, hub-devices, hub-kdp, hub-lights, hub-memlog, hub-oled, hub-outage, hub-satellite, hub-voice, hub-watchdog
 - NOT active: none
 - failed units: none
-- containers: alarmd Up 34 minutes; openwakeword Up 46 minutes; whisper Up 3 weeks (healthy); piper Up 3 weeks (healthy); pihole Up 3 weeks (healthy); homeassistant Up 31 minutes
+- containers: alarmd Up 35 minutes; openwakeword Up 47 minutes; whisper Up 3 weeks (healthy); piper Up 3 weeks (healthy); pihole Up 3 weeks (healthy); homeassistant Up 32 minutes
 
 ## Sync and schedule
-- Pi repo copy at: f1d89a8 30 minutes ago: Jarvis notes and feedback summary sync
-- last notes sync result: push failed (run tasks/pi_push_setup.sh)
+- Pi repo copy at: dd85244 59 seconds ago: Jarvis notes and feedback summary sync
+- last notes sync result: notes pushed to the repo
 - cron jobs (script names): crew-update.sh, market-watchdog, market-supervisor, market-lab, memory_sync.sh, starship-alerts, kalshi-data-sync, task-queue, series-catalog, jarvis-mic, jarvis-watch
 
 ## Markets agent (practice money)
 - agent data last written: 0 min ago; mode shown by the agent: ?; live-run flags: {"live_run_active": false, "last_run_live": false}
-- supervisor report (23 min ago), first lines:
+- supervisor report (24 min ago), first lines:
     MARKET AGENT PROGRESS  Tue 15 Dec 11:07
     
     1. ALIVE
