@@ -4,8 +4,6 @@ floor = background noise level (16-bit scale, 0 to 32767); speech% = share of th
 
 | time | clip | secs | peak | avg | floor | speech% | tail quiet |
 |---|---|---|---|---|---|---|---|
-| Sat 14:57:31 | 554904962177057-wake.wav | 2.0 | 1930 | 307 | 228 | 0 | 2.0 |
-| Sat 14:58:20 | 554904962177057-stt.wav | 49.3 | 3834 | 298 | 231 | 0 | 10.4 |
 | Sun 09:41:51 | 733446915347315-wake.wav | 2.0 | 2354 | 523 | 331 | 0 | 2.0 |
 | Sun 09:42:58 | 733446915347315-stt.wav | 67.4 | 5792 | 384 | 235 | 5 | 7.9 |
 | Sun 11:09:45 | 800938192241472-wake.wav | 2.0 | 3333 | 417 | 230 | 15 | 0.6 |
@@ -34,6 +32,8 @@ floor = background noise level (16-bit scale, 0 to 32767); speech% = share of th
 | Wed 10:37:52 | 1061852366446027-stt.wav | 919.9 | 16075 | 407 | 264 | 5 | 0.6 |
 | Wed 10:37:52 | 1062511479214128-wake.wav | 2.0 | 2074 | 348 | 240 | 4 | 0.6 |
 | Wed 10:38:23 | 1062511479214128-stt.wav | 30.8 | 8531 | 562 | 292 | 12 | 0.0 |
+| Tue 09:59:57 | 2325687895218270-wake.wav | 2.0 | 16175 | 1056 | 66 | 37 | 0.1 |
+| Tue 10:00:07 | 2325687895218270-stt.wav | 10.1 | 16412 | 1120 | 48 | 38 | 0.0 |
 
 Median background noise floor: 258. Clips with less than 0.8 s of tail quiet: 16 of 35.
 
