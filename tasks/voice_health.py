@@ -32,6 +32,10 @@ def run():
     n_mic = lg.count("Mic service disconnected"); add("mic stream connected", n_mic < 3, "%d 'Mic service disconnected' lines in 6 min" % n_mic)
     tts = [l for l in lg.splitlines() if "type='error'" in l]; add("no speech errors", not tts, (tts[-1][-260:] if tts else "none in 6 min"))
     for nm, pt in (("wake word", 10400), ("speech to text", 10300), ("piper voice", 10200), ("satellite", 10700)): add(nm + " service answering", port(pt), "port %d" % pt)
+    try:
+        import urllib.request
+        h = json.load(urllib.request.urlopen("http://127.0.0.1:8096/health", timeout=3)); add("timer and alarm service (alarmd)", h.get("ok"), "%d timers/alarms saved, speaker %s" % (h.get("items", 0), h.get("speaker")))
+    except Exception as e: add("timer and alarm service (alarmd)", False, "not answering on port 8096: %s" % str(e)[:80])
     wl = sh("journalctl -u hub-satellite --since '-10 min' --no-pager | grep -c 'Streaming audio'").strip()
     try: wl = int(wl)
     except ValueError: wl = 0
