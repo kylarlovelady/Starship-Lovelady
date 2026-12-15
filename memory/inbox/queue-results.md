@@ -1,5 +1,4 @@
-": "KXBTC15M-26NOV092145-45", "live": false, "ask": 0.31, "bid": 0.3, "v": 5, "q": "book", "f": {"el": 
-{"t": 1794277845, "s": "v_hold_s250_agree", "a": "BUY", "side": "DOWN", "c": 8, "px": 0.7, "d": 5.6, "bal": 994.28, "why": "Opening bet: it thinks DOWN is more likely (37% up) and has to bet every round.", "g": null, "ticker": "KXBTC15M-26NOV092145-45", "live": false, "ask": 0.31, "bid": 0.3, "v": 5, "q": "book", "f": {"el": 45,
+": {"el": 45,
 buys with sz logged: 75
 (exit 0)
 ```
@@ -818,5 +817,23 @@ done
 ## 2026-12-15 14:34:02 tasks/queue/193-quote-sources.sh
 ```
 done
+(exit 0)
+```
+
+## 2026-12-15 14:37:02 tasks/queue/194-oracle-fresh0.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/oracle-fresh0.md
+(exit 0)
+```
+
+## 2026-12-15 14:39:37 tasks/queue/195-oracle-fresh10.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/oracle-fresh10.md
+(exit 0)
+```
+
+## 2026-12-15 14:39:54 tasks/queue/196-oracle-fresh20.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/oracle-fresh20.md
 (exit 0)
 ```
