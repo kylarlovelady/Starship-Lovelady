@@ -1,8 +1,4 @@
-"
-      1 "s": "v_hold_s5"
-      1 "s": "v_snipe"
-      1 "s": "v_x16217721"
-      1 "s": "v_x36215122"
+   1 "s": "v_x36215122"
 sim.json read: [Errno 2] No such file or directory: '/home/kylarlovelady/market-data/sim.json'
 (exit 0)
 ```
@@ -736,6 +732,12 @@ docker_run.sh --uri tcp://0.0.0.0:10400 --preload-model hey_jarvis --trigger-lev
 ```
 
 ## 2026-12-15 10:49:02 tasks/queue/176-latency.sh
+```
+done
+(exit 0)
+```
+
+## 2026-12-15 10:55:03 tasks/queue/177-alarmd-install.sh
 ```
 done
 (exit 0)
