@@ -1,5 +1,4 @@
-66   +15.3%
-F. KYLAR strong: $400 agree and |score|>=10, $200 agree, $75 split, $25 disagree          +4768      1607        166   +15.5%
+it, $25 disagree          +4768      1607        166   +15.5%
 G. opposite of Kylar: $250 if signals DISAGREE, $100 if agree                             +5197      1422        162   +17.2%
 H. size by price: $50 under 40c, $250 40-60c, $400 over 60c                               +7644      1866        289   +14.2%
 
@@ -696,6 +695,12 @@ done
 ```
 
 ## 2026-12-15 10:10:03 tasks/queue/169-elevenlabs-state.sh
+```
+done
+(exit 0)
+```
+
+## 2026-12-15 10:13:02 tasks/queue/170-restart-ha.sh
 ```
 done
 (exit 0)
