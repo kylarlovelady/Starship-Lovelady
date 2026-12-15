@@ -2,22 +2,22 @@
 Freshness = the git commit time of this file. Ages below are counted at the moment of the snapshot.
 
 ## Pi
-- up 3 weeks, 5 days, 23 hours, 22 minutes; temp 45.5'C; throttled flags 0x0 (0x0 is clean); memory 37%; disk 14%
+- up 3 weeks, 5 days, 23 hours, 25 minutes; temp 39.5'C; throttled flags 0x0 (0x0 is clean); memory 35%; disk 14%
 
 ## Services
 - active: market-agent, phone-voice, tailscaled, docker, hub-dashboard, hub-devices, hub-kdp, hub-lights, hub-memlog, hub-oled, hub-outage, hub-satellite, hub-voice, hub-watchdog
 - NOT active: none
 - failed units: none
-- containers: openwakeword Up 6 minutes; whisper Up 3 weeks (healthy); piper Up 3 weeks (healthy); pihole Up 3 weeks (healthy); homeassistant Up 26 minutes
+- containers: openwakeword Up 20 seconds; whisper Up 3 weeks (healthy); piper Up 3 weeks (healthy); pihole Up 3 weeks (healthy); homeassistant Up 30 minutes
 
 ## Sync and schedule
-- Pi repo copy at: cfc41ad 3 minutes ago: Queue 174: wake word options
+- Pi repo copy at: 097c93c 3 minutes ago: Wake word: hey_jarvis only, trigger-level 3 (queue 175); changelog
 - last notes sync result: notes pushed to the repo
 - cron jobs (script names): crew-update.sh, market-watchdog, market-supervisor, market-lab, memory_sync.sh, starship-alerts, kalshi-data-sync, task-queue, series-catalog, jarvis-mic, jarvis-watch
 
 ## Markets agent (practice money)
-- agent data last written: 7 min ago; mode shown by the agent: ?; live-run flags: {"live_run_active": false, "last_run_live": false}
-- supervisor report (33 min ago), first lines:
+- agent data last written: 0 min ago; mode shown by the agent: ?; live-run flags: {"live_run_active": false, "last_run_live": false}
+- supervisor report (36 min ago), first lines:
     MARKET AGENT PROGRESS  Tue 15 Dec 10:07
     
     1. ALIVE
@@ -45,7 +45,7 @@ Freshness = the git commit time of this file. Ages below are counted at the mome
             v_x56501772   -32.74 over  147 rounds, wins 5%   (+0.00 over +4 rounds since last check)
 
 ## Jarvis (phone voice), last 24 h
-- turns: 0; errors: 0; ignored blips: 0; last activity: 926.0 h ago
+- turns: 0; errors: 0; ignored blips: 0; last activity: 926.1 h ago
 - hang-ups: none
 - time to first words: no answers logged yet
 

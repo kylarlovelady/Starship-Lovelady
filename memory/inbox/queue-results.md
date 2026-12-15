@@ -1,12 +1,4 @@
-H. size by price: $50 under 40c, $250 40-60c, $400 over 60c                      first    +2368   second    +5276
-```
-(exit 0)
-```
-
-## 2026-11-09 20:25:02 tasks/queue/108-kalshi-check-restart.sh
-```
-agent: active
-Nov 09 20:24:05 LoveladyMainAiHub python3[2080]: collector updated, restarting
+ python3[2080]: collector updated, restarting
 0
       1 "s": "v_flow_flip"
       1 "s": "v_hold_s5"
@@ -734,5 +726,13 @@ done
 ## 2026-12-15 10:40:03 tasks/queue/174-wake-models.sh
 ```
 done
+(exit 0)
+```
+
+## 2026-12-15 10:43:02 tasks/queue/175-only-hey-jarvis.sh
+```
+wake container up: hey_jarvis, trigger-level 3, threshold 0.9
+active
+docker_run.sh --uri tcp://0.0.0.0:10400 --preload-model hey_jarvis --trigger-level 3 --threshold 0.9
 (exit 0)
 ```
