@@ -35,3 +35,6 @@ Series: KXGOLD15M, KXSILVER15M, KXWTI15M, KXBRENT15M, KXCOPPER15M, KXNATGAS15M, 
 
 ## 2026-12-14 volume signals
 Added to markets/multi_backtest.py (spike, high/low round volume). Per-minute volume comes from the Kalshi candles. Result: memory/inbox/multi-backtest-volume.md.
+
+## 2026-12-15 stale quote warning
+Ticks field k (Kalshi markets list) is up to 45 s old; use ob (order book, ~1 s) for any study of prices. Oracle (spot vs target, time left, volatility) is well calibrated to Kalshi: no big edge; best lead +3.5c per contract (not proven). Point of control: no edge. See changelog 2026-12-15 14:50.
