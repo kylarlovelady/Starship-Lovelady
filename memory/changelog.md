@@ -51,6 +51,10 @@
 ## 2026-11-29 06:20 Daily check (scheduled)
 - Read inbox and Pi status (fresh, 6:00 am): all services active, 41.7 C, disk 13%, memory 24%, no failures, up 1 week 3 days 18 h (no new restart). No new Jarvis notes to file (inbox holds only auto reports and studies; queue 130/131 results already logged). Kalshi data fresh (snapshots 4:13 am); supervisor scoreboard (05:07): v_edge10_s100 +$1,028 and _dd +$953 over 1,487 rounds (15% wins, swinging, unproven), v_mult25 -$308 over 54 rounds, v_mult40 -$348 over 30, v_take25_flip -$70 over 54. kalshi-digest.md still empty. Home Jarvis 0 wake-ups in 24 h (mic muted), threshold left at 0.8. Phone Jarvis idle 537 h. Nothing in todo.md due today or tomorrow. Updated projects.md header and Kalshi row, wrote memory/brief.md. Stalled and waiting on Kylar: Kalshi API key (20 days), KDP re-upload (20 days), pink choice (7 days), kitchen screen Pi (18 days). Did not touch the Pi or Kalshi. Push status: see git log.
 
+## 2026-12-15 09:25 Home Jarvis no reply: mic fixed, speaker missing
+- Cause 1 (fixed, queue 166): the satellite's mic command pointed at sound card 3 but the USB cards had renumbered (mic is now card 2), so the log was full of "Mic service disconnected". run-hub.sh now uses plughw:CARD=AC44,DEV=0 (backup run-hub.sh.bak-name); satellite reconnected. Mic was also unmuted at 09:07 (queue 163, deletes ~/hub-dashboard/muted).
+- Cause 2 (open): the USB Pebble speaker is not detected by the Pi (no playback card besides HDMI); run-hub.sh plays to plughw:2,0, which no longer exists. NEXT: Kylar checks the speaker cable/power; then point snd-command at the speaker by name.
+
 ## 2026-12-15 09:05 Screen for the Pi 5 (Kylar)
 - Kylar has a touch screen with its own Pi and case (the "kitchen screen" Pi 5 thin client, see projects.md row 19 and the glassy Hub screen row) that will be the Pi 5's screen. Its main job: the Home Assistant screen (alarms, timers, cameras, thermostat shown and controlled there). Kitchen screen Pi has been quiet since Nov 11 and needs first boot at home; status: waiting for Kylar at home.
 
