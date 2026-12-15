@@ -91,3 +91,6 @@ def main():
 
 try: main()
 except Exception as e: print("jarvis_watch error:", e)
+try:
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import voice_health; voice_health.run()
+except Exception as e: print("voice_health error:", e)
