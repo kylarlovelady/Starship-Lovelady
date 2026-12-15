@@ -1,5 +1,4 @@
-agree first     +697   second    +4071
-  G. opposite of Kylar: $250 if signals DISAGREE, $100 if agree                    first     +493   second    +4704
+ISAGREE, $100 if agree                    first     +493   second    +4704
   H. size by price: $50 under 40c, $250 40-60c, $400 over 60c                      first    +2368   second    +5276
 ```
 (exit 0)
@@ -724,5 +723,11 @@ Updated Tue 15 10:34. **ALL OK**
 - OK   piper voice service answering: port 10200
 - OK   satellite service answering: port 10700
 - OK   no wake-ups (TV on, nobody talking): quiet
+(exit 0)
+```
+
+## 2026-12-15 10:37:02 tasks/queue/173-wake-log-lines.sh
+```
+done
 (exit 0)
 ```

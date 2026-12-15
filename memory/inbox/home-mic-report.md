@@ -35,7 +35,7 @@ floor = background noise level (16-bit scale, 0 to 32767); speech% = share of th
 | Tue 10:24:52 | 2328935697950071-wake.wav | 2.0 | 4980 | 372 | 110 | 25 | 0.1 |
 | Tue 10:25:07 | 2328935697950071-stt.wav | 15.8 | 4591 | 394 | 125 | 35 | 0.6 |
 
-Median background noise floor: 258. Clips with less than 0.8 s of tail quiet: 19 of 34.
+Median background noise floor: 258. Clips with less than 0.8 s of tail quiet: 19 of 33.
 
 ## Satellite restarts by the watchdog (last 24 h)
 Dec 15 10:01:08 LoveladyMainAiHub python3[3049]: stuck in listening for 47s, restarting satellite
