@@ -65,13 +65,20 @@ def feats(m):
         if pc: f[nm + "_z"] = (m["px"] - pc) / (m["sig"] * math.sqrt(300.0)); f[nm + "_vs_strike"] = (pc - m["strike"]) / (m["sig"] * math.sqrt(max(m["left"], 1)))
     return f
 
+DELAY = float(os.environ.get("ORACLE_DELAY", "0"))      # seconds between seeing the signal and getting filled (tests whether the 'edge' is just a stale Kalshi quote)
+
 def settle(side, m, rs, exit_rule):
     """profit per contract (dollars) buying side at the ask; exit_rule None = hold, ('c', x) = sell when bid >= ask + x, ('p', x) = +x fraction"""
     cost = m["ua"] if side == "UP" else 1.0 - m["ub"]
+    path = m["path"]
+    if DELAY:
+        nxt = [q for q in m["path"] if q[0] <= m["left"] - DELAY]
+        if not nxt: return None
+        cost = nxt[0][2] if side == "UP" else 1.0 - nxt[0][1]; path = nxt[1:]
     if cost < 0.03 or cost > 0.97: return None
     if exit_rule:
         kind, x = exit_rule; tgt = cost + x if kind == "c" else cost * (1 + x)
-        for left, ub, ua in m["path"]:
+        for left, ub, ua in path:
             bid = ub if side == "UP" else 1.0 - ua
             if bid >= tgt: return bid - fee(bid) - cost - fee(cost), cost, 1.0
     w = 1.0 if rs == side else 0.0
