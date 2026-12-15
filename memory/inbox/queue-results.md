@@ -1,6 +1,4 @@
-LES REPLAY on 186 settled v_hold_s500 rounds (same entries, new stakes). Treat as hints, not proof.
-
-rule                                                                                     profit worst drop  avg stake profit/$
+                                                 profit worst drop  avg stake profit/$
 A. as recorded (about $5 or $480)                                                         +5385      5307        294    +9.8%
 B. flat $250 every round                                                                  +7518      1842        250   +16.2%
 C. flat $100 every round                                                                  +3007       737        100   +16.2%
@@ -655,5 +653,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/multi-backtest.md
 ## 2026-12-14 01:22:02 tasks/queue/161-multi-report.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/multi-backtest-volume.md
+(exit 0)
+```
+
+## 2026-12-15 08:52:02 tasks/queue/162-home-inventory.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/home-inventory.md
 (exit 0)
 ```
