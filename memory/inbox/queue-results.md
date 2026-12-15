@@ -1,12 +1,4 @@
-lar: $250 if signals DISAGREE, $100 if agree                             +5197      1422        162   +17.2%
-H. size by price: $50 under 40c, $250 40-60c, $400 over 60c                               +7644      1866        289   +14.2%
-
-SAME RULES, FIRST HALF vs SECOND HALF of the rounds (does the ranking hold on rounds it did not see?)
-  B. flat $250 every round                                                         first    +1155   second    +6363
-  C. flat $100 every round                                                         first     +462   second    +2545
-  D. cheap side (<40c) capped at $100, rest $250                                   first    +1141   second    +5133
-  E. KYLAR: $250 if signals agree, $100 if split, $50 if disagree                  first    +1264   second    +3485
-  F. KYLAR strong: $400 agree and |score|>=10, $200 agree, $75 split, $25 disagree first     +697   second    +4071
+agree first     +697   second    +4071
   G. opposite of Kylar: $250 if signals DISAGREE, $100 if agree                    first     +493   second    +4704
   H. size by price: $50 under 40c, $250 40-60c, $400 over 60c                      first    +2368   second    +5276
 ```
@@ -708,5 +700,29 @@ done
 ## 2026-12-15 10:31:02 tasks/queue/171-false-trigger.sh
 ```
 done
+(exit 0)
+```
+
+## 2026-12-15 10:34:01 tasks/queue/172-tune-and-health.sh
+```
+old threshold: 0.8 new: 0.9
+container up with threshold 0.9
+active
+# Home voice health (auto, every 5 minutes)
+
+Updated Tue 15 10:34. **ALL OK**
+
+- OK   microphone card present: AC-44 USB mic found
+- OK   speaker card present: Pebble speaker found
+- OK   speaker setting matches card: run-hub.sh plays to card 2, the Pebble is card 2
+- OK   mic setting uses the card name: run-hub.sh mic command: by name
+- OK   satellite service running: active
+- OK   mic stream connected: 0 'Mic service disconnected' lines in 6 min
+- OK   no speech errors: none in 6 min
+- OK   wake word service answering: port 10400
+- OK   speech to text service answering: port 10300
+- OK   piper voice service answering: port 10200
+- OK   satellite service answering: port 10700
+- OK   no wake-ups (TV on, nobody talking): quiet
 (exit 0)
 ```
