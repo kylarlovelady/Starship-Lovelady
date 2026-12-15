@@ -5,7 +5,7 @@ cd ~/starship/markets || exit 1
 OUT=~/starship/memory/inbox/quote-staleness.md
 { echo "# Quote staleness ($(date '+%a %d %H:%M'))"; python3 - <<'PY'
 import glob, json, os, statistics
-f = sorted(glob.glob(os.path.expanduser("~/market-data/ticks-*.jsonl")))[-2]; print(f)
+f = sorted(glob.glob(os.path.expanduser("~/market-data/ticks-*.jsonl")))[-1]; print(f)
 prev = None; runs = []; start = None; n = 0; dts = []; lt = None
 for l in open(f):
     try: r = json.loads(l)
@@ -17,9 +17,9 @@ for l in open(f):
     if q != prev:
         if start is not None: runs.append(t - start)
         start = t; prev = q
-    if n > 40000: break
+    if n > 60000: break
 print("rows", n, "median seconds between rows %.2f" % statistics.median(dts))
-runs.sort(); print("quote unchanged for (seconds): median %.1f, p75 %.1f, p90 %.1f, max %.1f; %d changes in %d rows" % (statistics.median(runs), runs[int(.75*len(runs))], runs[int(.9*len(runs))], runs[-1], len(runs), n))
+runs.sort() or runs.append(0.0); print("quote unchanged for (seconds): median %.1f, p75 %.1f, p90 %.1f, max %.1f; %d changes in %d rows" % (statistics.median(runs), runs[int(.75*len(runs))], runs[int(.9*len(runs))], runs[-1], len(runs), n))
 print("keys in a row:", sorted(r.keys())); print("keys in k:", sorted(k.keys())); print("keys in ks.cur:", sorted(((r.get("ks") or {}).get("cur") or {}).keys())[:40])
 PY
 } > "$OUT" 2>&1
