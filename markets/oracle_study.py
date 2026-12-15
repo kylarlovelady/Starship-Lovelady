@@ -1,302 +1,165 @@
 #!/usr/bin/env python3
-"""READ-ONLY hindsight study: what was the best possible trade in every recorded round, and which signals (known BEFORE the trade) went with it?
-Trades nothing. Uses ~/market-data/ticks-*.jsonl[.gz] (per-second recordings) and history/rounds.jsonl (real Kalshi results).
-Part A  oracle: best single buy per round in hindsight (cheapest ask of the side that went on to win, after fee), and when in the round it was.
-Part B  signal power: at fixed checkpoints (seconds left) every feature is measured; AUC says how well it predicts UP/DOWN on its own
-        (0.50 = useless). 'vs market' = does it still help once the Kalshi price (the crowd's guess) is taken into account? Each AUC is also
-        shown for the older half and the newer half of the rounds: a real signal keeps its sign in both halves.
-Part C  simple edge rule: model chance from z-score vs the Kalshi ask, buy when the gap is big enough, after fee.
-Run: python3 oracle_study.py [days=7]. Output: ~/starship/memory/inbox/oracle-study.md"""
-import glob, gzip, json, math, os, sys, time, collections, statistics
-D = os.path.expanduser(os.environ.get("MARKET_DIR", "~/market-data"))
-days = float(sys.argv[1]) if len(sys.argv) > 1 else 3
-OUT = os.environ.get('OUTF', os.path.expanduser('~/starship/memory/inbox/oracle-study.md'))
-CPS = (600, 420, 300, 180, 90, 45)
-fee = lambda p: 0.07 * p * (1 - p)
-Phi = lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2)))
+"""ORACLE + POINT-OF-CONTROL STUDY (read-only, practice, fees in). Kylar 2026-12-15: learn to read the trend and scalp the 15-minute rounds, using what the free "oracle" chart tools show:
+  ORACLE   spot price vs the round's target (strike), time left, and recent volatility -> chance the round ends UP: P = Phi((spot - strike) / (sigma * sqrt(seconds left))).
+           If P is well above what Kalshi asks for YES (or 1-P above the NO ask), Kalshi is 'lagging'. We buy that side at the real ask and either hold to the end or SCALP (sell when the bid is +5c / +10c / +20% higher).
+  POC      point of control = the price level where the most dollars traded in the last 15 or 60 minutes (volume profile; volume = merged exchange tape when recorded, else Coinbase flow).
+           Signals: price stretched above POC (bet back down) or below (bet back up) = 'revert'; and the same signal followed = 'follow'; where POC sits against the target.
+  COMBO    oracle edge and POC revert agreeing.
+Moments: 12, 10, 8, 6, 4, 2.5 and 1.5 minutes left. One buy per round-moment at the real Kalshi ask. Per-day extracts are cached in ~/market-data/oracle-cache so re-runs are fast.
+    python3 oracle_study.py [days=14]      env ORACLE_BUDGET=seconds time box (run again to continue)"""
+import glob, json, math, os, random, sys, time
+from collections import deque
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tape_study import _rows, day_ok
+from hypothesis import fee
+from wallet_curve import outcomes
+D = os.environ.get("MARKET_DIR", os.path.join(os.path.expanduser("~"), "market-data"))
+CPS = (720, 600, 480, 360, 240, 150, 90)
 
+def phi(x): return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
 
-def num(x):
-    try:
-        return float(x)
-    except (TypeError, ValueError):
-        return None
+def poc(win, px):
+    b = max(5.0, px * 0.0004); h = {}
+    for _, p, v in win: k = round(p / b); h[k] = h.get(k, 0.0) + v
+    return max(h, key=h.get) * b if h else None
 
+def extract(pth, cut):
+    pxh = deque(); vol = deque(); state = {}; out = []; live = []
+    for r in _rows(pth):
+        t = r.get("t"); k = r.get("k") or {}; tk = k.get("ticker")
+        if not t or t < cut or not tk or r.get("left") is None or not r.get("px"): continue
+        px = float(r["px"]); left = r["left"]
+        pxh.append((t, px))
+        while pxh and t - pxh[0][0] > 330: pxh.popleft()
+        v = 0.0
+        for ex, a in (r.get("tape") or {}).items(): v += (a[0] or 0) + (a[1] or 0)
+        if not v: fl = r.get("flow") or {}; v = (fl.get("buy_usd") or 0) + (fl.get("sell_usd") or 0)
+        vol.append((t, px, v or 1.0))
+        while vol and t - vol[0][0] > 3600: vol.popleft()
+        try: ub = float(k.get("yes_bid_dollars") or k["yes_bid"] / 100.0); ua = float(k.get("yes_ask_dollars") or k["yes_ask"] / 100.0)
+        except Exception: continue
+        for m in live:                                    # path after each moment, for the scalp exits
+            if m["tk"] == tk and left <= m["lastleft"] - 5 and left >= 8: m["path"].append((left, ub, ua)); m["lastleft"] = left
+        st = state.setdefault(tk, set())
+        for cp in CPS:
+            if cp in st or left > cp or left < cp - 20: continue
+            st.add(cp)
+            try: strike = float(k["floor_strike"])
+            except Exception: continue
+            if not (0.02 < ua < 0.99 and 0.01 < ub < 0.98) or len(pxh) < 40: continue
+            ps = list(pxh); sq = sum((ps[i + 1][1] - ps[i][1]) ** 2 for i in range(len(ps) - 1)); dt = ps[-1][0] - ps[0][0]
+            if dt < 60 or sq <= 0: continue
+            sig = math.sqrt(sq / dt)                      # dollars per sqrt(second)
+            p15 = poc([w for w in vol if t - w[0] <= 900], px); p60 = poc(list(vol), px)
+            m = {"tk": tk, "cp": cp, "t": t, "px": px, "strike": strike, "sig": sig, "ua": ua, "ub": ub, "p15": p15, "p60": p60, "left": left, "lastleft": left, "path": []}
+            out.append(m); live.append(m)
+        live = [m for m in live if m["tk"] == tk or m["lastleft"] > left]
+        live = [m for m in live if m["lastleft"] > 8]
+    for m in out: m.pop("lastleft", None)
+    return out
 
-def lv(x):
-    try:
-        return [(float(a), float(b)) for a, b in x]
-    except Exception:
-        return []
+def feats(m):
+    d = m["px"] - m["strike"]; z = d / (m["sig"] * math.sqrt(max(m["left"], 1)))
+    p = phi(max(-8, min(8, z))); f = {"p_up": p, "oracle_yes": p - m["ua"], "oracle_no": (1 - p) - (1 - m["ub"])}
+    for nm, pc in (("poc15", m["p15"]), ("poc60", m["p60"])):
+        if pc: f[nm + "_z"] = (m["px"] - pc) / (m["sig"] * math.sqrt(300.0)); f[nm + "_vs_strike"] = (pc - m["strike"]) / (m["sig"] * math.sqrt(max(m["left"], 1)))
+    return f
 
+def settle(side, m, rs, exit_rule):
+    """profit per contract (dollars) buying side at the ask; exit_rule None = hold, ('c', x) = sell when bid >= ask + x, ('p', x) = +x fraction"""
+    cost = m["ua"] if side == "UP" else 1.0 - m["ub"]
+    if cost < 0.03 or cost > 0.97: return None
+    if exit_rule:
+        kind, x = exit_rule; tgt = cost + x if kind == "c" else cost * (1 + x)
+        for left, ub, ua in m["path"]:
+            bid = ub if side == "UP" else 1.0 - ua
+            if bid >= tgt: return bid - fee(bid) - cost - fee(cost), cost, 1.0
+    w = 1.0 if rs == side else 0.0
+    return w - cost - fee(cost), cost, w
 
-def asks_raw(r):
-    ob = r.get("ob") or {}
-    y = lv(ob.get("yes_dollars") or ob.get("yes") or [])
-    n = lv(ob.get("no_dollars") or ob.get("no") or [])
-    if not y or not n:
-        return None
-    sc = 1.0 if max(a for a, b in y + n) <= 1.0 else 100.0
-    yb = max(a for a, b in y) / sc
-    nb = max(a for a, b in n) / sc
-    imb = None
-    ys = sum(b for a, b in y); ns = sum(b for a, b in n)
-    if ys + ns > 0:
-        imb = (ys - ns) / (ys + ns)
-    return 1 - nb, 1 - yb, imb
+def main():
+    days = float(sys.argv[1]) if len(sys.argv) > 1 else 14
+    budget = float(os.environ.get("ORACLE_BUDGET", "0")); t_start = time.time(); skipped = 0
+    cut = time.time() - days * 86400; res = outcomes()
+    cdir = os.path.join(D, "oracle-cache"); os.makedirs(cdir, exist_ok=True); ms = []
+    for pth in sorted(glob.glob(os.path.join(D, "ticks-*.jsonl*"))):
+        if not day_ok(pth, cut): continue
+        day = os.path.basename(pth).split("-")[1][:8]; cf = os.path.join(cdir, day + ".json"); rows = None
+        if os.path.exists(cf) and time.strftime("%Y%m%d") != day:
+            try: rows = json.load(open(cf))
+            except Exception: rows = None
+        if rows is None and budget and time.time() - t_start > budget: skipped += 1; continue
+        if rows is None:
+            rows = extract(pth, cut)
+            if time.strftime("%Y%m%d") != day:
+                try: json.dump(rows, open(cf, "w"))
+                except OSError: pass
+        ms += [m for m in rows if m["tk"] in res]; print("  read %s: %d moments" % (day, len(ms)), file=sys.stderr, flush=True)
+    if skipped: print("PARTIAL RUN: %d days not read yet (time budget). Run again; finished days are cached." % skipped)
+    ms.sort(key=lambda m: m["t"]); half = len(ms) // 2
+    print("ORACLE + POC STUDY: %d round-moments from %d rounds, last %g days (practice, fees in)." % (len(ms), len({m["tk"] for m in ms}), days))
+    F = [feats(m) for m in ms]
+    def rules():
+        for thr in (0.03, 0.06, 0.10, 0.15):
+            yield "oracle>%.2f" % thr, lambda f, m, thr=thr: "UP" if f["oracle_yes"] > thr and f["oracle_yes"] >= f["oracle_no"] else "DOWN" if f["oracle_no"] > thr else None
+        for w in ("poc15", "poc60"):
+            for thr in (0.5, 1.0, 2.0):
+                yield "%s revert z>%.1f" % (w, thr), lambda f, m, w=w, thr=thr: (("DOWN" if f[w + "_z"] > 0 else "UP") if abs(f.get(w + "_z", 0)) > thr else None)
+                yield "%s follow z>%.1f" % (w, thr), lambda f, m, w=w, thr=thr: (("UP" if f[w + "_z"] > 0 else "DOWN") if abs(f.get(w + "_z", 0)) > thr else None)
+            yield "%s above/below target" % w, lambda f, m, w=w: (("UP" if f[w + "_vs_strike"] > 0 else "DOWN") if w + "_vs_strike" in f and abs(f[w + "_vs_strike"]) > 0.5 else None)
+        for thr in (0.03, 0.06):
+            yield "oracle>%.2f + poc15 revert agree" % thr, lambda f, m, thr=thr: (lambda s, r: s if s and s == r else None)(("UP" if f["oracle_yes"] > thr and f["oracle_yes"] >= f["oracle_no"] else "DOWN" if f["oracle_no"] > thr else None), (("DOWN" if f["poc15_z"] > 0 else "UP") if abs(f.get("poc15_z", 0)) > 0.5 else None))
+    exits = [("hold", None), ("scalp +5c", ("c", 0.05)), ("scalp +10c", ("c", 0.10)), ("scalp +20%", ("p", 0.20))]
+    mean = lambda z: sum(z) / len(z) if z else 0.0
+    print("\nEdge = profit per contract (dollars) after ask + fees. 1st/2nd half = first and second half of the period. FLIP = the same rule on the other side, held.")
+    print("  %-34s %-10s %-5s %6s %6s %7s %8s %8s %8s %8s" % ("rule", "exit", "left", "n", "win%", "avg px", "edge", "1st", "2nd", "FLIP"))
+    found = []; allr = []
+    for rn, fn in rules():
+        for cpset in ((720, 600), (480, 360), (240, 150, 90), CPS):
+            for en, ex in exits:
+                z = []; zf = []
+                for i, (m, f) in enumerate(zip(ms, F)):
+                    if m["cp"] not in cpset: continue
+                    s = fn(f, m)
+                    if not s: continue
+                    x = settle(s, m, res[m["tk"]], ex)
+                    if x: z.append((i, x))
+                    if en == "hold":
+                        o = settle("DOWN" if s == "UP" else "UP", m, res[m["tk"]], None)
+                        if o: zf.append(o[0])
+                if len(z) < 120: continue
+                e = [x[1][0] for x in z]; a = [x[1][0] for x in z if x[0] < half]; b = [x[1][0] for x in z if x[0] >= half]
+                w = 100.0 * mean([x[1][2] for x in z])
+                row = (mean(e), rn, en, "/".join(str(c // 60) if c >= 150 else "1.5" if c == 90 else "2.5" for c in cpset), len(e), w, mean([x[1][1] for x in z]), mean(a), mean(b), mean(zf) if zf else float("nan"))
+                allr.append(row)
+                if mean(e) > 0 and mean(a) > 0 and mean(b) > 0 and len(a) >= 60 and len(b) >= 60: found.append(row)
+    for r in sorted(allr, key=lambda r: -r[0])[:30]:
+        print("  %-34s %-10s %-5s %6d %5.1f%% %7.2f %+8.3f %+8.3f %+8.3f %+8.3f" % (r[1], r[2], r[3], r[4], r[5], r[6], r[0], r[7], r[8], r[9]))
+    print("\n%d rules/exits/time-groups tested. CANDIDATES (edge > 0 overall AND both halves, 120+ moments): %d" % (len(allr), len(found)))
+    for r in sorted(found, reverse=True)[:15]: print("  %-34s %-10s left %-8s n %d edge %+.3f halves %+.3f / %+.3f" % (r[1], r[2], r[3], r[4], r[0], r[7], r[8]))
+    rng = random.Random(5); hits = 0; tries = 8
+    for _ in range(tries):
+        sh = F[:]; rng.shuffle(sh); fnd = 0
+        for rn, fn in rules():
+            if not (rn.startswith("oracle>0.06") or rn.startswith("poc15 revert z>1")): continue
+            for en, ex in exits[:2]:
+                z = []
+                for i, (m, f) in enumerate(zip(ms, sh)):
+                    s = fn(f, m)
+                    if s:
+                        x = settle(s, m, res[m["tk"]], ex)
+                        if x: z.append((i, x[0]))
+                if len(z) >= 120:
+                    a = [v for i, v in z if i < half]; b = [v for i, v in z if i >= half]
+                    if mean([v for _, v in z]) > 0 and mean(a) > 0 and mean(b) > 0: fnd += 1
+        hits += fnd
+    print("SHUFFLE CHECK (features shuffled between rounds, 4 rule/exit combos x %d runs): %.2f 'candidates' per run by luck." % (tries, hits / float(tries)))
+    pm = [(f["p_up"], res[m["tk"]] == "UP", m["ua"]) for m, f in zip(ms, F) if m["cp"] in (240, 150)]
+    if pm:
+        print("\nCALIBRATION at 4 and 2.5 minutes left: oracle chance vs how often UP really won, and what Kalshi's YES ask implied")
+        for lo, hi in ((0, .1), (.1, .3), (.3, .5), (.5, .7), (.7, .9), (.9, 1.01)):
+            g = [x for x in pm if lo <= x[0] < hi]
+            if g: print("  oracle %.0f-%.0f%%: n %d, UP won %.1f%%, oracle said %.1f%%, Kalshi ask %.1f%%" % (100 * lo, 100 * min(hi, 1), len(g), 100 * mean([1.0 if x[1] else 0.0 for x in g]), 100 * mean([x[0] for x in g]), 100 * mean([x[2] for x in g])))
 
-
-def slim(r):
-    """keep only the few numbers this study needs (the raw rows are big; keeping them all can run the Pi out of memory)"""
-    fl = r.get("flow") or {}; cb = r.get("cbbook") or {}; x = r.get("x") or {}; fu = r.get("funding") or {}
-    return {"px": float(r["px"]), "a": asks_raw(r), "st": num((r.get("k") or {}).get("floor_strike")), "kr": num(x.get("kraken")),
-            "fb": fl.get("buy_usd"), "fs": fl.get("sell_usd"), "cb": cb.get("bid_usd"), "ca": cb.get("ask_usd"), "fu": fu.get("rate")}
-
-
-R = collections.defaultdict(list)
-cut = time.time() - days * 86400
-for p in sorted(glob.glob(os.path.join(D, "ticks-*.jsonl*"))):
-    if os.path.getmtime(p) < cut:
-        continue
-    op = gzip.open if p.endswith(".gz") else open
-    try:
-        with op(p, "rt") as f:
-            for l in f:
-                try:
-                    r = json.loads(l)
-                except ValueError:
-                    continue
-                if r.get("left") is None or r.get("t") is None or r.get("px") is None:
-                    continue
-                k = r.get("k") or {}
-                ce = int(round(r["t"] + r["left"]))
-                R[ce].append((r["t"], float(r["left"]), slim(r)))
-    except OSError:
-        pass
-
-HIST = {}
-try:
-    for ln in open(os.path.join(D, "history", "rounds.jsonl")):
-        try:
-            r_ = json.loads(ln)
-            HIST[int(r_["close"])] = 1 if r_["result"] == "UP" else 0
-        except Exception:
-            pass
-except OSError:
-    pass
-
-
-def result(ce):
-    for d in (0, 1, -1, 2, -2):
-        if (ce + d) in HIST:
-            return HIST[ce + d]
-    return None
-
-
-def asks(r):
-    return r.get("a")
-
-
-rounds = []
-for ce, seq in R.items():
-    seq.sort(key=lambda x: x[0])
-    if len(seq) < 300 or seq[0][1] < 800:
-        continue
-    res = result(ce)
-    if res is None:
-        continue
-    strike = None
-    for t, left, r in seq:
-        s = r.get("st")
-        if s:
-            strike = s
-            break
-    if strike is None:
-        continue
-    rounds.append((ce, seq, res, strike))
-rounds.sort()
-L = ["# Hindsight / oracle study (last %g days)" % days, "",
-     "Rounds with a full recording, a strike and a real Kalshi result: **%d** (%d UP, %d DOWN)." % (len(rounds), sum(r[2] for r in rounds), sum(1 - r[2] for r in rounds)), ""]
-if len(rounds) < 30:
-    L.append("Too few rounds to say anything yet.")
-    open(OUT, "w").write("\n".join(L) + "\n"); print("\n".join(L)); sys.exit(0)
-
-# ---------------- Part A: oracle ----------------
-best = []
-for ce, seq, res, strike in rounds:
-    cheapest = None
-    for t, left, r in seq:
-        if left < 3:
-            continue
-        a = asks(r)
-        if not a:
-            continue
-        ay, an, _ = a
-        ask = ay if res == 1 else an
-        if ask <= 0.01 or ask >= 0.995:
-            continue
-        if cheapest is None or ask < cheapest[0]:
-            cheapest = (ask, left)
-    if cheapest:
-        best.append((cheapest[0], cheapest[1]))
-L += ["## A. The perfect-hindsight buy (cheapest ask of the side that won, with 3+ s left)", "",
-      "| statistic | value |", "|---|---|"]
-ps = [b[0] for b in best]
-profits = [1 - a - fee(a) for a in ps]
-L.append("| rounds with a usable book | %d |" % len(best))
-L.append("| median cheapest winning ask | %.0fc |" % (100 * statistics.median(ps)))
-L.append("| average perfect-hindsight profit per contract | %.1fc (%.0f%% on cost) |" % (100 * statistics.mean(profits), 100 * sum(profits) / sum(a + fee(a) for a in ps)))
-L.append("| share of rounds where the perfect buy was 30c or less | %.0f%% |" % (100.0 * sum(1 for a in ps if a <= 0.30) / len(ps)))
-L.append("| share where it was 50c or less | %.0f%% |" % (100.0 * sum(1 for a in ps if a <= 0.50) / len(ps)))
-tb = collections.Counter(("0-60 s" if l <= 60 else "60-180 s" if l <= 180 else "180-420 s" if l <= 420 else ">420 s") for a, l in best)
-L.append("| WHEN in the round the cheapest winning ask was (seconds left) | " + ", ".join("%s: %d%%" % (k, 100 * tb[k] / len(best)) for k in ("0-60 s", "60-180 s", "180-420 s", ">420 s")) + " |")
-L += ["", "Reading: the perfect buy is nearly always a *cheap* winner early in the round that you could not have known about. The rest of this report asks which signals could have pointed to it in advance.", ""]
-
-# ---------------- Part B: signal power ----------------
-FEATS = ["z (btc vs strike, in sigmas)", "dist $ (btc - strike)", "mom 10s $", "mom 30s $", "mom 60s $", "kraken - coinbase $",
-         "trade flow imbalance", "coinbase book imbalance", "kalshi book imbalance", "kalshi mid (crowd)", "funding rate"]
-
-
-def at(seq, cp):
-    """the last recorded row with at least cp seconds left, plus its index"""
-    pick = None
-    for i, (t, left, r) in enumerate(seq):
-        if left >= cp:
-            pick = i
-        else:
-            break
-    return pick
-
-
-def px_back(seq, i, secs):
-    t0 = seq[i][0] - secs
-    j = i
-    while j > 0 and seq[j][0] > t0:
-        j -= 1
-    return seq[j][2].get("px")
-
-
-def feats(seq, i, strike):
-    t, left, r = seq[i]
-    px = float(r["px"])
-    ws = []
-    prev = None
-    for tt, ll, rr in seq[max(0, i - 60):i + 1]:
-        if prev is not None and True:
-            ws.append(float(rr["px"]) - prev)
-        prev = float(rr["px"])
-    sig = statistics.pstdev(ws) if len(ws) > 10 else None
-    f = {}
-    f["dist $ (btc - strike)"] = px - strike
-    f["z (btc vs strike, in sigmas)"] = (px - strike) / (max(sig, 1.0) * math.sqrt(max(left, 1))) if sig is not None else None
-    for s, nm in ((10, "mom 10s $"), (30, "mom 30s $"), (60, "mom 60s $")):
-        b = px_back(seq, i, s)
-        f[nm] = px - float(b) if b is not None else None
-    f["kraken - coinbase $"] = r["kr"] - px if r.get("kr") is not None else None
-    tot = (r.get("fb") or 0) + (r.get("fs") or 0)
-    f["trade flow imbalance"] = (r["fb"] - r["fs"]) / tot if tot > 0 else None
-    tot = (r.get("cb") or 0) + (r.get("ca") or 0)
-    f["coinbase book imbalance"] = (r["cb"] - r["ca"]) / tot if tot > 0 else None
-    a = asks(r)
-    f["kalshi book imbalance"] = a[2] if a else None
-    f["kalshi mid (crowd)"] = (a[0] + (1 - a[1])) / 2.0 if a else None
-    f["funding rate"] = r.get("fu")
-    return f, a
-
-
-def auc(pairs):
-    """pairs = [(score, label 1/0)]; probability a random UP round scores above a random DOWN round"""
-    pos = [s for s, y in pairs if y == 1]; neg = [s for s, y in pairs if y == 0]
-    if len(pos) < 8 or len(neg) < 8:
-        return None
-    w = 0.0
-    for a in pos:
-        for b in neg:
-            w += 1.0 if a > b else 0.5 if a == b else 0.0
-    return w / (len(pos) * len(neg))
-
-
-def rank(v):
-    o = sorted(range(len(v)), key=lambda i: v[i]); rk = [0.0] * len(v)
-    for k, i in enumerate(o):
-        rk[i] = k
-    return rk
-
-
-def corr(a, b):
-    n = len(a)
-    if n < 20:
-        return None
-    ma, mb = sum(a) / n, sum(b) / n
-    sa = math.sqrt(sum((x - ma) ** 2 for x in a)); sb = math.sqrt(sum((x - mb) ** 2 for x in b))
-    return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / (sa * sb) if sa > 0 and sb > 0 else None
-
-
-half = len(rounds) // 2
-L += ["## B. Which signals predict UP/DOWN? (AUC: 0.50 = coin flip, 1.00 = perfect, below 0.50 = points the other way)", "",
-      "Each cell: AUC all rounds (older half / newer half). **Bold** = 0.60 or more (or 0.40 or less) AND the same side of 0.50 in both halves. 'vs market' = rank correlation of the signal with (result minus Kalshi mid), i.e. does it know something the price does not. Roughly +-0.13 is noise at this sample size.", ""]
-hdr = "| signal | " + " | ".join("%ds left" % c for c in CPS) + " |"
-L += [hdr, "|---|" + "---|" * len(CPS)]
-store = {c: {nm: [] for nm in FEATS} for c in CPS}   # (feature, label, mid, round index, ask pair)
-for idx, (ce, seq, res, strike) in enumerate(rounds):
-    for c in CPS:
-        i = at(seq, c)
-        if i is None or seq[i][1] - c > 20:
-            continue
-        f, a = feats(seq, i, strike)
-        for nm in FEATS:
-            if f.get(nm) is not None:
-                store[c][nm].append((f[nm], res, idx, f.get("kalshi mid (crowd)")))
-resid_lines = []
-for nm in FEATS:
-    cells = []; rc = []
-    for c in CPS:
-        v = store[c][nm]
-        pa = auc([(s, y) for s, y, ix, m in v])
-        if pa is None:
-            cells.append("n/a"); rc.append("n/a"); continue
-        h1 = auc([(s, y) for s, y, ix, m in v if ix < half]); h2 = auc([(s, y) for s, y, ix, m in v if ix >= half])
-        t = "%.2f (%s / %s)" % (pa, "%.2f" % h1 if h1 else "-", "%.2f" % h2 if h2 else "-")
-        if h1 and h2 and ((pa >= 0.60 and h1 > 0.5 and h2 > 0.5) or (pa <= 0.40 and h1 < 0.5 and h2 < 0.5)):
-            t = "**" + t + "**"
-        cells.append(t)
-        vm = [(s, y - m) for s, y, ix, m in v if m is not None]
-        if len(vm) >= 20:
-            cr = corr(rank([s for s, _ in vm]), rank([e for _, e in vm]))
-            rc.append("%+.2f" % cr if cr is not None else "n/a")
-        else:
-            rc.append("n/a")
-    L.append("| %s | %s |" % (nm, " | ".join(cells)))
-    resid_lines.append("| %s | %s |" % (nm, " | ".join(rc)))
-L += ["", "### Does it beat the market price? (rank correlation with result minus Kalshi mid)", "", hdr, "|---|" + "---|" * len(CPS)] + resid_lines + [""]
-
-# ---------------- Part C: edge rule ----------------
-L += ["## C. Simple edge rule: model chance Phi(z) vs the Kalshi ask, buy the side with the bigger gap if gap > threshold (after fee), hold to the result", ""]
-L += ["| left | min gap | bets | win rate | profit per $ staked | avg cost |", "|---|---|---|---|---|---|"]
-for c in CPS:
-    for gap in (0.05, 0.10, 0.20):
-        n = w = 0; cost = prof = 0.0
-        for ce, seq, res, strike in rounds:
-            i = at(seq, c)
-            if i is None or seq[i][1] - c > 20:
-                continue
-            f, a = feats(seq, i, strike)
-            z = f.get("z (btc vs strike, in sigmas)")
-            if z is None or not a:
-                continue
-            py = Phi(z)
-            ay, an, _ = a
-            gy = py - ay - fee(ay); gn = (1 - py) - an - fee(an)
-            side, g, ask = ("Y", gy, ay) if gy >= gn else ("N", gn, an)
-            if g < gap or ask <= 0.02 or ask >= 0.995:
-                continue
-            won = (res == 1) if side == "Y" else (res == 0)
-            n += 1; w += won; cost += ask + fee(ask); prof += (1.0 if won else 0.0) - ask - fee(ask)
-        if n:
-            L.append("| %ds | %.2f | %d | %.0f%% | %+.1f%% | %.2f |" % (c, gap, n, 100.0 * w / n, 100.0 * prof / cost, cost / n))
-L += ["", "## How much to trust this", "",
-      "- %d rounds, many signals x checkpoints: a few will look good by luck. Only a signal that stays on the same side in both halves, at several checkpoints, deserves a real test." % len(rounds),
-      "- Hindsight always finds a great trade. The test that matters is walk-forward: pick the rule on older rounds, test it on newer ones, after fees.",
-      "- Practice only. Nothing here changes any setting."]
-open(OUT, "w").write("\n".join(L) + "\n")
-print("\n".join(L))
+if __name__ == "__main__":
+    main()
