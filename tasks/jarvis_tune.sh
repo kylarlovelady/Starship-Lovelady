@@ -7,7 +7,7 @@ python3 -c "import sys;v=float(sys.argv[1]);sys.exit(0 if 0.55<=v<=0.92 else 1)"
 OLD=$(docker inspect openwakeword --format '{{join .Args " "}}' | grep -o -E 'threshold +[0-9.]+' | awk '{print $2}')
 echo "old threshold: $OLD new: $NEW"
 [ "$OLD" = "$NEW" ] && { echo "no change"; exit 0; }
-run_with() { docker rm -f openwakeword >/dev/null 2>&1; docker run -d --name openwakeword --restart unless-stopped -p 127.0.0.1:10400:10400 rhasspy/wyoming-openwakeword --uri tcp://0.0.0.0:10400 --preload-model alexa --threshold "$1" >/dev/null 2>&1; sleep 6; ss -ltn | grep -q ':10400 '; }
+run_with() { docker rm -f openwakeword >/dev/null 2>&1; docker run -d --name openwakeword --restart unless-stopped -p 127.0.0.1:10400:10400 rhasspy/wyoming-openwakeword --uri tcp://0.0.0.0:10400 --preload-model hey_jarvis --trigger-level 3 --threshold "$1" >/dev/null 2>&1; sleep 6; ss -ltn | grep -q ':10400 '; }
 if run_with "$NEW"; then
   echo "container up with threshold $NEW"
   python3 - "$OLD" "$NEW" "$WHY" <<'PY'
