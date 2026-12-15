@@ -1,13 +1,13 @@
 # Kalshi data on the Pi (auto, counts only)
 
-- history/rounds.jsonl: 6544 rows
-- history/candles.jsonl: 6544 rows
-- history/btc1m.jsonl: 331 rows
-- snapshots.jsonl: 34072 rows, last written 2026-12-14 04:14
-- sim_windows.jsonl: 249216 rows, last written 2026-12-14 03:54
-- calls.jsonl: 2673 rows, last written 2026-12-14 03:54
+- history/rounds.jsonl: 6640 rows
+- history/candles.jsonl: 6640 rows
+- history/btc1m.jsonl: 336 rows
+- snapshots.jsonl: 34554 rows, last written 2026-12-15 04:14
+- sim_windows.jsonl: 256461 rows, last written 2026-12-15 04:00
+- calls.jsonl: 2715 rows, last written 2026-12-15 04:00
 - live_orders.jsonl: 61 rows, last written 2026-11-02 23:32
-- per-second recordings: 43 day files, ticks-20261102.jsonl.gz to ticks-20261214.jsonl
+- per-second recordings: 44 day files, ticks-20261102.jsonl.gz to ticks-20261215.jsonl
 - your real fills file: not available yet (needs the Kalshi key; see memory/kalshi-ai.md)
 - market-data size: 4.7G; Pi disk: 193G free
 
