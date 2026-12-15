@@ -1,6 +1,4 @@
- (+11\u00a2 after fees).", "g": null, "ticker": "KXBTC15M-26NOV092115-15", "live": false, "ask": 0.16, "bid": 0.15, "v": 5, "q": "book", "f": {"el": 
-{"t": 1794276929, "s": "v_hold_s250", "a": "BUY", "side": "UP", "c": 10, "px": 0.54, "d": 5.4, "bal": 3377.63, "why": "Opening bet: it thinks UP is more likely (56% up) and has to bet every round.", "g": null, "ticker": "KXBTC15M-26NOV092130-30", "live": false, "ask": 0.54, "bid": 0.53, "v": 5, "q": "book", "f": {"el": 29, "left
-{"t": 1794277346, "s": "v_hold_s250", "a": "BUY", "side": "UP", "c": 1284, "px": 0.18, "d": 231.12, "bal": 3133.24, "why": "Edge: it thinks UP is 24% likely but Kalshi asks 18\u00a2 (+4\u00a2 after fees).", "g": null, "ticker": "KXBTC15M-26NOV092130-30", "live": false, "ask": 0.18, "bid": 0.17, "v": 5, "q": "book", "f": {"el": 4
+r": "KXBTC15M-26NOV092130-30", "live": false, "ask": 0.18, "bid": 0.17, "v": 5, "q": "book", "f": {"el": 4
 {"t": 1794277845, "s": "v_hold_s250", "a": "BUY", "side": "DOWN", "c": 8, "px": 0.7, "d": 5.6, "bal": 3127.52, "why": "Opening bet: it thinks DOWN is more likely (37% up) and has to bet every round.", "g": null, "ticker": "KXBTC15M-26NOV092145-45", "live": false, "ask": 0.31, "bid": 0.3, "v": 5, "q": "book", "f": {"el": 45, "lef
 {"t": 1794277845, "s": "v_hold_s250_cheap100", "a": "BUY", "side": "DOWN", "c": 8, "px": 0.7, "d": 5.6, "bal": 994.28, "why": "Opening bet: it thinks DOWN is more likely (37% up) and has to bet every round.", "g": null, "ticker": "KXBTC15M-26NOV092145-45", "live": false, "ask": 0.31, "bid": 0.3, "v": 5, "q": "book", "f": {"el": 
 {"t": 1794277845, "s": "v_hold_s250_agree", "a": "BUY", "side": "DOWN", "c": 8, "px": 0.7, "d": 5.6, "bal": 994.28, "why": "Opening bet: it thinks DOWN is more likely (37% up) and has to bet every round.", "g": null, "ticker": "KXBTC15M-26NOV092145-45", "live": false, "ask": 0.31, "bid": 0.3, "v": 5, "q": "book", "f": {"el": 45,
@@ -756,5 +754,35 @@ done
 ## 2026-12-15 14:19:02 tasks/queue/182-data-shapes.sh
 ```
 done
+(exit 0)
+```
+
+## 2026-12-15 14:22:01 tasks/queue/183-oracle-study.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/oracle-study-183.md
+(exit 0)
+```
+
+## 2026-12-15 14:24:42 tasks/queue/184-oracle-study.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/oracle-study-184.md
+(exit 0)
+```
+
+## 2026-12-15 14:24:54 tasks/queue/185-oracle-study.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/oracle-study-185.md
+(exit 0)
+```
+
+## 2026-12-15 14:25:07 tasks/queue/186-oracle-study.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/oracle-study-186.md
+(exit 0)
+```
+
+## 2026-12-15 14:25:20 tasks/queue/187-oracle-study.sh
+```
+wrote /home/kylarlovelady/starship/memory/inbox/oracle-study-187.md
 (exit 0)
 ```
