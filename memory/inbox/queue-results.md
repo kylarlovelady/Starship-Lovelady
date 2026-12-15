@@ -1,5 +1,4 @@
-it, $25 disagree          +4768      1607        166   +15.5%
-G. opposite of Kylar: $250 if signals DISAGREE, $100 if agree                             +5197      1422        162   +17.2%
+lar: $250 if signals DISAGREE, $100 if agree                             +5197      1422        162   +17.2%
 H. size by price: $50 under 40c, $250 40-60c, $400 over 60c                               +7644      1866        289   +14.2%
 
 SAME RULES, FIRST HALF vs SECOND HALF of the rounds (does the ranking hold on rounds it did not see?)
@@ -701,6 +700,12 @@ done
 ```
 
 ## 2026-12-15 10:13:02 tasks/queue/170-restart-ha.sh
+```
+done
+(exit 0)
+```
+
+## 2026-12-15 10:31:02 tasks/queue/171-false-trigger.sh
 ```
 done
 (exit 0)
