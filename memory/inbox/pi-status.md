@@ -2,7 +2,7 @@
 Freshness = the git commit time of this file. Ages below are counted at the moment of the snapshot.
 
 ## Pi
-- up 3 weeks, 5 days, 22 hours, 46 minutes; temp 42.8'C; throttled flags 0x0 (0x0 is clean); memory 26%; disk 14%
+- up 3 weeks, 5 days, 22 hours, 49 minutes; temp 43.9'C; throttled flags 0x0 (0x0 is clean); memory 27%; disk 14%
 
 ## Services
 - active: market-agent, phone-voice, tailscaled, docker, hub-dashboard, hub-devices, hub-kdp, hub-lights, hub-memlog, hub-oled, hub-outage, hub-satellite, hub-voice, hub-watchdog
@@ -11,41 +11,41 @@ Freshness = the git commit time of this file. Ages below are counted at the mome
 - containers: openwakeword Up 3 weeks; whisper Up 3 weeks (healthy); piper Up 3 weeks (healthy); pihole Up 3 weeks (healthy); homeassistant Up 3 weeks
 
 ## Sync and schedule
-- Pi repo copy at: 1922f6e 3 minutes ago: Queue 167: stuck listening diagnose
+- Pi repo copy at: 0fa931d 3 minutes ago: Queue 168: TTS error detail
 - last notes sync result: notes pushed to the repo
 - cron jobs (script names): crew-update.sh, market-watchdog, market-supervisor, market-lab, memory_sync.sh, starship-alerts, kalshi-data-sync, task-queue, series-catalog, jarvis-mic, jarvis-watch
 
 ## Markets agent (practice money)
-- agent data last written: 1 min ago; mode shown by the agent: ?; live-run flags: {"live_run_active": false, "last_run_live": false}
-- supervisor report (57 min ago), first lines:
-    MARKET AGENT PROGRESS  Tue 15 Dec 09:07
+- agent data last written: 4 min ago; mode shown by the agent: ?; live-run flags: {"live_run_active": false, "last_run_live": false}
+- supervisor report (0 min ago), first lines:
+    MARKET AGENT PROGRESS  Tue 15 Dec 10:07
     
     1. ALIVE
       OK    service market-agent is active
-      STUCK live file updated 5 min ago
+      STUCK live file updated 4 min ago
       OK    per-second recording last wrote 0 min ago
     
     2. LEARNING (rounds turned into lessons)
-      OK    61 of the last 96 rounds were settled by Kalshi and logged
-      OK    +3 new written lessons since the last check (2734 total)
-      OK    entry_stats.json updated 10 min ago
-      OK    exit_rules.json updated 10 min ago
-      OK    patterns.json updated 8 min ago
+      OK    65 of the last 96 rounds were settled by Kalshi and logged
+      OK    +4 new written lessons since the last check (2738 total)
+      OK    entry_stats.json updated 9 min ago
+      OK    exit_rules.json updated 0 min ago
+      OK    patterns.json updated 21 min ago
       OK    learn_report.json updated 6 min ago
     
     3. PRACTICE SCOREBOARD (fake money, after fees)
-            v_x76521521  +221.60 over  154 rounds, wins 33%   (+63.70 over +3 rounds since last check)
-            v_x12512272  +163.15 over  150 rounds, wins 37%   (+115.00 over +3 rounds since last check)
-            v_x76521532   +56.91 over  154 rounds, wins 34%   (-24.89 over +3 rounds since last check)
-            v_x48507312   +25.95 over  146 rounds, wins 34%   (-24.89 over +3 rounds since last check)
-            v_x84517132   +20.00 over  143 rounds, wins 34%   (-24.89 over +3 rounds since last check)
-            v_snipe_all    +2.70 over 2769 rounds, wins 0%   (+0.00 over +3 rounds since last check)
-            v_hold_s5    +0.00 over 2614 rounds, wins 0%   (+0.00 over +3 rounds since last check)
-            v_x84517131   -19.19 over  143 rounds, wins 32%   (+3.46 over +3 rounds since last check)
-            v_x56501761   -32.74 over  143 rounds, wins 5%   (-10.40 over +3 rounds since last check)
+            v_x12512272  +248.66 over  154 rounds, wins 38%   (+85.51 over +4 rounds since last check)
+            v_x76521521  +220.86 over  158 rounds, wins 33%   (-0.74 over +4 rounds since last check)
+            v_x76521532   +62.32 over  158 rounds, wins 34%   (+5.41 over +4 rounds since last check)
+            v_x48507312   +31.36 over  150 rounds, wins 34%   (+5.41 over +4 rounds since last check)
+            v_x84517132   +25.41 over  147 rounds, wins 33%   (+5.41 over +4 rounds since last check)
+            v_snipe_all    +2.70 over 2773 rounds, wins 0%   (+0.00 over +4 rounds since last check)
+            v_hold_s5    +0.00 over 2618 rounds, wins 0%   (+0.00 over +4 rounds since last check)
+            v_x56501761   -32.74 over  147 rounds, wins 5%   (+0.00 over +4 rounds since last check)
+            v_x56501772   -32.74 over  147 rounds, wins 5%   (+0.00 over +4 rounds since last check)
 
 ## Jarvis (phone voice), last 24 h
-- turns: 0; errors: 0; ignored blips: 0; last activity: 925.4 h ago
+- turns: 0; errors: 0; ignored blips: 0; last activity: 925.5 h ago
 - hang-ups: none
 - time to first words: no answers logged yet
 

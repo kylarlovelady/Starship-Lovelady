@@ -1,5 +1,4 @@
-       +6275      1635        222   +15.2%
-E. KYLAR: $250 if signals agree, $100 if split, $50 if disagree                           +4749      1615        166   +15.3%
+ $100 if split, $50 if disagree                           +4749      1615        166   +15.3%
 F. KYLAR strong: $400 agree and |score|>=10, $200 agree, $75 split, $25 disagree          +4768      1607        166   +15.5%
 G. opposite of Kylar: $250 if signals DISAGREE, $100 if agree                             +5197      1422        162   +17.2%
 H. size by price: $50 under 40c, $250 40-60c, $400 over 60c                               +7644      1866        289   +14.2%
@@ -685,6 +684,12 @@ done
 ```
 
 ## 2026-12-15 10:04:02 tasks/queue/167-stuck-listening.sh
+```
+done
+(exit 0)
+```
+
+## 2026-12-15 10:07:02 tasks/queue/168-tts-error.sh
 ```
 done
 (exit 0)

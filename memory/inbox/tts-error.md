@@ -1,0 +1,6 @@
+# TTS error (Tue 15 10:07)
+ot:Event(type='error', data={'text': "Text-to-speech engine tts.elevenlabs_text_to_speech does not support language en or options {'voice': 'nPczCjzI2devNBz1zQrb', 'preferred_format': 'wav', 'preferred_sample_rate': 22050, 'preferred_sample_channels': 1, 'preferred_sample_bytes': 2}: Provider tts.elevenlabs_text_to_speech not found", 'code': 'tts-not-supported'}, payload=None)
+ot:Event(type='error', data={'text': "Text-to-speech engine tts.elevenlabs_text_to_speech does not support language en or options {'voice': 'nPczCjzI2devNBz1zQrb', 'preferred_format': 'wav', 'preferred_sample_rate': 22050, 'preferred_sample_channels': 1, 'preferred_sample_bytes': 2}: Provider tts.elevenlabs_text_to_speech not found", 'code': 'tts-not-supported'}, payload=None)
+pipeline: {'name': 'Jarvis', 'conversation_engine': 'conversation.jarvis_hub_01m6nbcemq337qsks5bcrgbpx1', 'stt_engine': 'stt.faster_whisper', 'stt_language': 'en', 'tts_engine': 'tts.elevenlabs_text_to_speech', 'tts_language': 'en', 'tts_voice': 'nPczCjzI2devNBz1zQrb', 'wake_word_entity': 'wake_word.openwakeword', 'language': 'en'}
+preferred: 01m58pp5cztqcdb082breafdmf
+elevenlabs options: {'model': 'eleven_v4_turbo', 'stt_auto_language': False, 'stt_model': 'scribe_v2', 'voice': 'nPczCjzI2devNBz1zQrb'}
