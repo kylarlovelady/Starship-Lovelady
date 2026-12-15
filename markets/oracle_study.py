@@ -5,7 +5,7 @@
   POC      point of control = the price level where the most dollars traded in the last 15 or 60 minutes (volume profile; volume = merged exchange tape when recorded, else Coinbase flow).
            Signals: price stretched above POC (bet back down) or below (bet back up) = 'revert'; and the same signal followed = 'follow'; where POC sits against the target.
   COMBO    oracle edge and POC revert agreeing.
-Moments: 12, 10, 8, 6, 4, 2.5 and 1.5 minutes left. One buy per round-moment at the real Kalshi ask. Per-day extracts are cached in ~/market-data/oracle-cache so re-runs are fast.
+Moments: 12, 10, 8, 6, 4, 2.5 and 1.5 minutes left. One buy per round-moment at the real Kalshi ask. Quotes come from the order book (fresh every ~1 s); the old stored 'k' quote is up to 45 s stale and made the first run look far too good. Per-day extracts are cached in ~/market-data/oracle-cache so re-runs are fast.
     python3 oracle_study.py [days=14]      env ORACLE_BUDGET=seconds time box (run again to continue)"""
 import glob, json, math, os, random, sys, time
 from collections import deque
@@ -36,8 +36,11 @@ def extract(pth, cut):
         if not v: fl = r.get("flow") or {}; v = (fl.get("buy_usd") or 0) + (fl.get("sell_usd") or 0)
         vol.append((t, px, v or 1.0))
         while vol and t - vol[0][0] > 3600: vol.popleft()
-        try: ub = float(k.get("yes_bid_dollars") or k["yes_bid"] / 100.0); ua = float(k.get("yes_ask_dollars") or k["yes_ask"] / 100.0)
+        try:                                              # FRESH quote from the order book (updates every ~1 s); the stored 'k' quote only changes every ~30 s
+            ob = r.get("ob") or {}; yb = [float(p) for p, _ in (ob.get("yes_dollars") or [])]; nb = [float(p) for p, _ in (ob.get("no_dollars") or [])]
+            ub = max(yb); ua = 1.0 - max(nb)
         except Exception: continue
+        if ua < ub - 0.001: continue
         for m in live:                                    # path after each moment, for the scalp exits
             if m["tk"] == tk and left <= m["lastleft"] - 5 and left >= 8: m["path"].append((left, ub, ua)); m["lastleft"] = left
         st = state.setdefault(tk, set())
@@ -88,7 +91,7 @@ def main():
     days = float(sys.argv[1]) if len(sys.argv) > 1 else 14
     budget = float(os.environ.get("ORACLE_BUDGET", "0")); t_start = time.time(); skipped = 0
     cut = time.time() - days * 86400; res = outcomes()
-    cdir = os.path.join(D, "oracle-cache"); os.makedirs(cdir, exist_ok=True); ms = []
+    cdir = os.path.join(D, "oracle-cache2"); os.makedirs(cdir, exist_ok=True); ms = []
     for pth in sorted(glob.glob(os.path.join(D, "ticks-*.jsonl*"))):
         if not day_ok(pth, cut): continue
         day = os.path.basename(pth).split("-")[1][:8]; cf = os.path.join(cdir, day + ".json"); rows = None
