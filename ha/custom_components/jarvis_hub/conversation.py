@@ -38,6 +38,14 @@ class JarvisHubAgent(conversation.ConversationEntity):
         url = self._entry.data.get("url", "http://127.0.0.1:8099") + "/ask"
         try:
             session = async_get_clientsession(self.hass)
+            try:  # timers and alarms are handled by alarmd (own container, no AI needed) BEFORE the language model
+                async with session.post("http://127.0.0.1:8096/say", json={"text": user_input.text, "room": "main"}, timeout=aiohttp.ClientTimeout(total=4)) as ar:
+                    ad = await ar.json()
+                if ad.get("handled"):
+                    resp.async_set_speech(ad.get("reply") or "Done.")
+                    return conversation.ConversationResult(response=resp, conversation_id=user_input.conversation_id)
+            except Exception as aerr:
+                _LOGGER.warning("alarmd not reachable (%s), asking the brain instead", aerr)
             async with session.post(url, json={"format": "json", "text": user_input.text, "audio": False, "source": "home"}, timeout=aiohttp.ClientTimeout(total=40)) as r:
                 data = await r.json()
             text = (data.get("reply") or "").strip() or "Sorry, I did not catch that."
