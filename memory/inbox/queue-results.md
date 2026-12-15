@@ -1,6 +1,4 @@
- round                                                                  +7518      1842        250   +16.2%
-C. flat $100 every round                                                                  +3007       737        100   +16.2%
-D. cheap side (<40c) capped at $100, rest $250                                            +6275      1635        222   +15.2%
+ cheap side (<40c) capped at $100, rest $250                                            +6275      1635        222   +15.2%
 E. KYLAR: $250 if signals agree, $100 if split, $50 if disagree                           +4749      1615        166   +15.3%
 F. KYLAR strong: $400 agree and |score|>=10, $200 agree, $75 split, $25 disagree          +4768      1607        166   +15.5%
 G. opposite of Kylar: $250 if signals DISAGREE, $100 if agree                             +5197      1422        162   +17.2%
@@ -674,6 +672,14 @@ done
 
 ## 2026-12-15 09:16:02 tasks/queue/165-mic-service.sh
 ```
+done
+(exit 0)
+```
+
+## 2026-12-15 09:19:01 tasks/queue/166-mic-by-name.sh
+```
+7:--mic-command '/home/kylarlovelady/hub-mic.py plughw:CARD=AC44,DEV=0' \
+Recording WAVE '/tmp/mictest.wav' : Signed 16 bit Little Endian, Rate 16000 Hz, Mono
 done
 (exit 0)
 ```
