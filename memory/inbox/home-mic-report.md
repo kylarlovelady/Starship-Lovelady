@@ -4,8 +4,6 @@ floor = background noise level (16-bit scale, 0 to 32767); speech% = share of th
 
 | time | clip | secs | peak | avg | floor | speech% | tail quiet |
 |---|---|---|---|---|---|---|---|
-| Tue 11:34:54 | 968118772925461-stt.wav | 41.2 | 5859 | 357 | 260 | 1 | 20.4 |
-| Tue 14:25:18 | 980441313685654-wake.wav | 2.0 | 4313 | 552 | 258 | 22 | 0.0 |
 | Tue 14:25:59 | 980441313685654-stt.wav | 40.8 | 6451 | 488 | 259 | 14 | 3.4 |
 | Tue 15:32:57 | 990706194566837-wake.wav | 2.0 | 2231 | 382 | 271 | 0 | 2.0 |
 | Tue 15:33:11 | 990706194566837-stt.wav | 14.5 | 3431 | 447 | 291 | 1 | 1.6 |
@@ -34,8 +32,10 @@ floor = background noise level (16-bit scale, 0 to 32767); speech% = share of th
 | Tue 10:45:21 | 2330736215986430-stt.wav | 8.8 | 8128 | 555 | 260 | 15 | 1.6 |
 | Tue 10:45:46 | 2330853655552628-wake.wav | 2.0 | 14510 | 1294 | 417 | 30 | 0.4 |
 | Tue 10:46:03 | 2330853655552628-stt.wav | 16.8 | 8596 | 520 | 194 | 25 | 2.1 |
+| Tue 10:55:49 | 2330895416179758-wake.wav | 2.0 | 5449 | 957 | 295 | 45 | 0.4 |
+| Tue 10:58:18 | 2331481511882489-wake.wav | 2.0 | 2517 | 414 | 205 | 22 | 0.5 |
 
-Median background noise floor: 260. Clips with less than 0.8 s of tail quiet: 17 of 32.
+Median background noise floor: 260. Clips with less than 0.8 s of tail quiet: 19 of 32.
 
 ## Satellite restarts by the watchdog (last 24 h)
 Dec 15 10:01:08 LoveladyMainAiHub python3[3049]: stuck in listening for 47s, restarting satellite
