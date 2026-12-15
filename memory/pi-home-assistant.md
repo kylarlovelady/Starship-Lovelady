@@ -78,3 +78,6 @@ Updated 2026-11-04. Imported from the old "Hub Notes" doc (kept as an untouched 
 ## Room satellites plan 2026-11-08 (Kylar)
 - Owns 3x Pi Zero 2 W (ordered Oct 16) meant as per-room Jarvis satellites (mic and speaker only, no screens in the bedrooms). Wake word and speech run on the main Pi, so the Zero only streams audio and plays replies: fine for that job. Kylar worried they are too weak; check, do not replace yet.
 - Needs per room: proper mic array or USB speakerphone (echo cancel avoids self-wake), speaker, headers if using a HAT. Test one before ordering more.
+
+## 2026-12-15 home inventory (queue 162)
+HA integrations: wyoming (whisper, piper, openwakeword, main hub), OpenAI conversation/STT/TTS, ElevenLabs, mobile apps (2 phones), jarvis_hub, HACS. No Blink, thermostat, timers or alarms yet. Plan and order: see changelog 2026-12-15 08:55.
