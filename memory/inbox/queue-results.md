@@ -1,5 +1,4 @@
-ISAGREE, $100 if agree                    first     +493   second    +4704
-  H. size by price: $50 under 40c, $250 40-60c, $400 over 60c                      first    +2368   second    +5276
+H. size by price: $50 under 40c, $250 40-60c, $400 over 60c                      first    +2368   second    +5276
 ```
 (exit 0)
 ```
@@ -727,6 +726,12 @@ Updated Tue 15 10:34. **ALL OK**
 ```
 
 ## 2026-12-15 10:37:02 tasks/queue/173-wake-log-lines.sh
+```
+done
+(exit 0)
+```
+
+## 2026-12-15 10:40:03 tasks/queue/174-wake-models.sh
 ```
 done
 (exit 0)
