@@ -1,6 +1,6 @@
 # Home Jarvis wake-up report (auto, audio stats only)
 
-Updated Tue 20:00. Wake word threshold now: 0.9. Mic muted now: False.
+Updated Tue 20:30. Wake word threshold now: 0.9. Mic muted now: False.
 
 Last 24 h: **16** wake-ups: 13 empty, 0 probably us talking, 3 real commands. Last 7 days: 17 wake-ups, 14 false.
 
