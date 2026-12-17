@@ -2,7 +2,7 @@
 Freshness = the git commit time of this file. Ages below are counted at the moment of the snapshot.
 
 ## Pi
-- up 4 weeks, 1 day, 42 minutes; temp 40.0'C; throttled flags 0x0 (0x0 is clean); memory 38%; disk 14%
+- up 4 weeks, 1 day, 1 hour, 12 minutes; temp 43.9'C; throttled flags 0x0 (0x0 is clean); memory 42%; disk 14%
 
 ## Services
 - active: market-agent, phone-voice, tailscaled, docker, hub-dashboard, hub-devices, hub-kdp, hub-lights, hub-memlog, hub-oled, hub-outage, hub-satellite, hub-voice, hub-watchdog
@@ -11,27 +11,27 @@ Freshness = the git commit time of this file. Ages below are counted at the mome
 - containers: alarmd Up 2 days; openwakeword Up 2 days; whisper Up 4 weeks (healthy); piper Up 4 weeks (healthy); pihole Up 4 weeks (healthy); homeassistant Up 2 days
 
 ## Sync and schedule
-- Pi repo copy at: 13e2d90 30 minutes ago: Jarvis notes and feedback summary sync
+- Pi repo copy at: b90793e 30 minutes ago: Jarvis notes and feedback summary sync
 - last notes sync result: notes pushed to the repo
 - cron jobs (script names): crew-update.sh, market-watchdog, market-supervisor, market-lab, memory_sync.sh, starship-alerts, kalshi-data-sync, task-queue, series-catalog, jarvis-mic, jarvis-watch
 
 ## Markets agent (practice money)
-- agent data last written: 1 min ago; mode shown by the agent: ?; live-run flags: {"live_run_active": false, "last_run_live": false}
-- supervisor report (52 min ago), first lines:
-    MARKET AGENT PROGRESS  Thu 17 Dec 11:07
+- agent data last written: 0 min ago; mode shown by the agent: ?; live-run flags: {"live_run_active": false, "last_run_live": false}
+- supervisor report (23 min ago), first lines:
+    MARKET AGENT PROGRESS  Thu 17 Dec 12:07
     
     1. ALIVE
       OK    service market-agent is active
-      OK    live file updated 0 min ago
+      STUCK live file updated 8 min ago
       OK    per-second recording last wrote 0 min ago
     
     2. LEARNING (rounds turned into lessons)
-      STUCK 35 of the last 96 rounds were settled by Kalshi and logged
+      STUCK 32 of the last 96 rounds were settled by Kalshi and logged
       STUCK +0 new written lessons since the last check (2815 total)
-      OK    entry_stats.json updated 0 min ago
-      OK    exit_rules.json updated 16 min ago
-      OK    patterns.json updated 13 min ago
-      OK    learn_report.json updated 78 min ago
+      OK    entry_stats.json updated 13 min ago
+      OK    exit_rules.json updated 5 min ago
+      OK    patterns.json updated 2 min ago
+      OK    learn_report.json updated 2.3 h ago
     
     3. PRACTICE SCOREBOARD (fake money, after fees)
             v_x76521521  +167.38 over  249 rounds, wins 32%   (+0.00 over +0 rounds since last check)
@@ -45,7 +45,7 @@ Freshness = the git commit time of this file. Ages below are counted at the mome
             v_x48507312  -117.20 over  241 rounds, wins 34%   (+0.00 over +0 rounds since last check)
 
 ## Jarvis (phone voice), last 24 h
-- turns: 0; errors: 0; ignored blips: 0; last activity: 975.4 h ago
+- turns: 0; errors: 0; ignored blips: 0; last activity: 975.9 h ago
 - hang-ups: none
 - time to first words: no answers logged yet
 
