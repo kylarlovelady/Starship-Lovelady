@@ -60,6 +60,8 @@
 ## 2026-11-29 06:20 Daily check (scheduled)
 - Read inbox and Pi status (fresh, 6:00 am): all services active, 41.7 C, disk 13%, memory 24%, no failures, up 1 week 3 days 18 h (no new restart). No new Jarvis notes to file (inbox holds only auto reports and studies; queue 130/131 results already logged). Kalshi data fresh (snapshots 4:13 am); supervisor scoreboard (05:07): v_edge10_s100 +$1,028 and _dd +$953 over 1,487 rounds (15% wins, swinging, unproven), v_mult25 -$308 over 54 rounds, v_mult40 -$348 over 30, v_take25_flip -$70 over 54. kalshi-digest.md still empty. Home Jarvis 0 wake-ups in 24 h (mic muted), threshold left at 0.8. Phone Jarvis idle 537 h. Nothing in todo.md due today or tomorrow. Updated projects.md header and Kalshi row, wrote memory/brief.md. Stalled and waiting on Kylar: Kalshi API key (20 days), KDP re-upload (20 days), pink choice (7 days), kitchen screen Pi (18 days). Did not touch the Pi or Kalshi. Push status: see git log.
 
+## 2026-12-18 17:20 Voice call: "Jarvis Coach" agent filed as the next Jarvis project (memory/todo.md): short rolling mic buffer (hours, not days), judges wake-ups / false triggers / missed wake words, deletes uneventful audio, changes only safe settings with a log. Kylar does not want house audio stored. Not built yet (he is at work).
+
 ## 2026-12-18 17:00 Second voice call filed: agent audit, TikTok/GitHub link batch, widgets list (memory/todo.md). Agent audit result: only Kalshi agent, daily Claude check, queue, alert checker, notes sync and voice health check actually run; Librarian/Mechanic/Trainer/Security/Captain are not running agents yet.
 
 ## 2026-12-18 16:40 Voice call filed + wake word mic boost
