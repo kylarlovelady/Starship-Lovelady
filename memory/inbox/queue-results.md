@@ -1,9 +1,4 @@
-": {"el": 45,
-buys with sz logged: 75
-(exit 0)
-```
-
-## 2026-11-11 14:22:02 tasks/queue/110-hub-probe.sh
+s/queue/110-hub-probe.sh
 REFUSED: contains a command on the deny list
 
 ## 2026-11-11 14:40:02 tasks/queue/111-serve-hub2.sh
@@ -835,5 +830,11 @@ wrote /home/kylarlovelady/starship/memory/inbox/oracle-fresh10.md
 ## 2026-12-15 14:39:54 tasks/queue/196-oracle-fresh20.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/oracle-fresh20.md
+(exit 0)
+```
+
+## 2026-12-18 16:22:02 tasks/queue/197-wake-mic-gain.sh
+```
+done
 (exit 0)
 ```
