@@ -1,10 +1,4 @@
-s/queue/110-hub-probe.sh
-REFUSED: contains a command on the deny list
-
-## 2026-11-11 14:40:02 tasks/queue/111-serve-hub2.sh
-```
-total 388
-drwxrwxr-x 2 kylarlovelady kylarlovelady   4096 Nov 11 14:40 .
+4096 Nov 11 14:40 .
 drwxr-xr-x 3 kylarlovelady kylarlovelady   4096 Nov 11 14:40 ..
 -rw-rw-r-- 1 kylarlovelady kylarlovelady  28325 Nov 11 14:40 index.html
 -rw-rw-r-- 1 kylarlovelady kylarlovelady 357575 Nov 11 14:40 ocean.jpg
@@ -835,6 +829,14 @@ wrote /home/kylarlovelady/starship/memory/inbox/oracle-fresh20.md
 
 ## 2026-12-18 16:22:02 tasks/queue/197-wake-mic-gain.sh
 ```
+done
+(exit 0)
+```
+
+## 2026-12-18 16:25:02 tasks/queue/198-mic-boost.sh
+```
+7:--mic-command '/home/kylarlovelady/hub-mic.py plughw:CARD=AC44,DEV=0' \
+8:--mic-volume-multiplier 2.5 \
 done
 (exit 0)
 ```
