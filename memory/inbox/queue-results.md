@@ -1,7 +1,4 @@
-probe.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/tape-probe.md
-(exit 0)
+)
 ```
 
 ## 2026-12-12 19:49:01 tasks/queue/136-tape-study.sh
@@ -689,5 +686,11 @@ lad_hold rounds 24 wins 8 profit -166.8 invested 329.8 roi -50.6 open True
 == book1s recorder size ==
 -rw-r--r-- 1 kylarlovelady kylarlovelady 637333 Dec 19 08:15 /home/kylarlovelady/market-data/book1s.jsonl
 25 /home/kylarlovelady/market-data/book1s.jsonl
+(exit 0)
+```
+
+## 2026-12-19 12:25:03 tasks/queue/215-vad-offline-test.sh
+```
+done
 (exit 0)
 ```
