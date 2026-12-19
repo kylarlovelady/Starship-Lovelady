@@ -75,3 +75,6 @@ Findings:
 Order of fixes: (a) shorten end-of-speech wait; (b) cloud STT; (c) streaming reply to TTS if HA supports it; (d) lights/time/date as local intents; (e) re-measure after each one with the same timing script.
 
 "It has to work" checklist vs Alexa (home): wakes on a normal voice (last mic boost untested by Kylar); hears the whole sentence; replies in under ~3 s for simple commands; alarm and timer ring with no internet; lights; thermostat (not connected yet); Spotify (not connected yet); no false wake-ups; no talking over; clear who-stopped log. Items 1-5 are testable by queue; the rest wait for devices.
+
+## Kylar's answers (voice, 2026-12-19 12:31)
+- Q (owner-only stop, someone else says stop): DECIDED. The alarm KEEPS RINGING and says once "Only Kylar can stop this one" (not a snooze for her). Logged and phone alert to Kylar. Still open: question 1 (snooze loop), the no-voice-ID fallback, and the 15-minute extra alert.

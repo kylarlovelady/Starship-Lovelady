@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 12:35 Echo question 1 answered
+- Where: projects/room-alarms-design.md. Kylar: others cannot stop his alarm; it keeps ringing and says whose it is. Status: filed, pushed.
+
 ## 2026-12-19 Echo run 4: HA is out of date (security), end-of-speech test queued
 - Where: tasks/queue/215-vad-offline-test.sh (read-only; installs only into a throwaway venv ~/vad-test; tested here on synthetic clips; bash -n ok), crew/jarvis.md, projects.md. Found: queue 213 shows Home Assistant 2026.10.2 (the critical security fix is 2026.12.2); satellite has no VAD library and mic boost is 2.5 with a noisy floor; HA itself ends a command after 0.7 s of quiet or 15 s total. Status: nothing on the Pi's behavior changed; 215 result next run in inbox/vad-offline.md, then one mic-gain change and the HA update steps.
 
