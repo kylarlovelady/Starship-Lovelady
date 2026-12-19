@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# v11.0 restart: found the old entry filters were blocking the mult25 and candle tests; RAW mode + v_mult25_raw; v10.9 was: candle-test wallets v_engulf100 and v_mom3_100; v10.8 was: recorder now records an aggr.trade-style tape (7 exchanges, liquidations, OI, funding, long/short); v10.7 was: session-gated time-of-day wallets (v_hold_s100_nyam/nypm/wkend/london); v10.6 was: 2026-12-12 Kylar: innovator ON again (12 experiments max, laggards retired to variants-retired.json), time-of-day study; v10.5 was: v_mult wallets
+# v11.1 restart: Cockpit page practice buttons (/bet, /mybets); v11.0 restart: found the old entry filters were blocking the mult25 and candle tests; RAW mode + v_mult25_raw; v10.9 was: candle-test wallets v_engulf100 and v_mom3_100; v10.8 was: recorder now records an aggr.trade-style tape (7 exchanges, liquidations, OI, funding, long/short); v10.7 was: session-gated time-of-day wallets (v_hold_s100_nyam/nypm/wkend/london); v10.6 was: 2026-12-12 Kylar: innovator ON again (12 experiments max, laggards retired to variants-retired.json), time-of-day study; v10.5 was: v_mult wallets
 """BTC 15-minute call engine. PAPER MODE ONLY: it reads public data, makes one
 call per 15-minute window (UP / DOWN / NONE), scores itself, and writes
 market.json for the Markets page. It never places orders and never touches
@@ -1050,6 +1050,16 @@ def run_cycle(now, S):
     }
 
 
+def my_bets(body):
+    """Cockpit page buttons: practice bets by hand (mybets.py). Never places a real Kalshi order."""
+    try:
+        import mybets
+        k = (load(OUT, {}) or {}).get("kalshi")
+        return mybets.act(os.path.join(DIR, "mybets.json"), {k_: body.get(k_) for k_ in ("action", "dollars", "live")}, k, get_result)
+    except Exception as e:
+        return {"error": "bets unavailable: %s" % e}
+
+
 class Control(BaseHTTPRequestHandler):
     """Tiny on/off switch for the simulator, reachable only on the Tailscale address."""
     def _origin_ok(self):
@@ -1082,6 +1092,8 @@ class Control(BaseHTTPRequestHandler):
             return self._send(load(os.path.join(DIR, "run.json"), {}))
         if self.path.startswith("/config"):
             return self._send(cfg())
+        if self.path.startswith("/mybets"):
+            return self._send(my_bets({"action": "state"}))
         if self.path.startswith("/live"):
             b = get_broker()
             if not b:
@@ -1096,6 +1108,8 @@ class Control(BaseHTTPRequestHandler):
                 return self._send({"error": "not allowed"}, 403)
             n = int(self.headers.get("Content-Length", 0))
             body = json.loads(self.rfile.read(n) or b"{}")
+            if self.path.startswith("/bet"):
+                return self._send(my_bets(body))
             if self.path.startswith("/reset"):
                 if body.get("confirm") is not True:
                     return self._send({"error": "needs confirm"}, 400)

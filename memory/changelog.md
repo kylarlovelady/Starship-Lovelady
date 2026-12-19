@@ -1,5 +1,11 @@
 # Changelog: what Claude did (newest first)
 
+
+## 2026-12-18 22:05 Kalshi Cockpit page + practice bet buttons (built, installing via queue 199)
+- What: `markets/cockpit.html` = one phone/desktop page: live BTC chart per second with target, 60 s average, VWAP, POC; edge (my odds vs Kalshi price); momentum; buy/sell flow (Coinbase, Kraken, OKX futures); order book heat; funding, open interest, liquidations; checkbox list to show/hide each signal; Live switch (feeds off = no battery use; auto-off timer; turns off when the page is hidden). Bet buttons: Buy Up, Buy Down, Add, Sell all, $10/25/50/100. `markets/mybets.py` + `/bet` and `/mybets` in collector.py (v11.1): PRACTICE money only ($1000 own wallet, Kalshi taker fee, settles on Kalshi's result). Live orders refused until Kylar says go and a new Kalshi key exists.
+- Where: http://loveladymainaihub.taild703ca.ts.net:8095/cockpit.html (add to Home Screen from Safari). Demo with fake data: add #demo to the address.
+- Status: built, tested in a headless browser with fake data; real exchange feeds untested from the sandbox (blocked). Binance.com is blocked for US addresses, so feeds are Coinbase, Kraken, OKX.
+
 ## 2026-12-18 06:25 Daily check (scheduled)
 - Read inbox and Pi status (fresh, Pi repo copy under 30 min old): all services active, 41.1 C, disk 14%, memory 39%, no failures, up 4 weeks 1 day 18 h (no new restart); containers alarmd and homeassistant up 2 days. No new Jarvis notes to file (inbox holds only auto reports and studies; nothing new filed). Kalshi data fresh (snapshots 4:13 am); supervisor 05:07: STUCK flag 19th day, 40 of last 96 rounds settled and logged (was 35), +4 new lessons (2,844 total), still stalled, needs a read-only diagnosis job when Kylar says go (not run here); v_mom3_100 +$502 over 282 rounds (21% wins) leads, v_x76521521 +$286, v_x12512272 +$144, small samples, practice only, live OFF. kalshi-digest.md still empty. Home Jarvis: mic unmuted, threshold 0.9, 0 wake-ups in 24 h, voice health ALL OK; phone Jarvis idle 993 h, first words avg 2.1 s. Nothing in todo.md due today or tomorrow. Waiting on Kylar: Kalshi key 39 days, KDP re-upload 39 days, pink 26 days, kitchen screen Pi 37 days; ElevenLabs renewal about Dec 26. Updated projects.md and brief.md. Status: done; nothing run on the Pi.
 
