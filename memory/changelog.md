@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 16:00 XVF3800 best-fit check + tuning notes for Echo
+- Where: crew/jarvis.md. Status: pushed.
+
 ## 2026-12-19 15:25 Plain XVF3800: 100+ in stock, ships from CN
 - Where: buy-list.md. Status: pushed.
 
