@@ -1,7 +1,4 @@
-4096 Nov 11 14:40 .
-drwxr-xr-x 3 kylarlovelady kylarlovelady   4096 Nov 11 14:40 ..
--rw-rw-r-- 1 kylarlovelady kylarlovelady  28325 Nov 11 14:40 index.html
--rw-rw-r-- 1 kylarlovelady kylarlovelady 357575 Nov 11 14:40 ocean.jpg
+0 ocean.jpg
 hub2 over http 8095: 000
 (exit 0)
 ```
@@ -838,5 +835,15 @@ done
 7:--mic-command '/home/kylarlovelady/hub-mic.py plughw:CARD=AC44,DEV=0' \
 8:--mic-volume-multiplier 2.5 \
 done
+(exit 0)
+```
+
+## 2026-12-18 21:43:02 tasks/queue/199-cockpit-install.sh
+```
+-rw-rw-r-- 1 kylarlovelady kylarlovelady 27012 Dec 18 21:43 /home/kylarlovelady/
+1
+collector service: active
+mybets endpoint:
+{"on": true}
 (exit 0)
 ```
