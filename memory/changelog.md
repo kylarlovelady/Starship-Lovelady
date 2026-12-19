@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 12:40 Echo question 2 answered
+- Where: projects/room-alarms-design.md. Kylar: 5-minute snooze, keeps ringing up to 1 hour. Status: filed, pushed.
+
 ## 2026-12-19 12:35 Echo question 1 answered
 - Where: projects/room-alarms-design.md. Kylar: others cannot stop his alarm; it keeps ringing and says whose it is. Status: filed, pushed.
 
