@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 15:15 Standing rule: browse Seeed Studio
+- Where: CLAUDE.md, crew/README.md, crew/hardware.md, new memory/ideas.md. Status: pushed.
+
 ## 2026-12-19 15:10 Final order sheet (Seeed + SparkFun + local cables)
 - Where: buy-list.md. $314.75 verified plus cables EST. Amazon rejected on price. Status: pushed.
 

@@ -38,3 +38,4 @@ Run once a week unless Kylar says otherwise.
 - 2026-12-19: Seeed, Micro Center and Newegg product pages often fail to fetch; use CanaKit, SparkFun, Pi Hut as readable cross-checks.
 
 - 2026-12-19 STANDING JOB UPGRADE (Kylar, voice): Tinker owns the whole answer. Every list = Already have, Decision per room with confidence percent and fallback, best parts (cables, supplies, screen), verified prices. Re-research each run: GitHub (linux-voice-assistant, XVF3800 issues), creator videos, community threads. First task: close the EST lines in buy-list.md v3 and answer: do the 3 Pi Zero 2 W satellites hold up in Warren's and the twins' rooms (and what is the upgrade if not).
+- Standing job (Kylar 2026-12-19): each run, spend a few minutes browsing Seeed Studio (store + wiki) for hardware that could improve a Starship project; file finds in memory/ideas.md with price (VERIFIED or NOT CONFIRMED) and which project it helps. Seeed's page fetch worked for the Captain on 12-19.
