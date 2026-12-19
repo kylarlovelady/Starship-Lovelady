@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 14:45 Pebble photo filed
+- Where: hardware-inventory.md. Gain switch A/H seen, model still NOT CONFIRMED. Status: pushed.
+
 ## 2026-12-19 14:40 Pebble correction
 - Where: hardware-inventory.md, buy-list.md. Kylar: Pebbles are USB-A, no aux. Earlier V3 note withdrawn. Tinker to verify the echo-cancel path and, if needed, a speaker pick. Status: pushed.
 
