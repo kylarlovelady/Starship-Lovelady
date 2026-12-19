@@ -1,4 +1,4 @@
-# Buy list (all projects)
+# Buy list (all projects). THIS FILE IS THE BUY-LIST WALL IN TINKER'S OFFICE (one place; Tinker keeps it current, Kylar can add or strike anything)
 
 ## SATURDAY DEC 20, 2026 BUY LIST v3 (Captain, 2026-12-19 13:10: decisions made, not options)
 Format rule (Kylar): ALREADY HAVE first; then DECISION per room with a confidence number, what fails the other X percent, and the exact upgrade; then prices marked VERIFIED (read on a live page, with date) or EST. Kylar never has to verify anything.
@@ -6,6 +6,7 @@ Format rule (Kylar): ALREADY HAVE first; then DECISION per room with a confidenc
 ### ALREADY HAVE (do not buy)
 - Living room hub: Pi 5 8 GB "LoveladyMainAiHub", Pironman 5 case, Hailo-8, USB SSD; MXL AC-44 boundary mic (weak).
 - Kitchen screen: GeekPi 10.1 in touch screen + its own Pi 5 4 GB + 27 W supply + cables.
+- SD cards for all his Pis (reflash for new Pi 5s).
 - Bedroom parts: 3 x Pi Zero 2 W (clear cases, not set up), 3 x Pebble USB speakers, 3 dongle mics (poor, shelved).
 - Desktop PC (RTX 2060), Bambu printer, Steam Deck LCD, Note 20 Ultra, Hue lights.
 
@@ -25,14 +26,14 @@ Master bedroom unit:
 |---|---|---|
 | reSpeaker XVF3800 USB plain (Seeed SKU 101991441) | $61.99, in stock | VERIFIED 12-19 (Seeed, computingforgeeks 12-12) |
 | Raspberry Pi 5 2 GB | $77.50 list | VERIFIED 12-19 (Raspberry Pi price rise 10-01-2026; 4 GB is $110 if wanted for headroom) |
-| Official 27 W USB-C power supply | about $14 | EST |
-| microSD 32 GB A2 | about $8 | EST |
+| Official Raspberry Pi 27 W USB-C power supply (black, US plug) | $17.25 | VERIFIED 12-19 (SparkFun) |
+| microSD | $0: Kylar already has SD cards for all his Pis and reflashes one for the Pi 5 | OWNED |
 | Pebble speaker | own | USB power from the Pi, no hub needed (Pi 5 has 4 USB ports); no OTG cable, no hub |
-Subtotal about $161.
+Subtotal about $157 (61.99 + 77.50 + 17.25).
 
 Living room: second XVF3800 $61.99 (VERIFIED). Subtotal $62.
 
-TOTAL about $223 for two rooms (Pi 5 2 GB, two mics). LATER: Touch Display 2 7 in $60 list, retailers $88 to $154 so shop around (VERIFIED range 12-19), plus a case/stand about $45 EST.
+TOTAL about $219 for two rooms (Pi 5 2 GB, two mics). LATER: Touch Display 2 7 in $60 list, retailers $88 to $154 so shop around (VERIFIED range 12-19), plus a case/stand about $45 EST.
 
 ### Open items Tinker must close on its next run (EST lines above)
 Verify an exact 27 W supply and SD card with live prices; check Seeed shipping date to Texas and whether an Amazon/Micro Center option can be picked up Saturday; check the XVF3800 + Pi 5 + Pebble echo-cancel question on GitHub issues; check linux-voice-assistant XVF3800 support; give Echo the satellite software change plan.

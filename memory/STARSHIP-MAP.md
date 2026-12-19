@@ -8,10 +8,11 @@ Rule: every topic has ONE owner agent, ONE room on the Starship, and ONE file fo
 | Conference Room | all agents (8 seats + Captain at the head) | Live meeting, follow-ups, vote history, filing cabinet of past meetings | crew/conference.md |
 | Kalshi Office (NEW) | Ledger | Done, Waiting on Kylar / voted down, memory shelf | kalshi-ai.md, kalshi-research.md, kalshi-retired.md, crew/kalshi.md; live data on the Pi (Cockpit page, /ladder, market.json) |
 | Jarvis Lab (NEW) | Echo | Done, Waiting on Kylar / voted down, memory shelf | pi-home-assistant.md, projects/room-alarms-design.md, family.md (alarm and permission rules), crew/jarvis.md |
+| Tinker's Workshop (NEW 12-19) | Tinker | SHELF = hardware inventory, BUY LIST wall, Waiting on Kylar | crew/hardware-inventory.md (shelf), buy-list.md (wall), crew/hardware.md |
 | Design Studio (NEW) | Muse | Done, Waiting on Kylar (theme pick, glitch list), memory shelf | crew/designer.md |
 | Training Room | Trainer | Training board (full Kalshi betting page lives here as a tab for now; move to the Kalshi Office, Muse) | todo.md (wake word items) |
 | Security Office | Security | Pi health, Pi-hole, watchdog proof | pi-home-assistant.md, inbox/pi-status.md |
-| Workshop | Mechanic, and Tinker (second desk, to add) | Weak spots, control board (Jarvis mic) | crew/hardware.md, buy-list.md, projects/ (living-room-build, kitchen screen, printers) |
+| Workshop | Mechanic | Weak spots, control board (Jarvis mic) | crew/hardware.md, buy-list.md, projects/ (living-room-build, kitchen screen, printers) |
 | Data Archive | Librarian | Filing cabinets, minutes | memory/ itself, changelog-archive.md, _archive.md, _todo-history-2026-12-19.md |
 | Sleeping Quarters | all agents (bunks) | | (new agents need bunks: Muse to add) |
 

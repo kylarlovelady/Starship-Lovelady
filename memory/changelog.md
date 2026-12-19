@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 13:40 Save block explained, lists consolidated
+- Cause of the blocked saves: my command staged everything, including the private .widget-cal/ calendar folder, which must never reach this public repo. Fixed: .gitignore now lists it and commits name files explicitly. Buy list: SD card removed (owned), supply $17.25 verified, bedroom $157, total $219. Tinker's shelf = crew/hardware-inventory.md, wall = buy-list.md (single places). Tinker's Workshop room added to the Starship.
+
 ## 2026-12-19 13:15 Buy list v3 and no-repeat rules
 - Where: buy-list.md (decisions: Pi 5 2GB for master bedroom, Zero stays in kids' rooms with fallback, XVF3800 mic, Touch Display 2 7in later; total about $223), crew/README.md rule, crew/hardware.md job upgrade, CLAUDE.md. Tinker fired to close EST prices. Status: pushed.
 

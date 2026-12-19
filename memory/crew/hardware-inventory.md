@@ -1,4 +1,10 @@
-# Hardware inventory (Tinker, started 2026-12-19)
+# Hardware inventory = TINKER'S SHELF (one place for everything Kylar owns)
+KYLAR: add anything here, or just tell Claude or Tinker by voice or text ("add X to the shelf"); Tinker files it into the table on the next run. Tinker reads this BEFORE any buy advice.
+
+## Just added by Kylar (Tinker files these into the table below)
+- (empty)
+
+## Detail (Tinker, started 2026-12-19)
 Built only from what the repo already says. Condition and exact models are blank until Kylar sends details or photos. No serial numbers, no keys.
 
 | Device | Model / detail | Condition | Job | Upgrade options |
@@ -26,3 +32,4 @@ Built only from what the repo already says. Condition and exact models are blank
 
 ## Open questions for Kylar
 Pebble exact model; thermostat and lock models; laptop model; USB SSD size.
+- 2026-12-19 (Kylar): owns SD cards for all the Pis (reflash for Pi 5s). Never list an SD card as a purchase.
