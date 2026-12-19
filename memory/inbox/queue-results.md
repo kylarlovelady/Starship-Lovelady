@@ -1,16 +1,4 @@
-0 ocean.jpg
-hub2 over http 8095: 000
-(exit 0)
-```
-
-## 2026-11-11 15:04:01 tasks/queue/112-hub-media-server.sh
-REFUSED: contains a command on the deny list
-
-## 2026-11-11 15:10:01 tasks/queue/113-hub-media-start.sh
-```
-
-total 404
-drwxrwxr-x 2 kylarlovelady kylarlovelady   4096 Nov 11 15:03 .
+ady   4096 Nov 11 15:03 .
 drwxr-xr-x 3 kylarlovelady kylarlovelady   4096 Nov 11 15:10 ..
 -rw-rw-r-- 1 kylarlovelady kylarlovelady  35051 Nov 11 15:10 index.html
 -rw-rw-r-- 1 kylarlovelady kylarlovelady   6407 Nov 11 15:10 media_server.py
@@ -845,5 +833,16 @@ done
 collector service: active
 mybets endpoint:
 {"on": true}
+(exit 0)
+```
+
+## 2026-12-19 00:46:02 tasks/queue/200-cockpit-check.sh
+```
+try 1: 
+try 2: 
+try 3: 
+collector.py v-line: # v11.1 restart: Cockpit page practice buttons (/bet, /mybets); v11.0 restart: found the o
+collector uptime: Wed 2026-11-18 11:18:03 CST
+page: 000
 (exit 0)
 ```
