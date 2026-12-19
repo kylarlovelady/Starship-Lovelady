@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 15:00 Captain order sheet in buy-list
+- Where: buy-list.md. SparkFun Pi 5 2GB $70 + supply $17.25, Seeed mics. Amazon NOT CONFIRMED. Status: pushed.
+
 ## 2026-12-19 14:55 Pebble model resolved from Amazon order
 - Where: hardware-inventory.md, buy-list.md. Pebble V3 VERIFIED; other owned items listed. Status: pushed.
 

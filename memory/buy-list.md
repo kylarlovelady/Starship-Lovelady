@@ -42,6 +42,14 @@ CABLES: the mic plugs straight into a Pi 5 USB port and the Pebble into another,
 
 SATURDAY PICKUP: Micro Center's Austin store page loaded only as a stored copy, and the Pi 5 2GB product page failed again, so same-day pickup stock is NOT confirmed. Seeed shipping time to Texas: Seeed's support page redirected and could not be read, so NOT confirmed. Adafruit shows a holiday shipping deadline of 12/21 for USPS, so anything ordered online now probably misses Christmas week unless it ships Monday: buy the Pi 5 and supply first.
 
+### CAPTAIN ORDER SHEET (2026-12-19 14:50, Kylar asked what to buy and where)
+- Pi 5 2GB board: SparkFun $70.00, In stock (search result read 12-19; CanaKit $77.50 In Stock is the backup). https://www.sparkfun.com/raspberry-pi-5-2gb.html
+- Official 27W supply, black: SparkFun $17.25, In stock (same order as the Pi).
+- reSpeaker XVF3800 USB plain x2: Seeed Studio store, $61.99 each CARRIED from the 12-19 midday read, not re-read at this time. https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html
+- Total about $211.23 before tax and shipping (70.00 + 17.25 + 2 x 61.99). Two stores: SparkFun (Pi + supply), Seeed (2 mics).
+- Amazon: NOT CONFIRMED. Searches found no Amazon listing for the XVF3800 or the Pi 5 2GB. Not needed: the stores above sell everything.
+- Shipping time and Saturday/Sunday pickup: NOT CONFIRMED for SparkFun or Seeed. Micro Center showed 10 Pi 5 2GB in stock at its Sharonville store (Ohio), not Kylar's.
+
 ### ANSWER: will the 3 Zero 2 W hold up in Warren's and the twins' rooms?
 About 75% yes for voice-only (quiet rooms, XVF3800 plus Pebble, wake word and speech run on the hub). Evidence: upstream linux-voice-assistant README names the Zero 2 W as a recommended satellite and its minimum is 512 MB / 1 GHz; one user reportedly runs it on Zero 2 boards with PipeWire. Against: a July 2025 forum thread says avoid it (pre-LVA), the README flags a ReSpeaker Lite problem on the Zero 2 W, only one USB port (needs a hub for mic plus speaker unless the Pebble uses the array jack), 2.4 GHz Wi-Fi only. The other 25%: dropouts or stutter. Exact upgrade if one fails: Pi 5 2GB $77.50 (VERIFIED, CanaKit) plus 27W supply $17.25 = $94.75 per room, SD card owned. Rule: test ONE Zero first with the Pebble in the array's jack; if it stutters in the first week, swap that room only.
 
