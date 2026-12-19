@@ -136,3 +136,9 @@ Open items on top. When finished, move the line to Done with the date (never del
 - Research sources: Kalshi help (15-min page has per-second chart + order book), Synth research (firms forecast 5-30 s ahead from order books, perps, liquidations; Binance leads), botforkalshi, oddsshopper.
 
 - [ ] Cockpit: after Kylar tries it, fix what feeds fail; then iPhone widget snapshot (up/down lean) and a Kalshi widget; both medium, stacked. Live real-money buttons only after new Kalshi key + Kylar says go.
+
+## 2026-12-18 Kalshi agent: copy the crowd (Kylar, voice)
+- [ ] Build wallets v_prev, v_prev45, v_mom15, v_consensus in markets/sim.py (details in kalshi-research.md "What the crowd does"). Judge forward, not on old data.
+- [ ] Shared signals.json on the Pi (same numbers as the Cockpit tiles) for the agent to read. Add the Cockpit's EMA/RSI/Bollinger/volume-spike as study inputs.
+- [ ] Kylar sends TikTok / Discord / X links; Claude files each strategy in kalshi-research.md.
+- [ ] Weekly scout task (scheduled) files new public findings.

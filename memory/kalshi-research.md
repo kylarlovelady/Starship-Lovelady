@@ -38,3 +38,21 @@ Added to markets/multi_backtest.py (spike, high/low round volume). Per-minute vo
 
 ## 2026-12-15 stale quote warning
 Ticks field k (Kalshi markets list) is up to 45 s old; use ob (order book, ~1 s) for any study of prices. Oracle (spot vs target, time left, volatility) is well calibrated to Kalshi: no big edge; best lead +3.5c per contract (not proven). Point of control: no edge. See changelog 2026-12-15 14:50.
+
+## 2026-12-18 What the crowd does (public web only; Kylar wants the agent to copy and test it)
+Search found no TikTok, Discord or X posts directly (those are mostly private or video). What public pages and open-source bots say:
+- PREVIOUS: bet the same side as the last round. PREVIOUS_2: same but only if the price is 45c or less. (Simple Kalshi Bot)
+- MOMENTUM 60 s and MOMENTUM_15 (15-minute move on Coinbase), CONSENSUS (previous and momentum agree), value entries at 45c or less. (Simple Kalshi Bot, 7 paper strategies)
+- Timing guides (Polymarket bots, same market shape): best entries minute 2-5 (momentum confirmed), continuation minute 6-10, avoid the last 2-3 minutes (noise). Already covered by our ENTRY_AFTER tests.
+- Late certainty: when spot is far from the strike with about 2 minutes left, the unlikely side is mispriced; bots sell or avoid it. Same idea as our oracle gap rule (edge10 wallets).
+- Spot vs prediction price lag ("momentum lag arbitrage") and cross-venue (Polymarket vs Kalshi) gaps. We have lag.py; cross-venue not built.
+- Open-source bot (hamad-khawaja): directional plus market making (8c spread) plus ride-to-settlement, 20% stop loss, min model confidence 0.62.
+- Order-book tools: tick velocity, spread compression, liquidity imbalance, 5-minute market as early warning for the 15-minute one (Polymarket has 5-minute markets).
+- Paid signal rooms exist (GhostKalshi on Discord, invite-only TradingView script): contents not public, cannot be checked.
+- Evidence against: botforkalshi tested 6,298 windows, buying the leading side at the ask lost after fees at every entry time.
+Status of each: PREVIOUS / PREVIOUS_2 / MOMENTUM_15 / CONSENSUS = NOT yet wallets (next to build). Candle momentum, timing, edge10 = already running. Market making and cross-venue = not built.
+
+## Plan agreed 2026-12-18 (voice, Kylar)
+1. One shared signal feed computed on the Pi (signals.json) that the Cockpit page and the agent both read, so anything shown to Kylar can be tested by the agent.
+2. New practice wallets for each crowd strategy above, judged forward on unseen rounds like the rest.
+3. Weekly scout task scans public pages for new strategies and files them here. Kylar sends links for anything private (TikTok, Discord, X).

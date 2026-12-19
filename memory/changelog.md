@@ -1,6 +1,9 @@
 # Changelog: what Claude did (newest first)
 
 
+## 2026-12-18 23:30 Kalshi agent research plan + crowd strategies catalogued
+- What: public strategies (PREVIOUS, MOMENTUM, CONSENSUS, value entries, late certainty, lag, market making) written into kalshi-research.md with status; todo items added; weekly scout scheduled task created. Nothing in sim.py changed yet. Status: planned.
+
 ## 2026-12-18 23:10 Cockpit: scales 5m / 15m / 1h / 3h / 8h / 12h; Live switch removed (feeds always on)
 - Chart and every tile re-scale together: move, flow, liquidations, VWAP and volume profile use the chosen window; EMA/RSI/Bollinger/volume-spike use candles sized to the scale (5 s, 15 s, 1 m, 3 m, 5 m, 10 m). Long scales are seeded from Coinbase 1-minute and 5-minute candles. Flow and liquidations only exist since the page opened, so long windows show a "% data" note and a star until enough has been collected. Edge stays per Kalshi round.
 
