@@ -1,61 +1,4 @@
-)
-```
-
-## 2026-12-12 19:49:01 tasks/queue/136-tape-study.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-tape-study.md (5 lines)
-(exit 0)
-```
-
-## 2026-12-12 19:58:01 tasks/queue/137-tape-study.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-tape-study2.md (59 lines)
-(exit 0)
-```
-
-## 2026-12-12 20:04:02 tasks/queue/138-tape-study.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-tape-study3.md (57 lines)
-(exit 0)
-```
-
-## 2026-12-13 19:37:02 tasks/queue/139-kalshi-update-1213.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-update-1213.md
-(exit 0)
-```
-
-## 2026-12-13 19:40:02 tasks/queue/140-candle-diagnose.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-diagnose.md
-(exit 0)
-```
-
-## 2026-12-13 19:49:02 tasks/queue/141-verify-everything.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-verify.md
-(exit 0)
-```
-
-## 2026-12-13 19:52:02 tasks/queue/142-agent-errors.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-errors.md
-(exit 0)
-```
-
-## 2026-12-13 19:55:02 tasks/queue/143-rounds-flag.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-rounds-flag.md
-(exit 0)
-```
-
-## 2026-12-13 19:58:02 tasks/queue/144-kalshi-sync.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-sync.md
-(exit 0)
-```
-
-## 2026-12-13 20:01:01 tasks/queue/145-new-wallets-trading.sh
+g.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/kalshi-wallets-now.md
 (exit 0)
@@ -692,5 +635,26 @@ lad_hold rounds 24 wins 8 profit -166.8 invested 329.8 roi -50.6 open True
 ## 2026-12-19 12:25:03 tasks/queue/215-vad-offline-test.sh
 ```
 done
+(exit 0)
+```
+
+## 2026-12-19 16:19:02 tasks/queue/216-ledger-judge3.sh
+```
+== ladder wallets from ladder.json ==
+file: True age_min: 0.1
+lad_fix2 rounds 56 wins 31 profit -109.73 invested 543.75 roi -20.2 open True
+lad_trail20 rounds 56 wins 29 profit -155.4 invested 547.5 roi -28.4 open True
+lad_trail20_be rounds 56 wins 20 profit -91.38 invested 522.84 roi -17.5 open True
+lad_trail35_be rounds 56 wins 20 profit -146.24 invested 522.87 roi -28.0 open True
+lad_hold rounds 56 wins 20 profit -275.26 invested 562.27 roi -49.0 open True
+== crowd wallets from the full leaderboard (header, then the five we judge) ==
+  strategy                       rounds     profit   win%   avg/rnd  ret%   1st half   2nd half     r14     last14 last round
+  v_mom3_100                        107      +1119    71%    +10.45 +10.9%       -736      +1854     107      +1119 Sat 19 13:05
+  v_engulf100                        47       -422    53%     -8.99 -9.4%       -624       +201      47       -422 Sat 19 12:32
+  strategy                       rounds     actual    flipped flip ret   flip 1st   flip 2nd
+  v_mom3_100                        107      +1119      -3683   -35.8%       -482      -3201
+== book1s recorder size ==
+-rw-r--r-- 1 kylarlovelady kylarlovelady 1458338 Dec 19 16:15 /home/kylarlovelady/market-data/book1s.jsonl
+57 /home/kylarlovelady/market-data/book1s.jsonl
 (exit 0)
 ```
