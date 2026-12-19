@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Ledger run 5: judge script 216
+- Where: tasks/queue/216-ledger-judge3.sh, memory/crew/kalshi.md. No new results since queue 214, so nothing to judge. 216 (read-only, bash -n ok) prints the ladder wallets and the four new crowd wallets, which earlier output did not show (NOT CONFIRMED that the Pi started them). Live trading off, no code changed. Status: queued; judged next run.
+
 ## 2026-12-19 15:45 Camera hold
 - Where: projects.md (hardware row), ideas.md. Kylar: hold cameras until more research; he will voice call from the truck. Status: pushed.
 
