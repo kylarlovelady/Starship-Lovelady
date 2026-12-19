@@ -1,23 +1,4 @@
-  Mon 16 01:00  UP   2046 @ 19c  stake    393  result DOWN   -414.82  total  -9377.21
-  Mon 16 01:15  UP      8 @ 69c  stake      6  result UP       +2.36  total  -9374.85
-  Mon 16 01:30  DOWN    8 @ 70c  stake      6  result UP       -5.72  total  -9380.57
-  Mon 16 01:45  DOWN 2350 @ 20c  stake    474  result UP     -499.98  total  -9880.55
-  Mon 16 02:00  DOWN    7 @ 77c  stake      5  result DOWN     +1.52  total  -9879.03
-  Mon 16 02:17  DOWN  625 @ 79c  stake    493  result DOWN   +125.07  total  -9753.96
-  Mon 16 02:31  UP      9 @ 60c  stake      5  result UP       +3.44  total  -9750.52
-  Mon 16 02:46  UP   2927 @ 16c  stake    472  result DOWN   -499.98  total -10250.50
-  Mon 16 03:00  UP    797 @ 61c  stake    487  result DOWN   -499.92  total -10750.42
-  Mon 16 03:15  DOWN 2350 @ 20c  stake    474  result UP     -499.89  total -11250.31
-  Mon 16 03:31  UP   3121 @ 15c  stake    472  result UP    +2621.01  total  -8629.30
-  Mon 16 03:45  DOWN  810 @ 60c  stake    486  result DOWN   +310.21  total  -8319.09
-  Mon 16 04:00  UP      8 @ 66c  stake      5  result UP       +2.59  total  -8316.50
-  Mon 16 04:15  UP      8 @ 64c  stake      5  result UP       +2.75  total  -8313.75
-
-RUNNING TOTAL every 10 rounds: -502, +970, -1256, +63, +629, +517, +1303, +1506, -344, +1132, +1947, +5603, +4280, +1293, +2535, +5245, +6723, +4854, +4529, +2030, +1031, +1019, -308, -529, -2492, -4489, -4875, -2437, -4078, -4510, -7006, -7773, -8725, -6354, 
-REGIME DAYS (pretend money, fees in). Run Mon 16 04:34
-label rule: wild = day range 4%+ or hourly vol 0.45%+; trending = range 2.2%+ and mostly one direction; else calm
-
-day         label       move%  range%  vol/h  s250 pnl   news(n/bad/shock)
+%  range%  vol/h  s250 pnl   news(n/bad/shock)
 2026-10-06  wild        -2.50    3.50   2.77        +0   0/0/0
 2026-10-07  wild        -1.77    2.48   2.64        +0   1/0/0
 2026-10-08  wild        -0.54    3.42   3.47        +0   2/0/0
@@ -734,5 +715,31 @@ trades: [{'t': 1797665261.885787, 'n': 1.39, 'yes': 97.1, 'side': 'yes'}, {'t': 
 kalshi raw book: best yes bid 96.6 best no bid 3.3000000000000003 => yes ask 96.7
 kalshi market: strike 47070.38 volume 3751892.29 oi 806761.91 last 0.8600 close 2026-12-19T07:30:00Z
 HTTP /hist points: 321
+(exit 0)
+```
+
+## 2026-12-19 02:10:02 tasks/queue/206-ladder-backtest.sh
+```
+rounds replayed: 0
+lad_fix2         rounds traded    0 wins    0 profit      0.00 invested      0.00 ROI None%
+lad_trail20      rounds traded    0 wins    0 profit      0.00 invested      0.00 ROI None%
+lad_trail20_be   rounds traded    0 wins    0 profit      0.00 invested      0.00 ROI None%
+lad_trail35_be   rounds traded    0 wins    0 profit      0.00 invested      0.00 ROI None%
+lad_hold         rounds traded    0 wins    0 profit      0.00 invested      0.00 ROI None%
+(exit 0)
+```
+
+## 2026-12-19 02:10:03 tasks/queue/207-ladder-live.sh
+```
+lad_fix2 {'bal': 1000.0, 'rounds': 0, 'wins': 0, 'profit': 0.0, 'invested': 0.0, 'roi': None, 'open': False, 'last': None}
+lad_trail20 {'bal': 1000.0, 'rounds': 0, 'wins': 0, 'profit': 0.0, 'invested': 0.0, 'roi': None, 'open': False, 'last': None}
+lad_trail20_be {'bal': 1000.0, 'rounds': 0, 'wins': 0, 'profit': 0.0, 'invested': 0.0, 'roi': None, 'open': False, 'last': None}
+lad_trail35_be {'bal': 1000.0, 'rounds': 0, 'wins': 0, 'profit': 0.0, 'invested': 0.0, 'roi': None, 'open': False, 'last': None}
+lad_hold {'bal': 1000.0, 'rounds': 0, 'wins': 0, 'profit': 0.0, 'invested': 0.0, 'roi': None, 'open': False, 'last': None}
+Dec 19 01:22:25 LoveladyMainAiHub python3[2095]: market agent started (paper mode)
+Dec 19 01:37:21 LoveladyMainAiHub python3[2095]: collector updated, restarting
+Dec 19 01:37:21 LoveladyMainAiHub python3[2095]: market agent started (paper mode)
+Dec 19 02:09:20 LoveladyMainAiHub python3[2095]: collector updated, restarting
+Dec 19 02:09:20 LoveladyMainAiHub python3[2095]: market agent started (paper mode)
 (exit 0)
 ```
