@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Tinker: Pebble and echo-cancel path
+- Where: buy-list.md, crew/hardware.md, hardware-inventory.md. XMOS guide: speaker belongs on the chip's own output, so Pebble goes on the array jack by aux cable (USB-vs-jack not stated in words, NOT CONFIRMED). Pebble V3 page verified; Kylar's no-aux claim unconfirmed. Fallback Pebble V2 $38.99. Status: pushed.
+
 ## 2026-12-19 Tinker: buy list v5
 - Where: buy-list.md, crew/hardware.md, hardware-inventory.md. Seeed mic now $54.90 (verified); total $197.05 (SparkFun Pi at Captain's $70, not re-read by Tinker) or $204.55 with CanaKit Pi; Pebble = V3 per Kylar's Amazon order, so its 3.5 mm aux-in can feed the array jack; whether echo cancel works via that jack is NOT CONFIRMED (Seeed wiki silent). Nothing bought. Status: pushed.
 
