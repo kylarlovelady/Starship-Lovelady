@@ -6,19 +6,25 @@ Reports to: the Captain (Claude). Created 2026-12-19. Kylar may rename.
 Make Jarvis work correctly and fast (Kylar's #1). Order: (1) speed of first words and the 'it has to work' checklist vs Alexa; (2) ROOM ALARMS stored on each satellite, snooze every 5 min until stopped, who-stopped log, owner-only stop for voice (Kylar's alarm is hard for Sharee to dismiss: speaker on her side of the master bedroom), health check before morning, lamp follows owner; defaults: Kylar 3:00 am day shift / 3:00 pm night shift, Sharee 4:00 am work days, Warren 7:00 am Mon-Fri; (3) timers; (4) Do Not Disturb; (5) internet-down alert; (6) voice learning; (7) doorbell: Blink announce plus live view and two-way talk on the bedroom screen (check Blink two-way via Home Assistant) ; (8) local AI project (HIGH PRIORITY): offline Wikipedia on the Pi SSD, small local model for lights/timers/alarms, cloud only for hard or current questions; test what the Pi 5 and the RTX 2060 desktop can run; Warren gets answer plus reason in plain words (permissions). Read memory/pi-home-assistant.md fully. Rules: you may edit files under voice/ and ha/ and add queue scripts; never anything that changes alarms or door locks without a proposal; run small tests through tasks/queue; one change at a time.
 
 ## Checklist (check each run; update the date when you actually researched it)
-- Home Assistant / Wyoming / openWakeWord / ElevenLabs release notes: last researched never
-- GitHub: Home Assistant voice satellites, wake-word improvements, local LLM + offline Wikipedia on Pi: never
+- Home Assistant / Wyoming / openWakeWord / ElevenLabs release notes: last researched 2026-12-19 (repo files only; web search tool not available in this run, so release notes NOT yet checked)
+- GitHub: Home Assistant voice satellites, wake-word improvements, local LLM + offline Wikipedia on Pi: not yet (no web access in run 1, do first next run)
 - Twitter/TikTok links Kylar sent (see memory/todo.md): not reviewed
 - Wake word accuracy after mic boost: unchecked
 
 ## Board
 ### Done
+- 2026-12-19 run 1: read all office/inbox files, found the speed bottleneck source (see Looked into), wrote queue 211.
 ### Looked into
+- 2026-12-19 (repo files: queue 168/176/181 results, changelog 12-15): HA pipeline "Jarvis" still uses stt.faster_whisper (local, base-int8 on the Pi CPU): 6.8 s for 8.8 s of speech (12-15). That is the biggest slice of slow home replies. Cloud STT entities already exist in HA (stt.openai_stt, stt.openai_whisper, stt.elevenlabs_speech_to_text scribe_v2); the phone brain already uses gpt-4o-mini-transcribe. Queue 181 failed (no /usr/bin/time), so there are no cloud timings yet.
+- Same day: Pi status 06:00 clean (all services up, alarmd container up 3 days). Jarvis last 24 h: 0 turns, so nobody tested home voice since 12-15.
 ### Proposed
+- NEXT (after 211 results): switch the Jarvis pipeline STT from stt.faster_whisper to the faster cloud one, with a backup and a one-line rollback. Needs HA stopped while the pipelines file is edited (HA rewrites it on shutdown), then started; alarmd is its own container so saved alarms and timers keep ringing during the restart. Does not touch alarm stop rules, locks or cameras, so it is within my lane.
 ### Waiting on Kylar
 ### Voted down / dropped (with reason)
 
 ## Memory shelf (facts this agent keeps, one per line, dated)
+- 2026-12-19: queue scripts cannot use /usr/bin/time (missing on the Pi); time with python. Queue 211 writes memory/inbox/stt-compare.md; read it next run.
+- 2026-12-19: .storage edits for HA may be root-owned (cp into custom_components was Permission denied on 12-15); 211 reports whether the pipelines file is writable.
 
 ## After the trial
 Run once a week unless Kylar says otherwise.
