@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Tinker: Zero 2 W answer, screen pick
+- Where: buy-list.md (screen, cables, pickup, Zero 2 W verdict 75%), crew/hardware.md. Screen: Touch Display 2 7in at SparkFun $84.95. Not confirmed: Seeed shipping, Micro Center pickup, screen ribbon cable in box. Nothing bought. Status: pushed.
+
 ## 2026-12-19 evening Tinker: buy list v4
 - Where: buy-list.md (shopping list and compatibility findings), crew/hardware-inventory.md, crew/hardware.md. Live: Pi 5 2GB $77.50 in stock (CanaKit). Not verified: Seeed mic price tonight (carried $61.99), Micro Center pickup, Seeed shipping. Total about $219 (SD card is owned). Nothing bought. Status: pushed.
 
