@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 16:10 Seeed browse: ideas filed
+- Where: ideas.md (presence, 4G, cameras). Status: pushed.
+
 ## 2026-12-19 16:00 XVF3800 best-fit check + tuning notes for Echo
 - Where: crew/jarvis.md. Status: pushed.
 
