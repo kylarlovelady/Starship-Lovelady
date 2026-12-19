@@ -13,16 +13,14 @@ Goal: build and test ONE master-bedroom satellite, plus a mic and Pi for the liv
 | 5 | Speaker: use Kylar's own Pebble (nothing to buy). Spare if needed: Creative Pebble V2 USB-C, 3.5 mm AUX-in | $38.99 (Newegg, add-to-cart shown, stock not stated) | https://www.newegg.com/creative-pebble-v2-wired-2-0/p/N82E16836116214 | Only if Kylar's Pebble lacks a 3.5 mm cable. Check the model name on his speaker first |
 Subtotal A: about $86 (if Seeed single price is $59).
 
-### B. Living room mic and Pi
-| # | Item | Price | Link | Why |
-|---|---|---|---|---|
-| 6 | Second reSpeaker XVF3800 (same as #1) | budget $59 | same link | Living-room mic |
-| 7 | Raspberry Pi 5 4GB, board only (CanaKit PI5-4GB) | $110.00, "In Stock" on cached page. Adafruit lists $130, OUT of stock. Micro Center price hidden (member sign-in), store pickup only | https://www.canakit.com/raspberry-pi-5-4gb.html | Pi 5 handles the XVF3800 without the Zero worries (see below). Kitchen Pi 5 kit is already on the list above |
-| 8 | 27 W USB-C power supply 5.1 V 5 A | EST $11 (the SANOOV one in the Nov 8 cart was $10.99; not rechecked) | n/a | Pi 5 needs 5 A |
-| 9 | microSD 32 GB A2 | EST $8, NOT verified | n/a | Pi OS |
-Subtotal B: about $188.
+### B. Living room mic (CORRECTED 2026-12-19 by Captain after Kylar pointed out the living room Pi already exists)
+Kylar already owns and runs the living room hub: Pi 5 8 GB "LoveladyMainAiHub" in the Pironman 5 case with Hailo-8, USB SSD, official-class power, plus a separate Pi 5 4GB kit for the kitchen screen. NOTHING to buy for the Pi. Only the mic changes.
+| # | Item | Price | Why |
+|---|---|---|---|
+| 6 | Second reSpeaker XVF3800 (same as #1), plugs straight into the hub Pi's USB, replacing the MXL AC-44 boundary mic | budget $59 | Fixes the weak living-room mic (poor fit, no echo cancel) |
+Subtotal B: about $59. (The earlier Pi 5, 27 W supply and SD card lines were struck: already owned.)
 
-TOTAL if everything is bought: about $274 (verified parts: $110 Pi; the rest are budget figures). Cheaper plan: buy only A first, about $86, and test.
+TOTAL if both bought: about $145. Cheaper plan: buy A first (about $86), test, then B.
 
 ### What I could NOT verify
 - Seeed single-unit price and live stock (page shows only a 10+ price and a shipping note: dispatch 1-2 business days after the product arrives; US warehouse ships to USA only). Seeed ships from the US warehouse only if stocked; a Saturday pickup is not possible, order online.

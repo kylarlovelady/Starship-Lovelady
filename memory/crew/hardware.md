@@ -28,3 +28,5 @@ Reports to: the Captain (Claude). Created 2026-12-19. Kylar may rename.
 Run once a week unless Kylar says otherwise.
 
 - 2026-12-19 (Kylar, voice): add a stop button on top of the bedroom unit (screen + Pi + speakers case). Needed for alarm stop when voice ID is down. Tinker to pick a button and wiring.
+
+- 2026-12-19 RULE (Kylar, voice, after a wrong buy list): BEFORE proposing any purchase, read crew/hardware-inventory.md and the living-room / kitchen / hub entries in pi-home-assistant.md and projects/. Never list something Kylar already owns or runs (the living room hub Pi 5 8GB + Hailo + Pironman, kitchen Pi 5 4GB kit, 3 Pi Zero 2 W, Pebbles, MXL mic, RTX 2060 PC, Bambu printer). Open every list with 'Already have' and mark items 'owned' vs 'to buy'. If unsure whether he owns it, ask, do not guess.

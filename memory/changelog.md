@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 12:50 Buy list corrected (Kylar caught it)
+- Where: buy-list.md section B, crew/hardware.md rule. Tinker had listed a Pi 5, power supply and SD card for the living room that Kylar already owns. Struck; only a second ReSpeaker remains. Total about $145. New rule for Tinker: check inventory first. Status: pushed.
+
 ## 2026-12-19 12:50 Echo alarm questions all answered
 - Where: projects/room-alarms-design.md, todo.md. No extra 15-minute phone alert. Echo cleared to build alarmd v2. Status: filed, pushed.
 
