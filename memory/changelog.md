@@ -1,6 +1,9 @@
 # Changelog: what Claude did (newest first)
 
 
+## 2026-12-19 01:50 Cockpit: Kalshi live view, auto roll-over, cross-checks (Kylar: all Kalshi info, react fast, triple check)
+- Where: markets/collector.py v11.3 (order book thread about 5x/s with ladder, trades thread, market meta with volume/open interest/last price/rules, next round picked up within 0.3 s of close, last round result, per-second chance history at /hist, server-side checks list), cockpit.html (new Kalshi live view card: up/down chance, chance chart for the round, buy/sell prices at 0.1 cent steps when under 10 or over 90, volume, open interest, order book ladder, trade tape, last round result, checks, rules text). Status: pushed; queue 204 installs and compares against Kalshi's raw data.
+
 ## 2026-12-19 01:30 Cockpit speed fix (Kylar: laggy buttons, slow sell price, jumpy numbers, no round close)
 - Where: markets/collector.py (v11.2: fast Kalshi quote thread about 3x per second, GET /quote, threaded control server, practice take-profit checked every quote), markets/mybets.py (lock), markets/cockpit.html (polls /quote every 0.35 s with server clock, countdown and position P/L and sell price update live, smoothed BTC and vs-target numbers, banner "Round closes in N s / Round closed, next round starting / New round started with target", buy buttons disabled while closed). Status: pushed, Pi pulls and collector restarts itself; Kylar to retest.
 

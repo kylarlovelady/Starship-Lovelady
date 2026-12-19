@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# v11.2 restart: fast Kalshi quote thread + /quote + threaded control server; v11.1 was: Cockpit page practice buttons (/bet, /mybets); v11.0 restart: found the old entry filters were blocking the mult25 and candle tests; RAW mode + v_mult25_raw; v10.9 was: candle-test wallets v_engulf100 and v_mom3_100; v10.8 was: recorder now records an aggr.trade-style tape (7 exchanges, liquidations, OI, funding, long/short); v10.7 was: session-gated time-of-day wallets (v_hold_s100_nyam/nypm/wkend/london); v10.6 was: 2026-12-12 Kylar: innovator ON again (12 experiments max, laggards retired to variants-retired.json), time-of-day study; v10.5 was: v_mult wallets
+# v11.3 restart: Kalshi order book ladder, trades, volume, checks, /hist; v11.2 was: fast Kalshi quote thread + /quote + threaded control server; v11.1 was: Cockpit page practice buttons (/bet, /mybets); v11.0 restart: found the old entry filters were blocking the mult25 and candle tests; RAW mode + v_mult25_raw; v10.9 was: candle-test wallets v_engulf100 and v_mom3_100; v10.8 was: recorder now records an aggr.trade-style tape (7 exchanges, liquidations, OI, funding, long/short); v10.7 was: session-gated time-of-day wallets (v_hold_s100_nyam/nypm/wkend/london); v10.6 was: 2026-12-12 Kylar: innovator ON again (12 experiments max, laggards retired to variants-retired.json), time-of-day study; v10.5 was: v_mult wallets
 """BTC 15-minute call engine. PAPER MODE ONLY: it reads public data, makes one
 call per 15-minute window (UP / DOWN / NONE), scores itself, and writes
 market.json for the Markets page. It never places orders and never touches
@@ -1051,76 +1051,170 @@ def run_cycle(now, S):
 
 
 
-_FQ = {"q": None, "meta": None, "meta_t": 0, "ob_ok": 0}
+_FQ = {"q": None, "meta": None, "meta_t": 0, "ob_ok": 0, "book": None, "trades": [], "hist": [], "hist_tk": None, "prev": None, "extra": {}, "checks": []}
+_FQ_LOCK = threading.Lock()
+
+
+def _fp(v):
+    try:
+        return float(v)
+    except Exception:
+        return None
 
 
 def _fq_meta(force=False):
-    """Current open KXBTC15M market (ticker, strike, close). Re-read every 4 s, or every 1 s around a round change."""
+    """Current open KXBTC15M market. Re-read every 2 s, and every 0.3 s while a round is ending, so the next round is picked up at once."""
     now = time.time(); m = _FQ["meta"]
-    stale = (not m) or now - _FQ["meta_t"] > 4 or (m.get("close_ep") and now >= m["close_ep"] - 1 and now - _FQ["meta_t"] > 1) or force
-    if not stale:
+    ending = m and m.get("close_ep") and now >= m["close_ep"] - 1
+    wait = 0.3 if ending else 2.0
+    if m and not force and now - _FQ["meta_t"] < wait:
         return m
     d = fetch_json("https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=open&limit=5", 4)
     ms = sorted(d.get("markets", []), key=lambda x: x.get("close_time", ""))
-    ms = [x for x in ms if (close_epoch(x) or 0) > now - 1] or ms
+    ms = [x for x in ms if (close_epoch(x) or 0) > now - 1]
     if not ms:
-        raise ValueError("no open market")
+        _FQ["meta_t"] = now
+        raise ValueError("no open market yet")
     x = ms[0]
-    _FQ["meta"] = {"ticker": x.get("ticker"), "close_ep": close_epoch(x),
-                   "strike": x.get("floor_strike") if x.get("floor_strike") is not None else x.get("cap_strike")}
-    _FQ["meta_t"] = now
-    return _FQ["meta"]
+    meta = {"ticker": x.get("ticker"), "close_ep": close_epoch(x),
+            "strike": x.get("floor_strike") if x.get("floor_strike") is not None else x.get("cap_strike"),
+            "volume": _fp(x.get("volume_fp")), "oi": _fp(x.get("open_interest_fp")), "last": _fp(x.get("last_price_dollars")),
+            "list_yes_bid": _fp(x.get("yes_bid_dollars")), "list_yes_ask": _fp(x.get("yes_ask_dollars")),
+            "list_no_bid": _fp(x.get("no_bid_dollars")), "list_no_ask": _fp(x.get("no_ask_dollars")),
+            "open_time": x.get("open_time"), "rules": (x.get("rules_primary") or "")[:400]}
+    if not m or m["ticker"] != meta["ticker"]:
+        _FQ["prev"] = None
+        with _FQ_LOCK:
+            _FQ["hist"] = []; _FQ["hist_tk"] = meta["ticker"]; _FQ["trades"] = []
+        threading.Thread(target=_fq_prev, daemon=True).start()
+    _FQ["meta"] = meta; _FQ["meta_t"] = now
+    return meta
+
+
+def _fq_prev():
+    """Last finished round: its official result and final 60 s average (it should equal this round's target)."""
+    for _ in range(6):
+        try:
+            d = fetch_json("https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=settled&limit=1", 5)
+            x = (d.get("markets") or [None])[0]
+            if x and x.get("expiration_value") not in (None, ""):
+                _FQ["prev"] = {"ticker": x.get("ticker"), "result": x.get("result"), "final": _fp(x.get("expiration_value")), "strike": x.get("floor_strike"), "close_ep": close_epoch(x)}
+                return
+        except Exception:
+            pass
+        time.sleep(2)
+
+
+def _iso_epoch(z):
+    try:
+        base = calendar.timegm(time.strptime(z[:19], "%Y-%m-%dT%H:%M:%S"))
+        frac = float("0." + z[20:].rstrip("Z")) if len(z) > 20 and z[19] == "." else 0.0
+        return base + frac
+    except Exception:
+        return None
 
 
 def _fq_book(tk):
-    d2 = fetch_json("https://api.elections.kalshi.com/trade-api/v2/markets/%s/orderbook?depth=1" % tk, 3)
-    ob = d2.get("orderbook") or d2.get("orderbook_fp") or d2
-    def _best(side):
-        lv = ob.get(side + "_dollars") or ob.get(side)
-        if not lv:
-            return None
-        row = max(lv, key=lambda x: float(x[0]))
-        p_ = float(row[0]); p_ = p_ * 100 if p_ <= 1.0 else p_
-        return p_, _num(row[1])
-    yb, nb = _best("yes"), _best("no")
-    if yb and nb:
-        return yb[0], 100.0 - nb[0], yb[1], nb[1]
-    return None
+    d2 = fetch_json("https://api.elections.kalshi.com/trade-api/v2/markets/%s/orderbook?depth=8" % tk, 3)
+    ob = d2.get("orderbook_fp") or d2.get("orderbook") or d2
+    def lv(side):
+        rows = ob.get(side + "_dollars") or ob.get(side) or []
+        out = []
+        for r in rows:
+            p_ = float(r[0]); p_ = p_ * 100 if p_ <= 1.0 else p_
+            out.append([round(p_, 1), _fp(r[1])])
+        return sorted(out, key=lambda x: -x[0])
+    yes, no = lv("yes"), lv("no")
+    if not yes or not no:
+        return None
+    return {"bid": yes[0][0], "ask": round(100.0 - no[0][0], 1), "bid_size": yes[0][1], "ask_size": no[0][1], "yes": yes[:6], "no": no[:6]}
 
 
-def fast_quote_loop():
-    """Refresh the Kalshi quote about 3 times a second for the Cockpit page. Also runs the practice take-profit and settling."""
+def fast_book_loop():
+    """Order book about 4-5 times a second. Also runs the practice take-profit and settling on each fresh quote."""
     import mybets
     while True:
         t0 = time.time()
         try:
             m = _fq_meta()
             now = time.time()
-            q = {"ticker": m["ticker"], "strike": m["strike"], "close_ep": m["close_ep"], "now": now, "yes_bid": None, "yes_ask": None}
-            old = _FQ["q"]
-            if old and old.get("ticker") == m["ticker"]:
-                q["yes_bid"], q["yes_ask"] = old.get("yes_bid"), old.get("yes_ask")
+            old = _FQ["q"] if (_FQ["q"] and _FQ["q"].get("ticker") == m["ticker"]) else None
+            q = {"ticker": m["ticker"], "strike": m["strike"], "close_ep": m["close_ep"], "now": now,
+                 "yes_bid": old.get("yes_bid") if old else None, "yes_ask": old.get("yes_ask") if old else None,
+                 "volume": m["volume"], "oi": m["oi"], "last": m["last"], "rules": m["rules"], "prev": _FQ["prev"]}
             if m["close_ep"] and now >= m["close_ep"]:
                 q["state"] = "closing"
             else:
                 b = _fq_book(m["ticker"])
                 if b:
-                    q["yes_bid"], q["yes_ask"], q["bid_size"], q["ask_size"] = b
+                    q.update(yes_bid=b["bid"], yes_ask=b["ask"], bid_size=b["bid_size"], ask_size=b["ask_size"], ladder_yes=b["yes"], ladder_no=b["no"])
                     _FQ["ob_ok"] = now
+                    sec = int(now)
+                    with _FQ_LOCK:
+                        h = _FQ["hist"]
+                        if _FQ["hist_tk"] == m["ticker"] and (not h or h[-1][0] != sec):
+                            h.append([sec, round((b["bid"] + b["ask"]) / 2, 1), b["bid"], b["ask"]])
                 q["state"] = "open"
-            q["new_round"] = bool(old and old.get("ticker") != m["ticker"])
-            q["age_book"] = round(now - _FQ["ob_ok"], 2)
+            q["prev_ticker"] = old is None and bool(_FQ["q"])
+            q["age_book"] = round(now - _FQ["ob_ok"], 2) if _FQ["ob_ok"] else None
+            q["trades"] = _FQ["trades"][:10]
+            q["checks"] = _fq_checks(q, m)
             _FQ["q"] = q
-            if q["yes_bid"] is not None:
+            if q["yes_bid"] is not None and q["state"] == "open":
                 try:
                     mybets.act(os.path.join(DIR, "mybets.json"), {"action": "state"}, q, get_result)
                 except Exception:
                     pass
         except Exception as e:
-            old = _FQ["q"]
-            if old:
-                old["state"] = old.get("state", "open"); old["err"] = str(e)[:80]
-        time.sleep(max(0.05, 0.35 - (time.time() - t0)))
+            if _FQ["q"]:
+                _FQ["q"]["err"] = str(e)[:80]
+        time.sleep(max(0.03, 0.2 - (time.time() - t0)))
+
+
+def fast_trades_loop():
+    """Recent public trades (the tape) about once a second."""
+    while True:
+        try:
+            m = _FQ["meta"]
+            if m and not (m.get("close_ep") and time.time() >= m["close_ep"]):
+                d = fetch_json("https://api.elections.kalshi.com/trade-api/v2/markets/trades?ticker=%s&limit=12" % m["ticker"], 4)
+                tr = []
+                for x in d.get("trades", []):
+                    ep = _iso_epoch(x.get("created_time"))
+                    tr.append({"t": ep, "n": _fp(x.get("count_fp")), "yes": round((_fp(x.get("yes_price_dollars")) or 0) * 100, 1), "side": x.get("taker_side")})
+                if m["ticker"] == (_FQ["meta"] or {}).get("ticker"):
+                    _FQ["trades"] = tr
+        except Exception:
+            pass
+        time.sleep(0.8)
+
+
+def _fq_checks(q, m):
+    """Cross-checks of what the page shows against Kalshi's other numbers. Each: [name, ok, detail]."""
+    c = []
+    try:
+        yb, ya = q.get("yes_bid"), q.get("yes_ask")
+        if yb is not None and ya is not None:
+            c.append(["Bid is below ask", yb < ya, "%.1f / %.1f" % (yb, ya)])
+            lb, la = m.get("list_yes_bid"), m.get("list_yes_ask")
+            if lb is not None and la is not None:
+                d = max(abs(lb * 100 - yb), abs(la * 100 - ya))
+                c.append(["Book matches Kalshi's market list", d <= 3, "differs by %.1f cents (list can lag)" % d])
+            nb, na = m.get("list_no_bid"), m.get("list_no_ask")
+            if nb is not None:
+                c.append(["Down price = 100 minus Up price", abs((100 - ya) - nb * 100) <= 3, "Down bid %.1f vs %.1f" % (100 - ya, nb * 100)])
+        ce = m.get("close_ep")
+        if ce:
+            c.append(["Round ends on a quarter hour", ce % 900 == 0, time.strftime("%H:%M UTC", time.gmtime(ce))])
+        p = _FQ["prev"]
+        if p and p.get("final") is not None and m.get("strike") is not None:
+            if p.get("close_ep") == (m.get("close_ep") or 0) - 900:
+                c.append(["Target equals last round's final average", abs(p["final"] - m["strike"]) < 0.02, "target %.2f, last final %.2f" % (m["strike"], p["final"])])
+        a = q.get("age_book")
+        c.append(["Book is fresh", a is not None and a < 2, ("%.1f s old" % a) if a is not None else "none"])
+    except Exception as e:
+        c.append(["checks", False, str(e)[:60]])
+    return c
 
 
 def fast_k():
@@ -1190,6 +1284,9 @@ class Control(BaseHTTPRequestHandler):
             return self._send(load(os.path.join(DIR, "run.json"), {}))
         if self.path.startswith("/config"):
             return self._send(cfg())
+        if self.path.startswith("/hist"):
+            with _FQ_LOCK:
+                return self._send({"ticker": _FQ["hist_tk"], "h": list(_FQ["hist"])})
         if self.path.startswith("/quote"):
             q = dict(_FQ["q"] or {}); q["server_now"] = time.time()
             return self._send(q)
@@ -1299,7 +1396,8 @@ def start_control():
     try:
         srv = ThreadingHTTPServer((os.environ.get("MARKET_BIND", "127.0.0.1"), int(os.environ.get("MARKET_PORT", "8097"))), Control)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
-        threading.Thread(target=fast_quote_loop, daemon=True).start()
+        threading.Thread(target=fast_book_loop, daemon=True).start()
+        threading.Thread(target=fast_trades_loop, daemon=True).start()
     except Exception as e:
         print("control server not started:", e, flush=True)
 
