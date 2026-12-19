@@ -1051,11 +1051,29 @@ def run_cycle(now, S):
 
 
 def my_bets(body):
-    """Cockpit page buttons: practice bets by hand (mybets.py). Never places a real Kalshi order."""
+    """Cockpit page buttons. Practice money by default; real Kalshi orders only while Live money is armed on the page."""
     try:
         import mybets
         k = (load(OUT, {}) or {}).get("kalshi")
-        return mybets.act(os.path.join(DIR, "mybets.json"), {k_: body.get(k_) for k_ in ("action", "dollars", "live")}, k, get_result)
+        ap = os.path.join(DIR, "cockpit_arm.json")
+        a = body.get("action")
+        if a == "arm":
+            if body.get("on") and body.get("confirm") is not True:
+                return {"error": "needs confirm"}
+            if body.get("on") and not get_broker():
+                return {"error": "Kalshi key is not working yet, so Live money cannot be turned on."}
+            mybets.arm(ap, bool(body.get("on")))
+            return {"armed": bool(body.get("on"))}
+        want_live = bool(body.get("live")) and mybets.armed(ap)
+        if body.get("live") and not want_live:
+            return {"error": "Live money is off. Turn it on in the page first.", "disarmed": True}
+        b = {k_: body.get(k_) for k_ in ("action", "dollars", "cents")}
+        if want_live:
+            return mybets.act_live(os.path.join(DIR, "mybets.json"), b, k, get_broker(), load(os.path.join(DIR, "run.json"), {}))
+        r = mybets.act(os.path.join(DIR, "mybets.json"), b, k, get_result)
+        if isinstance(r, dict):
+            r["armed"] = mybets.armed(ap)
+        return r
     except Exception as e:
         return {"error": "bets unavailable: %s" % e}
 
@@ -1093,7 +1111,7 @@ class Control(BaseHTTPRequestHandler):
         if self.path.startswith("/config"):
             return self._send(cfg())
         if self.path.startswith("/mybets"):
-            return self._send(my_bets({"action": "state"}))
+            return self._send(my_bets({"action": "state", "live": "live=1" in self.path}))
         if self.path.startswith("/live"):
             b = get_broker()
             if not b:
