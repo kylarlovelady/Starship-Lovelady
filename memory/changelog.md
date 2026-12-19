@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Echo run 3: why Jarvis is slow found, research, check queued
+- Where: tasks/queue/213-satellite-vad-noise.sh (read-only; py checked on a test clip), crew/jarvis.md, projects.md. Found: a 3 s phrase is recorded for 8 to 46 s, so the satellite does not stop when speech stops (no VAD, mic boost 2.5); local Whisper 7 to 8 s vs cloud 3 to 6 s whole reply. Research: HA 2026.12.2 is a critical security release; wyoming-satellite is archived; HA Labs next-generation voice double-checks Hey Jarvis. Status: nothing on the Pi changed; 213 result next run in inbox/satellite-vad.md, then fix end-of-speech.
+
 ## 2026-12-19 06:20 Daily check
 - Where: brief.md, projects.md (header and Kalshi row). Found: Pi healthy, all services active, notes sync fresh, rounds flag 20th day (33 of 96), no new Jarvis notes to file, nothing due beyond Saturday buy day. Status: pushed; Pi untouched.
 
