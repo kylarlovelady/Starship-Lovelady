@@ -7,7 +7,7 @@ One line per project. Status: idea / in progress / stalled / done. Finish what i
 | Jarvis at home (Home Assistant speaker) | in progress | 12-19 Echo: speed fix next = move home STT off local Whisper (6.8 s); queue 211 measures cloud vs local. 12-17 06:00: only 1 wake-up in 24 h (empty), voice health ALL OK, threshold 0.9, mic unmuted (7 days: 18 wake-ups, 15 false); the 12-16 burst did not repeat. Older 12-16 06:00: mic UNMUTED, threshold 0.9; 16 wake-ups in 24 h (13 empty, 3 real commands); alarmd/openwakeword/agent installed 12-15 (queues 177-178); watch whether empties drop. Older: 11-08 06:00: wake threshold 0.8 since 11-07 23:07 (queue 098); last 24 h 11 wake-ups, 8 empty, 2 real; 8 AM check decides if it needs 0.85; home mic clips still short-tail (20 of 28 under 0.8 s); Add-on installed; Jarvis Hub integration added in Home Assistant (Kylar, 2026-11-05); test at home, then echo/false-wake fixes | pi-home-assistant.md |
 | Crew (agents, boards, conference room, vault, 7-day trial) | RUNNING since 12-19: 5 real agents (Ledger, Echo, Muse, Tinker, Penny) + 3 new Starship rooms | Watch first reports; Penny tracks the $25 stop (vault.md); Muse connects boards to office files | memory/crew/ |
 | Jarvis alarms, timers, DND, voices, face, camera | design filed 12-19 (projects/room-alarms-design.md) | Kylar answers 4 questions, then alarmd v2 on the hub room (priority 1) | pi-home-assistant.md |
-| Hardware Engineer / inventory | not started | Kylar sends hardware list | buy-list.md, architecture.md |
+| Hardware Engineer / inventory | in progress (Tinker, 12-19: Saturday buy list and inventory started) | Kylar sends hardware details; buy Sat 12-20 | buy-list.md, architecture.md |
 | Kalshi multiplier ladder (Kylar's by-hand strategy, automated) | practice wallets built 12-19 | Queue 211 (Ledger) reads /ladder live; backtest lost all 5 variants; judge after 100+ rounds; then offer real-money automation behind the confirm switch | kalshi-ai.md, ladder.py |
 | Kalshi agent: copy the crowd + shared signal feed | in progress (v_prev100 and v_prev45_100 built 12-19) | Build v_mom15, v_consensus (judge v_prev wallets after 100 rounds); signals.json shared with the Cockpit | kalshi-research.md |
 | Kalshi Cockpit (one-stop live page + practice bet buttons) | built, speed fix v11.2 pushed 12-19, Kylar retesting | Kylar tries http://loveladymainaihub.taild703ca.ts.net:8095/cockpit.html; fix failing feeds; then iPhone snapshot widget + Kalshi widget; live money only after new key and his go | kalshi-ai.md, changelog.md |
@@ -36,6 +36,8 @@ One line per project. Status: idea / in progress / stalled / done. Finish what i
 | Kalshi 15-minute markets catalogue (all coins) and predictability vs BTC | in progress | Queue 083 running (about 30 min); read inbox/market-catalog.md, then test anything promising with the bootstrap and older/newer halves | projects/kalshi-15m-markets.md |
 
 ## Done
+- 2026-12-18: Google Calendar widget (Family Agenda) built and accepted by Kylar.
+- 2026-12-19: Crew created (5 real agents), three new Starship rooms, memory reorganized by owner (STARSHIP-MAP.md, todo.md).
 - 2026-11-05: Built Jarvis tools, alert channel, front door /home, task queue, daily Claude check, Kalshi digest (see changelog.md).
 - 2026-11-05: Jarvis streaming replies, barge-in, truck mode, Lab, replay log, voice ID basics.
 - 2026-11-05: Siri Shortcut door to Jarvis.

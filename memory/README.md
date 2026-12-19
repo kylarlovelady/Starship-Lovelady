@@ -17,6 +17,9 @@ One topic per file. Read this index first, then only the files that matter for t
 | brief.md | the morning brief written by the daily Claude check (read it first thing) |
 | architecture.md | how the Pi, Jarvis, Home Assistant, Starship, Kalshi agent, Pi-hole and Claude connect, and the build order for making them work together |
 | roadmap.md | the Starship's missions in order, and what must be true before moving to the next one |
+| STARSHIP-MAP.md | which room, which agent and which file owns each topic (read this to know where something goes) |
+| crew/ | the real agents: README (rules, hierarchy, trial), one office file per agent (job, checklist, board, shelf), vault.md (spend meter), conference.md (debates) |
+| changelog-archive.md, _todo-history-2026-12-19.md | older history moved out of the live files (nothing deleted) |
 | _archive.md | dropped items only (Kylar said drop it, or it was wrong). Nothing is permanently deleted |
 | projects/ | one file per big project or topic (freeze-drying.md, 3d-printing.md, ...). New big project = new file here (or a folder with notes.md if it grows) and a one-line pointer in the topic file it relates to |
 | inbox/ | raw notes Jarvis saved by voice on the Pi (jarvis-<topic>.md). Claude files them into the right topic file |
