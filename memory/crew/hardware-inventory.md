@@ -38,3 +38,5 @@ Added kitchen Pi 5 4GB kit and Steam Deck from the buy-list "already have" secti
 ## Open questions for Kylar
 Pebble exact model; thermostat and lock models; laptop model; USB SSD size.
 - 2026-12-19 (Kylar): owns SD cards for all the Pis (reflash for Pi 5s). Never list an SD card as a purchase.
+
+- 2026-12-19 (Kylar photos): Thermostat: Amazon Smart Thermostat, model S6ED3R, FCC 2AVAK-7246, 24 VAC (Alexa-controlled). Speakers: Creative Pebble white, USB-C power cable end (Pebble V3 likely; Tinker confirm 3.5 mm in and USB-C power on the model page).

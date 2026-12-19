@@ -42,3 +42,5 @@ Make Jarvis work correctly and fast (Kylar's #1). Order: (1) speed of first word
 
 ## After the trial
 Run once a week unless Kylar says otherwise.
+
+- 2026-12-19: Thermostat identified: Amazon Smart Thermostat S6ED3R (Alexa-only Wi-Fi unit, no official Home Assistant integration as far as the Captain knows). Echo: research the best route (community Alexa bridge vs replacing it with a Home Assistant friendly thermostat such as an ecobee or a Z-Wave/Zigbee unit; list what he would need to buy, with confidence percent and prices, via Tinker). Thermostat stage 1 = read temperature and set it by voice.

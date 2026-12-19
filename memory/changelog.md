@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 14:35 Thermostat and speaker models identified from Kylar's photos
+- Where: crew/waiting.md, crew/hardware-inventory.md, crew/jarvis.md. Amazon Smart Thermostat S6ED3R; Creative Pebble (USB-C). Status: pushed. Echo to research the Home Assistant route.
+
 ## 2026-12-19 14:25 Kalshi key on hold
 - Where: crew/waiting.md, todo.md. Kylar waits on the new key until a semi-proven method exists. Status: pushed.
 
