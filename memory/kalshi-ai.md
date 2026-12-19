@@ -214,3 +214,13 @@ Leaderboard of all 91 practice strategies: nearly everything loses after fees; o
 
 ## Cockpit (2026-12-18)
 One page for viewing signals and placing practice bets: markets/cockpit.html (port 8095). Practice wallet is separate from the agent (mybets.json). Our own studies say price-vs-target is what predicts; the other signals are there to look at, not proven. Binance.com blocks US addresses, so feeds are Coinbase, Kraken, OKX.
+
+## Kylar's rules for the agent (2026-12-18, voice)
+- Wants the agent to decide and trade on its own while he works, with an ON/OFF switch he controls (agent on = it trades; off = he trades by hand from the Cockpit).
+- Judged only on net profit after Kalshi fees. Trade count does not matter except that fees eat profit, so it trades only when expected gain beats the fee.
+- No daily loss limit and no stop: everything in the wallet is free to use; Kylar watches the balance and withdraws profit himself.
+- Bet size scales with signal strength: weak signal small bet, near-certain signal can go big, even most of the wallet, then take profit fast. Claude's condition (Kylar agreed): bigger size only at confidence levels our recorded data shows actually win that often after fees (the oracle 90-100% bucket won about 95% but Kalshi already asked about 94, so a feeling of certainty is not enough).
+- Matching Kalshi's own percentage is useless. Goal: beat it by finding the lag (how long Kalshi traders take to react after Bitcoin moves on Coinbase/futures) and Kalshi mispricings.
+- Look at ALL 15-minute markets (BTC, ETH, SOL, DOGE, XRP, gold, silver, platinum/palladium if listed, the two oil ones) for lead-lag: which moves first, which follows, correlations including crypto vs commodities. Kylar has seen them follow each other.
+- Order of work: (1) recorder saves order book and prices every 1-2 s for every 15-minute market, (2) lag and lead-lag tests, (3) signal research from creators, (4) research loop. Not started.
+- Live trading still OFF until Kylar says go; new Kalshi key still owed.

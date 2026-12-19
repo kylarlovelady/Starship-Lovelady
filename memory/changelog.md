@@ -1,6 +1,9 @@
 # Changelog: what Claude did (newest first)
 
 
+## 2026-12-18 23:55 Filed Kylar's voice answers (agent rules, Jarvis priorities and internet-alert rule, camera plan, creators list)
+- Where: kalshi-ai.md (rules for the agent), kalshi-research.md (creators and what public search found), pi-home-assistant.md (Jarvis priorities, internet alert rule, camera). Status: filed, not built.
+
 ## 2026-12-18 23:30 Kalshi agent research plan + crowd strategies catalogued
 - What: public strategies (PREVIOUS, MOMENTUM, CONSENSUS, value entries, late certainty, lag, market making) written into kalshi-research.md with status; todo items added; weekly scout scheduled task created. Nothing in sim.py changed yet. Status: planned.
 

@@ -84,3 +84,8 @@ HA integrations: wyoming (whisper, piper, openwakeword, main hub), OpenAI conver
 
 ## 2026-12-15 screen
 The touch screen (own Pi + case, kitchen-screen project) is the Pi 5 hub's screen; main purpose is the Home Assistant dashboard (alarms, timers, Blink cameras, thermostat).
+
+## Jarvis priorities and rules (2026-12-18, Kylar, voice)
+- Top 3 daily jobs: 1) alarms and timers (alarms are number one: wake for work, wake the son), 2) Hue lights (all inside, none outside) and the thermostat (an Amazon one, 5-6 years old, model unknown; Kylar will read the model number), 3) internet down and back-up alerts.
+- Internet alert rule: log the outage the moment it starts (true start time in the morning brief). If down 10 minutes or more, announce on the LIVING ROOM speaker only, daytime only (7 am to 7 pm). A night outage (including one that passes 10 minutes after 7 pm) is announced at 7 am with how long it lasted. When the internet returns, announce it at once (in daytime) with how long it was down. Must work locally (no cloud) and message the phone once back online.
+- Camera plan: a night-capable camera in the living room (NoIR + infrared light) on the Pi, using the Hailo accelerator Kylar already has. Jobs: (a) gaze as a hint that someone is talking to Jarvis (about 75% of the time they look at it); "Hey Jarvis" stays the real trigger; (b) recognise Kylar or Sharee entering in the morning and give the briefing to them, not the kids. Nothing saved: read the frame and throw it away. Face recognition is weaker at night (infrared), fine for morning light. Needed: Pi model, Hailo version, then pick camera.

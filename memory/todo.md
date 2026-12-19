@@ -142,3 +142,8 @@ Open items on top. When finished, move the line to Done with the date (never del
 - [ ] Shared signals.json on the Pi (same numbers as the Cockpit tiles) for the agent to read. Add the Cockpit's EMA/RSI/Bollinger/volume-spike as study inputs.
 - [ ] Kylar sends TikTok / Discord / X links; Claude files each strategy in kalshi-research.md.
 - [ ] Weekly scout task (scheduled) files new public findings.
+
+- [ ] Recorder v2: order book and price every 1-2 s for ALL 15-minute markets (crypto, metals, oil), then lead-lag and lag tests (first job, Kylar 2026-12-18).
+- [ ] Agent ON/OFF switch on the Cockpit (agent trades when on, Kylar trades when off).
+- [ ] Jarvis internet-down alert (rules in pi-home-assistant.md). Needs: thermostat model, Hailo and Pi model for camera.
+- [ ] Kylar to send creator links/screenshots (Ryo, Snoopy and Money Mikes, Bear Kitty).

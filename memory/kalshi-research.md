@@ -56,3 +56,11 @@ Status of each: PREVIOUS / PREVIOUS_2 / MOMENTUM_15 / CONSENSUS = NOT yet wallet
 1. One shared signal feed computed on the Pi (signals.json) that the Cockpit page and the agent both read, so anything shown to Kylar can be tested by the agent.
 2. New practice wallets for each crowd strategy above, judged forward on unseen rounds like the rest.
 3. Weekly scout task scans public pages for new strategies and files them here. Kylar sends links for anything private (TikTok, Discord, X).
+
+## 2026-12-18 Creators Kylar follows (names as heard by voice; spellings unconfirmed)
+- Ryo (Discord, VIP, many trust him; heard as "RYO Collar").
+- Snoopy and Money Mikes / "Miegs" (same Discord, VIP about $100). The tapesurf screenshot Kylar sent (Dec 3 stream "Snoopy x Miegs x Austin") shows their setup: order-book heatmap, volume profile (VPVR), aggregated trade tape, plus TradingView.
+- Bear Kitty Calls (semi-popular, lost some callers, may improve).
+- Kylar's ranking: Ryo and Snoopy best, Bear Kitty third. Their calls and VIP rooms are private; treat win-rate claims as marketing until our data agrees. Only their named signals are useful, and we test those.
+- Public search on these names found nothing. Public things found instead: QuarterEdge (Discord, one STATUS word per round), StrikeLine BTC (Discord and bot site), Quant Boris (paid Whop, 15-minute BTC and gold calls), Algo Traders Club (Skool, "Satoshi" bot on Coinbase price), GhostKalshi. A Kalshi-Discord essay (Substack "Problems with Probability") says people there often think they found the secret sauce. One Polymarket bot article says the 5-minute market reacts earlier than the 15-minute one (idea: Kalshi has no 5-minute BTC? check). One unverified doc claims Kalshi market makers reprice 1-3 minutes late.
+- Need from Kylar: links or screenshots of creator posts/streams; transcripts if a tool is chosen.
