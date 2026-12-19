@@ -147,3 +147,14 @@ Open items on top. When finished, move the line to Done with the date (never del
 - [ ] Agent ON/OFF switch on the Cockpit (agent trades when on, Kylar trades when off).
 - [ ] Jarvis internet-down alert (rules in pi-home-assistant.md). Needs: thermostat model, Hailo and Pi model for camera.
 - [ ] Kylar to send creator links/screenshots (Ryo, Snoopy and Money Mikes, Bear Kitty).
+
+## 2026-12-19 from the long voice session (Kylar)
+- [ ] Cockpit v3: ME / AGENT tabs, practice vs live wallets with clear colors, log both sides' trades and compare (kalshi-ai.md).
+- [ ] Jarvis alarm build: room alarms stored on satellites, snooze every 5 min until stopped, who-stopped log, owner-only stop, alarm health check, lamp follows owner, calendar-set alarms, night-before check (pi-home-assistant.md).
+- [ ] Jarvis timers: announce which, repeat until loose acknowledgment.
+- [ ] Do Not Disturb toggle; Blink announce plus doorbell live view; Blink health check and reconnect.
+- [ ] Satellite rooms setup (Pis already bought): Warren, twins, master bedroom.
+- [ ] Crew: boards, vault meter with $25 stop for the 7-day trial, new agents (Quartermaster, Designer, Hardware Engineer), conference room flow (architecture.md).
+- [ ] Theme previews for Kylar to pick (warm glass / Apple-crystal fog / dark gold / city towers) then Designer applies.
+- [ ] Kylar to send: thermostat model, Hailo and Pi model, Pironman model, hardware list, Warren's monthly school calendar photo, Sharee's alarm time, creator links.
+- [ ] Voice name/face: pick a woman's name and voice later.

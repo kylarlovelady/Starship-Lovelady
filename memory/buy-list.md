@@ -26,3 +26,6 @@ Bought items stay here under "Bought" with the date. Nothing is deleted.
 ## Bought
 (none yet)
 | Kitchen screen (living room build) | MAYBE: short (about 1 ft) flexible right-angle HDMI male-to-female extension | v6 check: 90 degree adapter + straight full-size plug needs about 50 mm past the port, the case bay gives 36 to 37 mm. Decide at the Nov 10 dry fit (Prime 2-day) | 2026-11-08 |
+
+## Hardware to look at (2026-12-19, Kylar)
+Camera for the living room (night capable, NoIR + IR) feeding the Hailo; small LCD or the Pironman OLED for the face; speakers/mics for satellites; storage (SSDs for local camera recording); possible new desktop; Hardware Engineer agent to price the best-of-the-best first, then cheaper. Bought already: small Pis for bedroom satellites (not set up yet).

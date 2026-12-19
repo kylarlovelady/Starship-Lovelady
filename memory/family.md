@@ -12,3 +12,6 @@
 
 ## Done
 (Finished items go here with the date, newest first. Never delete.)
+
+## Names and household (2026-12-19)
+KYLAR (said "Kyler"), SHAREE (said "Sheree"/"Cherie"). Warren is 9, up at 7:00 am school days. Twins are babies (own room, no Alexa yet). Sharee works days now, later maybe rotating like Kylar; shifts: orange = day, blue = night on the shared Google Calendar.

@@ -224,3 +224,9 @@ One page for viewing signals and placing practice bets: markets/cockpit.html (po
 - Look at ALL 15-minute markets (BTC, ETH, SOL, DOGE, XRP, gold, silver, platinum/palladium if listed, the two oil ones) for lead-lag: which moves first, which follows, correlations including crypto vs commodities. Kylar has seen them follow each other.
 - Order of work: (1) recorder saves order book and prices every 1-2 s for every 15-minute market, (2) lag and lead-lag tests, (3) signal research from creators, (4) research loop. Not started.
 - Live trading still OFF until Kylar says go; new Kalshi key still owed.
+
+## Cockpit plan v3 (Kylar, voice, 2026-12-19)
+- One place for everything: two big tabs, ME and AGENT. Each has a practice wallet and a real wallet. Practice is blue with a PRACTICE banner; real turns the whole screen red/orange with LIVE across the top; going live needs a confirm each time and falls back to practice on its own. Wrong-wallet taps must be impossible.
+- The practice agent keeps trading in the background while Kylar trades by hand; log both (time, side, price, exit) so we can compare agent vs Kylar per round and learn from Kylar's real wins.
+- Also record Polymarket 5-minute markets as an early signal for the 15-minute one, and all other Kalshi 15-minute markets (lead-lag).
+- Pull Kylar's full Kalshi trade history (needs the new API key, or CSV export from Kalshi's account page) to find out how $20 became almost $3,000: time of day, side, entry timing, hold time, size. Kylar has not been able to repeat it by following callers. Do right after the key. Say "start Kalshi key".

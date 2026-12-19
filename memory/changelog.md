@@ -1,6 +1,9 @@
 # Changelog: what Claude did (newest first)
 
 
+## 2026-12-19 00:55 Filed the whole long voice session
+- Where: architecture.md (crew design, boards, trial, agents), pi-home-assistant.md (alarms, timers, DND, permissions, lights, thermostat, Blink, face, name), kalshi-ai.md (Cockpit tabs, history analysis), family.md, buy-list.md, todo.md, projects.md. Also queued tasks/queue/200-cockpit-check.sh to verify the Cockpit backend is running (the 21:43 check showed the old collector still running). Status: filed; nothing new built.
+
 ## 2026-12-18 23:55 Filed Kylar's voice answers (agent rules, Jarvis priorities and internet-alert rule, camera plan, creators list)
 - Where: kalshi-ai.md (rules for the agent), kalshi-research.md (creators and what public search found), pi-home-assistant.md (Jarvis priorities, internet alert rule, camera). Status: filed, not built.
 
