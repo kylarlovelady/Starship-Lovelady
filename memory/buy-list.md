@@ -20,7 +20,26 @@ Format rule (Kylar): ALREADY HAVE first; then DECISION per room with a confidenc
 
 ### DECISION 3: optional screen = Raspberry Pi Touch Display 2, 7 in (DSI ribbon, powered from the Pi, works on Pi 5, used by people as alarm clocks with backlight turned down at night). Honest limit: it is LCD, not OLED, so "dark clock" is dim, not truly black. Buy later, after the bedroom unit works. 5 in ($40) is too small. Kitchen keeps the GeekPi 10.1.
 
-### SHOPPING LIST (v4, Tinker 2026-12-19 evening; replaces v3 prices)
+### SHOPPING LIST v5 (Tinker, 2026-12-19, supersedes v4 prices; nothing bought)
+ALREADY HAVE (do not buy): living room hub Pi 5 8 GB + Hailo + Pironman, kitchen Pi 5 4 GB kit with its own supply, SD cards for every Pi, 3 Pi Zero 2 W, 3 Pebble speakers, MXL mic, 3 dongle mics. So the living room and kitchen need a MIC ONLY, no Pi.
+| Item | Qty | Price | Status | Link |
+|---|---|---|---|---|
+| reSpeaker XVF3800 USB 4-Mic Array, plain (SKU 101991441, no XIAO, no case; ships with USB audio firmware) | 2 (master bedroom, living room) | $54.90 each = $109.80 | PRICE VERIFIED 2026-12-19 (Seeed page text and price tag "USD$54.90"). Stock NOT CONFIRMED (page has no stock text). Shipping time NOT CONFIRMED ("calculated at checkout"). | https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html |
+| Raspberry Pi 5 2GB board, master bedroom (SparkFun, cheaper) | 1 | $70.00 | Captain read $70.00 In stock (search result) 2026-12-19; Tinker could NOT re-read (fetch refused). Backup: CanaKit $77.50, VERIFIED earlier today, not re-read this run. | https://www.sparkfun.com/raspberry-pi-5-2gb.html |
+| Raspberry Pi 27W USB-C supply, black (SparkFun) | 1 | $17.25 | NOT re-read this run (fetch refused). Last read $17.25 on 2026-12-19. | https://www.sparkfun.com/raspberry-pi-27w-usb-c-pd-power-supply-black.html |
+TOTAL: $109.80 + $70.00 + $17.25 = $197.05 before tax and shipping (with the CanaKit Pi instead: $204.55). Replaces v4's $219 and the Captain sheet's $211.23; the drop is the mic, $61.99 down to $54.90. Mic price is the only number Tinker re-read this run; buy Pi and supply at one store (SparkFun) so shipping is paid once.
+Cable: Pebble V3 has a 3.5 mm aux-in; a short 3.5 mm male-to-male cable is needed to run it from the array jack. Not in the inventory, so ~$6 EST (add one; not verified).
+Why each: mic = echo-cancelling far-field hearing so "stop" works over a ringing alarm; Pi 5 2GB = the master bedroom is the alarm room and is planned to get a screen, a Zero 2 W cannot carry that; supply = Pi 5 needs 5 A.
+Cables: none to buy. The mic and Pebble plug into Pi 5 USB ports; no hub is needed on a Pi 5. The earlier "small powered USB hub" idea is only needed if a room stays on a Zero 2 W (one USB port).
+
+NOT CONFIRMED (checked 2026-12-19, could not settle):
+1. Echo cancel path. Seeed's wiki (read in full, updated Nov 16 2026) lists AEC and says the 3.5 mm jack is an audio output for headphones or active speakers, but it never says where AEC gets its reference signal or that the speaker must be on that jack. So whether a speaker on the Pi's own USB audio still gets echo-cancelled is NOT CONFIRMED. Keep the plan: test both ways on one unit; this costs nothing.
+2. Pebble: RESOLVED by Kylar's Amazon order: Creative Pebble V3 (USB-C power and audio, 3.5 mm aux-in, USB-A adapter included). The V3 aux-in can be fed from the array's jack. Still NOT CONFIRMED: that all 3 are V3 (order shows one listing; Kylar has 3).
+3. Stock and shipping for the Seeed mic, and Micro Center Saturday pickup: not confirmed.
+4. SparkFun and CanaKit prices and the 27W supply were not re-read this run.
+Fallback if echo cancel fails when the Pebble is on the Pi's own USB audio: run the V3 from the array's jack by aux cable (pick, about 85%; the other 15% is that the jack path hides audio quality or volume issues). Test both ways on one unit.
+
+(older) ### SHOPPING LIST (v4, Tinker 2026-12-19 evening; replaces v3 prices)
 Master bedroom unit:
 | Item | Price | Status | Link |
 |---|---|---|---|

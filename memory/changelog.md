@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Tinker: buy list v5
+- Where: buy-list.md, crew/hardware.md, hardware-inventory.md. Seeed mic now $54.90 (verified); total $197.05 (SparkFun Pi at Captain's $70, not re-read by Tinker) or $204.55 with CanaKit Pi; Pebble = V3 per Kylar's Amazon order, so its 3.5 mm aux-in can feed the array jack; whether echo cancel works via that jack is NOT CONFIRMED (Seeed wiki silent). Nothing bought. Status: pushed.
+
 ## 2026-12-19 15:00 Captain order sheet in buy-list
 - Where: buy-list.md. SparkFun Pi 5 2GB $70 + supply $17.25, Seeed mics. Amazon NOT CONFIRMED. Status: pushed.
 
