@@ -1,38 +1,4 @@
-t best 10% (73 rounds) -73790.58
-     first half -6668.58 (Sat 07 10:30 to Wed 11 18:15) | second half -595.37 (to Mon 16 03:31)
-     by day: Sat 07 +1311  Sun 08 +1219  Mon 09 -534  Tue 10 -6583  Wed 11 +1304  Thu 12 -3669  Fri 13 -622  Sat 14 -1907  Sun 15 +1679  Mon 16 +539  -> 5 of 10 days positive
-```
-(exit 0)
-```
 
-## 2026-11-16 04:31:01 tasks/queue/118-kdp-gold-pink.sh
-```
-KDP black-gold + pink build started in the background (log ~/kdp-build-fg.log)
-(exit 0)
-```
-
-## 2026-11-16 04:31:01 tasks/queue/119-news-log.sh
-```
-# News feeds probe (queue 119, Mon 16 04:31)
-
-```
-feed               cat      result
-coindesk           crypto   ok  25 items, newest 57 min old
-cointelegraph      crypto   ok  30 items, newest 100 min old
-decrypt            crypto   ok  40 items, newest 6 min old
-bitcoinmagazine    crypto   ok  10 items, newest 1171 min old
-cryptoslate        crypto   ok  10 items, newest 6 min old
-bitcoinist         crypto   ok   8 items, newest 46 min old
-gnews-bitcoin      crypto   ok 100 items, newest 17 min old
-cnbc-top           finance  ok  30 items, newest 31 min old
-cnbc-markets       finance  ok  30 items, newest 680 min old
-marketwatch        finance  ok  10 items, newest 11 min old
-yahoo-finance      finance  FAIL HTTPError: HTTP Error 404: Not Found
-fed                finance  ok  20 items, newest 3676 min old
-gnews-fed-rates    finance  ok  76 items, newest 7 min old
-theverge           tech     ok  10 items, newest 374 min old
-techcrunch         tech     ok  20 items, newest 211 min old
-arstechnica        tech     ok  20 items, newest 679 min old
 hackernews         tech     ok  20 items, newest 280 min old
 bleepingcomputer   tech     ok  15 items, newest 61 min old
 gnews-outage       tech     ok 100 items, newest 13 min old
@@ -759,5 +725,37 @@ quote ms: 0.001306
 
 === LAST SETTLED
 {"cursor":"CgwI_72W2QYQqPf3vAISF0tYQlRDMTVNLTI2REVDMTkwMjAwLTAw","markets":[{"can_close_early":true,"close_time":"2026-12-19T07:00:00Z","created_time":"2026-12-18T21:00:47.664665Z","custom_strike":{"round_digits":"2"},"event_ticker":"KXBTC15M-26DEC190200","exchange_index":2,"expected_expiration_time":"2026-12-19T07:05:00Z","expiration_value":"47024.75","floor_strike":47035.2,"last_price_dollars":"0.0010","latest_expiration_time":"2026-12-26T07:00:00Z","market_type":"binary","no_ask_dollars":"1.0000","no_bid_dollars":"0.0000","no_sub_title":"Target price: TBD","notional_value_dollars":"1.0000","occurrence_datetime":"2026-12-19T07:05:00Z","open_interest_fp":"1411884.24","open_time":"2026-12-19T06:45:00Z","previous_price_dollars":"0.0000","previous_yes_ask_dollars":"0.0000","previous_yes_bid_dollars":"0.0000","price_level_structure":"tapered_deci_cent","price_ranges":[{"end":"0.1000","start":"0.0000","step":"0.0010"},{"end":"0.9000","start":"0.1000","step":"0.0100"},{"end":"1.0000","start":"0.9000","step":"0.0010"}],"result":"no","rules_primary":"If the simple average of the sixty seconds of CF Benchmarks' BRTI before 2:00 AM EST on Dec 19, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' BRTI before 1:45 AM EST on December 19, 2026, then the market resolves to Yes.","rules_secondary":"Not all cryptocurrency price data is the same. While checking a source like Google or Coinbase may help guide your decision, the price used to determine this market is ba
+(exit 0)
+```
+
+## 2026-12-19 01:19:02 tasks/queue/204-cockpit-verify.sh
+```
+--- sample 1
+cockpit: {'ticker': 'KXBTC15M-26DEC190230-30', 'strike': 47070.38, 'close_ep': 1797665400, 'yes_bid': 56.00000000000001, 'yes_ask': 57.0, 'volume': None, 'oi': None, 'last': None, 'state': 'open', 'age_book': 0.0}
+checks: None
+prev: None
+trades: []
+kalshi raw book: best yes bid 56.99999999999999 best no bid 42.0 => yes ask 58.0
+kalshi market: strike 47070.38 volume 1539558.99 oi 599781.16 last 0.5900 close 2026-12-19T07:30:00Z
+--- sample 2
+cockpit: {'ticker': 'KXBTC15M-26DEC190230-30', 'strike': 47070.38, 'close_ep': 1797665400, 'yes_bid': 57.99999999999999, 'yes_ask': 59.0, 'volume': None, 'oi': None, 'last': None, 'state': 'open', 'age_book': 0.0}
+checks: None
+prev: None
+trades: []
+kalshi raw book: best yes bid 59.0 best no bid 40.0 => yes ask 60.0
+kalshi market: strike 47070.38 volume 1581205.43 oi 618671.91 last 0.5700 close 2026-12-19T07:30:00Z
+--- sample 3
+cockpit: {'ticker': 'KXBTC15M-26DEC190230-30', 'strike': 47070.38, 'close_ep': 1797665400, 'yes_bid': 61.0, 'yes_ask': 62.0, 'volume': None, 'oi': None, 'last': None, 'state': 'open', 'age_book': 0.0}
+checks: None
+prev: None
+trades: []
+kalshi raw book: best yes bid 61.0 best no bid 38.0 => yes ask 62.0
+kalshi market: strike 47070.38 volume 1581205.43 oi 618671.91 last 0.5700 close 2026-12-19T07:30:00Z
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,json;print(len(json.load(sys.stdin)['h']))
+                              ~~~~~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'h'
+HTTP /hist points: 
 (exit 0)
 ```
