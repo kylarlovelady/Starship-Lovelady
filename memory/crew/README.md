@@ -25,3 +25,11 @@ Existing drawn crew (Captain, Librarian, Security, Mechanic, Trainer) stay on th
 
 ## 7-day trial (Kylar, 2026-12-19)
 All agents run on their schedule for 7 days (Dec 19 to Dec 26) to measure real cost. Cutoff: $25 spent on the agents, then everyone pauses and asks Kylar. Penny keeps memory/crew/vault.md (runs counted from the scheduler plus Kylar's usage page figure when he gives it). After the trial Kylar decides how far to idle them.
+
+
+## RULE: never hand Kylar an unverified or duplicate shopping list (added 2026-12-19 after two mistakes)
+1. Before ANY purchase advice read crew/hardware-inventory.md, pi-home-assistant.md, projects/ and buy-list.md "ALREADY HAVE". Never list what he owns.
+2. Kylar must never have to verify anything. Check live prices and stock yourself; mark each price VERIFIED (with date) or EST, and close every EST before the list is shown as final.
+3. Make the decision. For each choice give: the pick, a confidence percent, what fails in the other percent, and the exact upgrade or fallback.
+4. Research GitHub, creator content and community threads for what actually works, then say what you found in one or two lines.
+5. Voice replies to Kylar: totals and what each number covers must be consistent; say once what is verified and what is not.

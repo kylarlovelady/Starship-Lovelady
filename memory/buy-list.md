@@ -1,36 +1,41 @@
 # Buy list (all projects)
 
-## SATURDAY DEC 20, 2026 BUY LIST v2 (Captain + Tinker, rebuilt 2026-12-19 12:55 after Kylar caught two mistakes; nothing bought)
-Rule: list what he HAS first, price only what is missing, mark each price VERIFIED (read on a live page today) or EST.
+## SATURDAY DEC 20, 2026 BUY LIST v3 (Captain, 2026-12-19 13:10: decisions made, not options)
+Format rule (Kylar): ALREADY HAVE first; then DECISION per room with a confidence number, what fails the other X percent, and the exact upgrade; then prices marked VERIFIED (read on a live page, with date) or EST. Kylar never has to verify anything.
 
 ### ALREADY HAVE (do not buy)
-- Living room hub: Pi 5 8 GB "LoveladyMainAiHub" in Pironman 5 case, Hailo-8, USB SSD, running Home Assistant, Jarvis, Pi-hole, wyoming satellite (hub-satellite service) with an MXL AC-44 boundary mic.
-- Kitchen screen: GeekPi 10.1 in touch screen with its OWN Pi 5 4 GB (LoveladyMainAiHubSCREEN), SD card, 27 W supply, cables in the cart/bought 11-08.
-- Bedroom satellites: 3 x Pi Zero 2 W in clear cases (ordered Oct 16, not set up), 3 x Pebble USB speakers, 3 tiny USB dongle mics (poor, shelved).
-- Also: desktop PC (RTX 2060), Bambu printer, Steam Deck LCD, Galaxy Note 20 Ultra, Hue lights.
+- Living room hub: Pi 5 8 GB "LoveladyMainAiHub", Pironman 5 case, Hailo-8, USB SSD; MXL AC-44 boundary mic (weak).
+- Kitchen screen: GeekPi 10.1 in touch screen + its own Pi 5 4 GB + 27 W supply + cables.
+- Bedroom parts: 3 x Pi Zero 2 W (clear cases, not set up), 3 x Pebble USB speakers, 3 dongle mics (poor, shelved).
+- Desktop PC (RTX 2060), Bambu printer, Steam Deck LCD, Note 20 Ultra, Hue lights.
 
-### Master bedroom (one test unit; same build later for Warren and twins)
+### DECISION 1: are the Pi Zero 2 W satellites good enough? (Captain's estimate from GitHub and creator/community reports)
+- Zero 2 W as a plain voice satellite in a quiet room (mic + speaker, no screen): about 80 to 85% it works fine. It is the reference hardware for the new satellite software (linux-voice-assistant). Risks, the other 15 to 20%: 2.4 GHz Wi-Fi only (drops in noisy homes), one USB port, 512 MB RAM, reports of USB drop-outs on a Zero with a ReSpeaker board.
+- Zero 2 W for the MASTER BEDROOM: NOT good enough, because that room is the alarm room (4 am Sharee, Kylar's alarms, owner-only stop, 1-hour ringing) and is planned to get a screen (dark clock, doorbell live view). A Zero cannot drive the official Pi touch display and is too small for video. DECISION: master bedroom gets a Pi 5 2 GB.
+- Warren and twins rooms: keep the Zero for now (voice only). If one drops Wi-Fi or USB in the first week (the 15 to 20%), swap it for a Pi 5 2 GB at the same cost as below. Do NOT buy extra Pi 5s until a Zero fails.
+- Living room: hub Pi 5 is already plenty; it only needs the better mic.
+
+### DECISION 2: mic = reSpeaker XVF3800 USB, plain (no ESP32, no case). Best-rated Pi satellite mic in 2026 guides, 4 mics, echo cancel, 5 m. Confidence about 90%. The 10%: the Pebble plugged into the array's jack may not be the echo reference; fallback = plug the Pebble into the Pi's USB audio and test; both are free to try.
+
+### DECISION 3: optional screen = Raspberry Pi Touch Display 2, 7 in (DSI ribbon, powered from the Pi, works on Pi 5, used by people as alarm clocks with backlight turned down at night). Honest limit: it is LCD, not OLED, so "dark clock" is dim, not truly black. Buy later, after the bedroom unit works. 5 in ($40) is too small. Kitchen keeps the GeekPi 10.1.
+
+### SHOPPING LIST
+Master bedroom unit:
 | Item | Price | Status |
 |---|---|---|
-| reSpeaker XMOS XVF3800 USB 4-Mic Array, PLAIN USB (Seeed SKU 101991441, no XIAO ESP32S3, no case) | $61.99 single, "In stock" on Seeed page (10+ price $55.99) | VERIFIED today. Case version (SKU 114993701) is $58.99-$59.90 at OpenELAB/Mouser but ships from China or 28-day lead: skip |
-| Micro-USB to USB-A OTG adapter (StarTech UUSBOTG or Pi Hut/Raspberry Pi OTG) | $4.29 to $8.16 | VERIFIED range (Walmart listings) |
-| Powered USB hub, 4 port, own wall adapter | about $15 | EST, no product checked yet |
-| USB-A to USB-C cable (hub to the mic array) | about $6 | EST |
-| Speaker | own Pebble | nothing to buy |
-Subtotal about $91 (two EST lines).
+| reSpeaker XVF3800 USB plain (Seeed SKU 101991441) | $61.99, in stock | VERIFIED 12-19 (Seeed, computingforgeeks 12-12) |
+| Raspberry Pi 5 2 GB | $77.50 list | VERIFIED 12-19 (Raspberry Pi price rise 10-01-2026; 4 GB is $110 if wanted for headroom) |
+| Official 27 W USB-C power supply | about $14 | EST |
+| microSD 32 GB A2 | about $8 | EST |
+| Pebble speaker | own | USB power from the Pi, no hub needed (Pi 5 has 4 USB ports); no OTG cable, no hub |
+Subtotal about $161.
 
-### Living room (hub Pi already there: ONLY the mic)
-| reSpeaker XVF3800 plain USB, plugs into the hub Pi 5, replaces the MXL boundary mic | $61.99 | VERIFIED today |
-Subtotal about $62.
+Living room: second XVF3800 $61.99 (VERIFIED). Subtotal $62.
 
-TOTAL about $153. Cheaper plan: buy ONE mic + hub + cables (about $91), test in the bedroom, then the second mic.
+TOTAL about $223 for two rooms (Pi 5 2 GB, two mics). LATER: Touch Display 2 7 in $60 list, retailers $88 to $154 so shop around (VERIFIED range 12-19), plus a case/stand about $45 EST.
 
-### What research found (2026-12-19)
-- Seeed lists the plain USB board at $61.99 single, "In stock"; shipping/dispatch dates NOT confirmed, so Saturday pickup is unlikely (online order).
-- Home Assistant Voice Preview Edition ($59 MSRP) is mostly sold out; only a Newegg China seller at $137.68. Not recommended.
-- Wyoming-satellite (the current satellite software) is now marked DEPRECATED; its replacement is linux-voice-assistant (OHF-Voice, ESPHome protocol, aimed at Pi Zero 2 W class hardware). Echo must plan the move.
-- Community reports: Pi Zero 2 W works but has only 2.4 GHz Wi-Fi (noisy homes drop it) and a ReSpeaker Lite lost USB on a Zero. Kylar's Wi-Fi is "very strong", so test one Zero first. Best results reported: XVF3800 over USB on a wired Pi; fallback if the Zero struggles = Pi 5 or a cheap ESP32-S3 satellite.
-- Still unconfirmed: echo cancelling when the Pebble plugs into the XVF3800 jack; hub model; Pebble model.
+### Open items Tinker must close on its next run (EST lines above)
+Verify an exact 27 W supply and SD card with live prices; check Seeed shipping date to Texas and whether an Amazon/Micro Center option can be picked up Saturday; check the XVF3800 + Pi 5 + Pebble echo-cancel question on GitHub issues; check linux-voice-assistant XVF3800 support; give Echo the satellite software change plan.
 
 ## To buy
 | Project | Item | Why | Added |

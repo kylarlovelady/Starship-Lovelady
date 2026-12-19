@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 13:15 Buy list v3 and no-repeat rules
+- Where: buy-list.md (decisions: Pi 5 2GB for master bedroom, Zero stays in kids' rooms with fallback, XVF3800 mic, Touch Display 2 7in later; total about $223), crew/README.md rule, crew/hardware.md job upgrade, CLAUDE.md. Tinker fired to close EST prices. Status: pushed.
+
 ## 2026-12-19 13:00 Buy list v2 (rebuilt from notes + live prices)
 - Where: buy-list.md. Added an Already-have section, verified ReSpeaker $61.99 (Seeed, in stock), total about $153. Noted wyoming-satellite is deprecated (linux-voice-assistant replaces it) and Zero 2 W Wi-Fi risk. Status: pushed. Tinker to double-check hub/cable picks on its next run.
 
