@@ -33,3 +33,6 @@ All agents run on their schedule for 7 days (Dec 19 to Dec 26) to measure real c
 3. Make the decision. For each choice give: the pick, a confidence percent, what fails in the other percent, and the exact upgrade or fallback.
 4. Research GitHub, creator content and community threads for what actually works, then say what you found in one or two lines.
 5. Voice replies to Kylar: totals and what each number covers must be consistent; say once what is verified and what is not.
+
+## RULE: questions for Kylar go to memory/crew/waiting.md ONLY (2026-12-19)
+Do not leave 'Waiting on Kylar' items on your own office board. Put them in waiting.md under OPEN; the Starship Captain's paper tray shows them. At the start of every run read ANSWERED items for you and act on them.

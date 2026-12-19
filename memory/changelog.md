@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 14:00 One waiting-on-Kylar place + Starship swipe fix
+- Where: memory/crew/waiting.md (new single inbox), crew/README.md rule, index.html (Captain tray shows every agent's questions; office boards now say Voted down and point to the tray; drawing area and pan limits widened so rooms past the Design Studio can be reached). Status: testing, then pushed. Still to do (Muse): remove Sleeping Quarters.
+
 ## 2026-12-19 Tinker: Zero 2 W answer, screen pick
 - Where: buy-list.md (screen, cables, pickup, Zero 2 W verdict 75%), crew/hardware.md. Screen: Touch Display 2 7in at SparkFun $84.95. Not confirmed: Seeed shipping, Micro Center pickup, screen ribbon cable in box. Nothing bought. Status: pushed.
 
