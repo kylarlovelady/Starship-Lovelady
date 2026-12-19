@@ -2,7 +2,6 @@
 Rule: open items only here. Finished items move to ## Done with the date. Dropped items go to _archive.md. Each agent also keeps its own board in memory/crew/. Room map: STARSHIP-MAP.md.
 
 ## Kylar (only you can do these)
-- Answer Echo's 4 alarm questions (memory/projects/room-alarms-design.md).
 - Buy the master bedroom + living room/kitchen hardware on Sat 12-20 from Tinker's list (memory/buy-list.md top section).
 - Say "start Kalshi key" to get the new Kalshi API key (old one expired Nov 9).
 - Pick a Starship theme when Muse posts the previews (warm glass / Apple-crystal fog / dark gold).
@@ -64,6 +63,7 @@ Rule: open items only here. Finished items move to ## Done with the date. Droppe
 - Memory housekeeping: keep this file and projects.md current; Librarian duties are the daily check's until a Librarian agent runs.
 
 ## Done
+- 2026-12-19: Kylar answered Echo's alarm questions (others cannot stop his alarm, 5-min snooze up to 1 hour, stop button on the unit, no 15-min phone alert).
 - 2026-12-19: Crew created: five real agents (Ledger, Echo, Muse, Tinker, Penny) running on schedules; vault and conference files; three new Starship rooms with boards and conference seats.
 - 2026-12-19: Cockpit one-stop page built with fast Kalshi feed, live view, order book, trades, cross-checks, practice and gated real buttons, take-profit (queue 199-205).
 - 2026-12-19: Kylar's multiplier ladder built as practice wallets (first 8 minutes of a round); first backtest lost money.

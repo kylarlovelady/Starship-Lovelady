@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 12:50 Echo alarm questions all answered
+- Where: projects/room-alarms-design.md, todo.md. No extra 15-minute phone alert. Echo cleared to build alarmd v2. Status: filed, pushed.
+
 ## 2026-12-19 12:45 Echo question 3 answered
 - Where: projects/room-alarms-design.md, crew/hardware.md. Kylar: button on top of the unit stops the alarm if voice ID is down. Status: filed, pushed.
 
