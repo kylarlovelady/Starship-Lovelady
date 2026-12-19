@@ -29,3 +29,5 @@ Bought items stay here under "Bought" with the date. Nothing is deleted.
 
 ## Hardware to look at (2026-12-19, Kylar)
 Camera for the living room (night capable, NoIR + IR) feeding the Hailo; small LCD or the Pironman OLED for the face; speakers/mics for satellites; storage (SSDs for local camera recording); possible new desktop; Hardware Engineer agent to price the best-of-the-best first, then cheaper. Bought already: small Pis for bedroom satellites (not set up yet).
+
+| Master bedroom satellite | ReSpeaker XVF3800 USB 4-mic array (about $55-70) + small powered USB hub (hub also powers the Pebble speaker) | Echo-cancelled mic so 'stop' works over a ringing alarm; test in master bedroom first, same build for all 3 bedrooms | 2026-12-19 |

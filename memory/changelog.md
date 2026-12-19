@@ -1,6 +1,9 @@
 # Changelog: what Claude did (newest first)
 
 
+## 2026-12-19 05:00 Hardware answers filed (voice)
+- Where: pi-home-assistant.md (master bedroom, speaker side, Sharee 4:00 alarm, ReSpeaker plan, enclosure idea), buy-list.md (ReSpeaker + hub). Status: filed; nothing bought; next is the room alarm build.
+
 ## 2026-12-19 04:52 Ladder betting window set to the first 8 minutes
 - Where: markets/ladder.py stop_adding 360 -> 420 s left; kalshi-ai.md. Status: pushed, Pi picks it up on its own.
 
