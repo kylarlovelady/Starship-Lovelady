@@ -60,6 +60,8 @@
 ## 2026-11-29 06:20 Daily check (scheduled)
 - Read inbox and Pi status (fresh, 6:00 am): all services active, 41.7 C, disk 13%, memory 24%, no failures, up 1 week 3 days 18 h (no new restart). No new Jarvis notes to file (inbox holds only auto reports and studies; queue 130/131 results already logged). Kalshi data fresh (snapshots 4:13 am); supervisor scoreboard (05:07): v_edge10_s100 +$1,028 and _dd +$953 over 1,487 rounds (15% wins, swinging, unproven), v_mult25 -$308 over 54 rounds, v_mult40 -$348 over 30, v_take25_flip -$70 over 54. kalshi-digest.md still empty. Home Jarvis 0 wake-ups in 24 h (mic muted), threshold left at 0.8. Phone Jarvis idle 537 h. Nothing in todo.md due today or tomorrow. Updated projects.md header and Kalshi row, wrote memory/brief.md. Stalled and waiting on Kylar: Kalshi API key (20 days), KDP re-upload (20 days), pink choice (7 days), kitchen screen Pi (18 days). Did not touch the Pi or Kalshi. Push status: see git log.
 
+## 2026-12-18 20:15 Google Calendar widget "Family Agenda" created as a private Claude artifact (Google Calendar connector connected). Design B (4 day columns, event colors) in large/XL/iPad; small/medium agenda list. Source lives in the artifact, not this repo. Status: done, waiting for Kylar to add it on the iPhone.
+
 ## 2026-12-18 20:00 Calendar widget requested; blocked on connecting the Google Calendar connector (see todo.md). No widget made.
 
 ## 2026-12-18 17:40 Voice call filed in memory/todo.md: find-my-phone text shortcut, living-room universal remote (TV, PS5, PC, Love Sack).
