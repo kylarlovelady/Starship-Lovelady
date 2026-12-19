@@ -12,13 +12,17 @@ try:
 except Exception as e:
     print("no rounds.jsonl", e)
 rounds = {}
-for f in sorted(glob.glob(os.path.join(D, "ticks-*.jsonl*"))):
+DAYS = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+for f in sorted(glob.glob(os.path.join(D, "ticks-*.jsonl*")))[-DAYS:]:
+    print("reading", os.path.basename(f), flush=True)
     for line in (gzip.open(f, "rt") if f.endswith(".gz") else open(f)):
         try:
             x = json.loads(line); k = x.get("k") or {}
             tk = k.get("ticker"); b = k.get("yes_bid_dollars"); a = k.get("yes_ask_dollars"); ct = k.get("close_time")
             if not (tk and b and a and ct):
                 continue
+            if rounds.get(tk) and x["t"] - rounds[tk][1][-1][0] < 1.0:
+                continue                                 # one quote per second is plenty
             ce = calendar.timegm(time.strptime(ct[:19], "%Y-%m-%dT%H:%M:%S"))
             rounds.setdefault(tk, [ce, []])[1].append((x["t"], float(b) * 100, float(a) * 100))
         except Exception:
