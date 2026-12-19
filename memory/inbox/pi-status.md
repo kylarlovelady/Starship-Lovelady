@@ -2,7 +2,7 @@
 Freshness = the git commit time of this file. Ages below are counted at the moment of the snapshot.
 
 ## Pi
-- up 4 weeks, 3 days, 3 hours, 12 minutes; temp 43.9'C; throttled flags 0x0 (0x0 is clean); memory 35%; disk 14%
+- up 4 weeks, 3 days, 3 hours, 42 minutes; temp 43.3'C; throttled flags 0x0 (0x0 is clean); memory 35%; disk 14%
 
 ## Services
 - active: market-agent, phone-voice, tailscaled, docker, hub-dashboard, hub-devices, hub-kdp, hub-lights, hub-memlog, hub-oled, hub-outage, hub-satellite, hub-voice, hub-watchdog
@@ -11,13 +11,13 @@ Freshness = the git commit time of this file. Ages below are counted at the mome
 - containers: alarmd Up 4 days; openwakeword Up 4 days; whisper Up 4 weeks (healthy); piper Up 4 weeks (healthy); pihole Up 4 weeks (healthy); homeassistant Up 4 days
 
 ## Sync and schedule
-- Pi repo copy at: 95eb5973 16 seconds ago: Pebble: USB-A, no aux (Kylar); echo-cancel path to verify
+- Pi repo copy at: f1b29c35 7 minutes ago: Kylar: 4 mics; extras (aux cables, OTG adapters) filed
 - last notes sync result: notes pushed to the repo
 - cron jobs (script names): crew-update.sh, market-watchdog, market-supervisor, market-lab, memory_sync.sh, starship-alerts, kalshi-data-sync, task-queue, series-catalog, jarvis-mic, jarvis-watch
 
 ## Markets agent (practice money)
-- agent data last written: 4 min ago; mode shown by the agent: ?; live-run flags: {"live_run_active": false, "last_run_live": false}
-- supervisor report (22 min ago), first lines:
+- agent data last written: 1 min ago; mode shown by the agent: ?; live-run flags: {"live_run_active": false, "last_run_live": false}
+- supervisor report (52 min ago), first lines:
     MARKET AGENT PROGRESS  Sat 19 Dec 14:07
     
     1. ALIVE
@@ -45,7 +45,7 @@ Freshness = the git commit time of this file. Ages below are counted at the mome
             v_x84517132   -67.34 over  330 rounds, wins 34%   (-24.89 over +1 rounds since last check)
 
 ## Jarvis (phone voice), last 24 h
-- turns: 0; errors: 0; ignored blips: 0; last activity: 1025.9 h ago
+- turns: 0; errors: 0; ignored blips: 0; last activity: 1026.4 h ago
 - hang-ups: none
 - time to first words: no answers logged yet
 
