@@ -1,6 +1,9 @@
 # Changelog: what Claude did (newest first)
 
 
+## 2026-12-19 02:45 Ladder backtest result + audit
+- Ladder backtest on 768 recent rounds: all five variants lost (-27% to -39% ROI). Live practice wallets keep running. Audit of the voice session: crowd wallets (v_prev, v_prev45, v_mom15, v_consensus), Me/Agent tabs, agent on/off switch, all-markets recorder, Polymarket recorder, trade history pull are NOT built yet (only filed). Built and live: Cockpit, fast Kalshi feed, ladder wallets, book1s recorder.
+
 ## 2026-12-19 02:40 Kylar's multiplier LADDER strategy built (practice)
 - Where: markets/ladder.py (engine + 5 wallet variants: lad_fix2, lad_trail20, lad_trail20_be, lad_trail35_be, lad_hold), markets/ladder_backtest.py, collector.py v12.0 (drives the wallets from every fresh Kalshi quote about 5x/s; GET /ladder; saves each round's second-by-second book to ~/market-data/book1s.jsonl for exact future backtests). Rules: first side whose multiplier hits 2.00x is traded; $1 (whole contracts) at each whole step 2x,3x,4x...(skipped steps are bought at the current price); stop adding at 6 minutes left; exit variants: sell at 2x, or trailing exit after 2x (20% or 35% give-back), with optional break-even cut after 1.5x; hold-to-settle as the control. Status: practice only; queue 206 backtest and 207 live check run next. Kylar does this by hand now and finds it too fast; goal is full automation, real money only after proof and his go.
 
