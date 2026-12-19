@@ -1,6 +1,9 @@
 # Changelog: what Claude did (newest first)
 
 
+## 2026-12-18 23:10 Cockpit: scales 5m / 15m / 1h / 3h / 8h / 12h; Live switch removed (feeds always on)
+- Chart and every tile re-scale together: move, flow, liquidations, VWAP and volume profile use the chosen window; EMA/RSI/Bollinger/volume-spike use candles sized to the scale (5 s, 15 s, 1 m, 3 m, 5 m, 10 m). Long scales are seeded from Coinbase 1-minute and 5-minute candles. Flow and liquidations only exist since the page opened, so long windows show a "% data" note and a star until enough has been collected. Edge stays per Kalshi round.
+
 ## 2026-12-18 22:40 Kalshi Cockpit v2 (built; installs itself within ~3 min)
 - What: cockpit.html redone to fit one phone screen (header, 4-number strip, chart with order-book heat + volume profile + VWAP/POC, 3-column signal tiles, big Buy Up / Buy Down, $ chips, Add, Sell all, position line, take-profit pop-up). Tiles (tick on/off with the gear): edge vs Kalshi, 30 s move, buy/sell flow, book imbalance, liquidations, vs VWAP, EMA 9/21, RSI 14, Bollinger %B, volume spike. Desktop: two columns. Live switch stops all feeds (battery). Inspired by Kylar's screenshots (tapesurf heatmap + VPVR, TradingView EMA/BB/VWAP/RSI).
 - Real money: mybets.py act_live uses kalshi_trade.Broker (immediate-or-cancel orders priced from Kalshi's live book); take profit = resting sell order on Kalshi. Locked behind the REAL MONEY pill on the page (confirm sheet, auto-off after 60 min, refused while the agent has a live session, refused if the Kalshi key does not work). Needs the new Kalshi key (Kylar: "start Kalshi key"). Tested only with a fake broker.
