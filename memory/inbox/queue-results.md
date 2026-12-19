@@ -1,4 +1,4 @@
- ['a', 'ask', 'bal', 'bid', 'c', 'd', 'g', 'live', 'px', 'q', 's', 'side', 't', 'ticker', 'v', 'why']
+', 'ticker', 'v', 'why']
 == sim_windows.jsonl
   keys: ['hold_pnl', 'hour', 'outcome', 'pnl', 'src', 'staked', 'strat', 't', 'trades']
 == calls.jsonl
@@ -733,5 +733,10 @@ ticks-20261219.jsonl rows 6874 with yes_bid_dollars 6805 tickers 11
 keys ['close_time', 'floor_strike', 'last_price_dollars', 'ticker', 'volume_fp', 'yes_ask_dollars', 'yes_ask_size_fp', 'yes_bid_dollars', 'yes_bid_size_fp']
 {"t": 1797660001.2, "px": 47011.67, "k": {"ticker": "KXBTC15M-26DEC190100-00", "close_time": "2026-12-19T06:00:00Z", "floor_strike": 46922.69, "yes_bid_dollars": "0.9990", "yes_ask_dollars": "1.0000", "yes_bid_size_fp": "776817.17", "yes_ask_size_fp": "0.00", "last_price_dollars": "0.9990", "volume_fp": "6871423.64"}, "left": -1, "ob": {"yes_dollars": [["0.9950", "1146.68"], ["0.9960", "1601.76"], ["0.9970", "43.85"], ["0.9980", "9051.02"], ["0.9990", "686281.73"]]}, "ks": {"cur": {"status": "ac
 [{'ticker': 'KXBTC15M-26DEC170545-45', 'open': 1797503400, 'close': 1797504300, 'strike': 45229.7, 'result': 'UP'}, {'ticker': 'KXBTC15M-26DEC170530-30', 'open': 1797502500, 'close': 1797503400, 'strike': 45117.28, 'result': 'UP'}, {'ticker': 'KXBTC15M-26DEC170515-15', 'open': 1797501600, 'close': 1797502500, 'strike': 44913.04, 'result': 'UP'}]
+(exit 0)
+```
+
+## 2026-12-19 02:19:02 tasks/queue/209-ladder-backtest2.sh
+```
 (exit 0)
 ```
