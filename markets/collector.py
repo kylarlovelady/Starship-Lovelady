@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# v11.3 restart: Kalshi order book ladder, trades, volume, checks, /hist; v11.2 was: fast Kalshi quote thread + /quote + threaded control server; v11.1 was: Cockpit page practice buttons (/bet, /mybets); v11.0 restart: found the old entry filters were blocking the mult25 and candle tests; RAW mode + v_mult25_raw; v10.9 was: candle-test wallets v_engulf100 and v_mom3_100; v10.8 was: recorder now records an aggr.trade-style tape (7 exchanges, liquidations, OI, funding, long/short); v10.7 was: session-gated time-of-day wallets (v_hold_s100_nyam/nypm/wkend/london); v10.6 was: 2026-12-12 Kylar: innovator ON again (12 experiments max, laggards retired to variants-retired.json), time-of-day study; v10.5 was: v_mult wallets
+# v11.4 restart: checks no longer use Kalshi's lagging market list; v11.3 was: Kalshi order book ladder, trades, volume, checks, /hist; v11.2 was: fast Kalshi quote thread + /quote + threaded control server; v11.1 was: Cockpit page practice buttons (/bet, /mybets); v11.0 restart: found the old entry filters were blocking the mult25 and candle tests; RAW mode + v_mult25_raw; v10.9 was: candle-test wallets v_engulf100 and v_mom3_100; v10.8 was: recorder now records an aggr.trade-style tape (7 exchanges, liquidations, OI, funding, long/short); v10.7 was: session-gated time-of-day wallets (v_hold_s100_nyam/nypm/wkend/london); v10.6 was: 2026-12-12 Kylar: innovator ON again (12 experiments max, laggards retired to variants-retired.json), time-of-day study; v10.5 was: v_mult wallets
 """BTC 15-minute call engine. PAPER MODE ONLY: it reads public data, makes one
 call per 15-minute window (UP / DOWN / NONE), scores itself, and writes
 market.json for the Markets page. It never places orders and never touches
@@ -1196,13 +1196,10 @@ def _fq_checks(q, m):
         yb, ya = q.get("yes_bid"), q.get("yes_ask")
         if yb is not None and ya is not None:
             c.append(["Bid is below ask", yb < ya, "%.1f / %.1f" % (yb, ya)])
-            lb, la = m.get("list_yes_bid"), m.get("list_yes_ask")
-            if lb is not None and la is not None:
-                d = max(abs(lb * 100 - yb), abs(la * 100 - ya))
-                c.append(["Book matches Kalshi's market list", d <= 3, "differs by %.1f cents (list can lag)" % d])
-            nb, na = m.get("list_no_bid"), m.get("list_no_ask")
-            if nb is not None:
-                c.append(["Down price = 100 minus Up price", abs((100 - ya) - nb * 100) <= 3, "Down bid %.1f vs %.1f" % (100 - ya, nb * 100)])
+            tr = [x for x in (q.get("trades") or []) if x.get("t") and q["now"] - x["t"] < 10]
+            if tr:
+                tp = tr[0]["yes"]
+                c.append(["Latest trade is near the book", yb - 4 <= tp <= ya + 4, "trade %.1f vs book %.1f / %.1f" % (tp, yb, ya)])
         ce = m.get("close_ep")
         if ce:
             c.append(["Round ends on a quarter hour", ce % 900 == 0, time.strftime("%H:%M UTC", time.gmtime(ce))])

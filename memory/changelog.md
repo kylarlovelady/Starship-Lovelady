@@ -1,6 +1,9 @@
 # Changelog: what Claude did (newest first)
 
 
+## 2026-12-19 02:00 Cockpit verified against Kalshi raw data
+- Where: queue 204/205 results. Compared the Cockpit with Kalshi's own API at the same moment: strike, volume, open interest exactly equal; bid/ask equal to within the 0.5 s the market moved; target equals previous round's official final average (47070.38); next round picked up and the order book 0.0 s old. Found: Kalshi's market-list prices lag 10-20 cents in fast moves, so two checks that used them gave false alarms; replaced by a check against the latest real trade (collector v11.4).
+
 ## 2026-12-19 01:50 Cockpit: Kalshi live view, auto roll-over, cross-checks (Kylar: all Kalshi info, react fast, triple check)
 - Where: markets/collector.py v11.3 (order book thread about 5x/s with ladder, trades thread, market meta with volume/open interest/last price/rules, next round picked up within 0.3 s of close, last round result, per-second chance history at /hist, server-side checks list), cockpit.html (new Kalshi live view card: up/down chance, chance chart for the round, buy/sell prices at 0.1 cent steps when under 10 or over 90, volume, open interest, order book ladder, trade tape, last round result, checks, rules text). Status: pushed; queue 204 installs and compares against Kalshi's raw data.
 
