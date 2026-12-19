@@ -1,96 +1,4 @@
-/report.html ~/crew-web/report.html
-mkdir -p ~/crew-web/hub2 && cp -r ~/starship/hub2/. ~/crew-web/hub2/
-pgrep -f hub2/media_server.py >/dev/null || nohup python3 $HOME/starship/hub2/media_server.py >/dev/null 2>&1 &
--- after detached start
-
-Traceback (most recent call last):
-  File "/home/kylarlovelady/starship/hub2/media_server.py", line 116, in <module>
-    ThreadingHTTPServer(("0.0.0.0", 8097), H).serve_forever()
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.13/socketserver.py", line 457, in __init__
-(exit 0)
-```
-
-## 2026-11-11 15:19:01 tasks/queue/113-hub-media-start.sh
-```
-{"files": [], "settings": {"current": "ocean", "cycle": false, "minutes": 5, "dim_from": 20, "dim_to": 8}, "t": 1794431943}
-
-total 404
-drwxrwxr-x 2 kylarlovelady kylarlovelady   4096 Nov 11 15:03 .
-drwxr-xr-x 3 kylarlovelady kylarlovelady   4096 Nov 11 15:18 ..
--rw-rw-r-- 1 kylarlovelady kylarlovelady  35051 Nov 11 15:19 index.html
--rw-rw-r-- 1 kylarlovelady kylarlovelady   6407 Nov 11 15:19 media_server.py
--rw-rw-r-- 1 kylarlovelady kylarlovelady 357575 Nov 11 15:19 ocean.jpg
-free space:
-200G free of 234G
-(exit 0)
-```
-
-## 2026-11-11 15:19:03 tasks/queue/114-hub-media-check.sh
-```
-process:
-1980217 python3 /home/kylarlovelady/starship/hub2/media_server.py
-state:
-{"files": [], "settings": {"current": "ocean", "cycle": false, "minutes": 5, "dim_from": 20, "dim_to": 8}, "t": 1794431943}
-
-crew-update line:
-1
-(exit 0)
-```
-
-## 2026-11-11 15:19:03 tasks/queue/116-hub-media-port.sh
-```
--- who holds 8097:
-LISTEN 0      5                             100.105.140.126:8097       0.0.0.0:*    users:(("python3",pid=2080,fd=3))    
--- running:
-1983512 python3 /home/kylarlovelady/starship/hub2/media_server.py
--- state:
-{"files": [], "settings": {"current": "ocean", "cycle": false, "minutes": 5, "dim_from": 20, "dim_to": 8}, "t": 1794431947}
-
-(exit 0)
-```
-
-## 2026-11-16 03:49:02 tasks/queue/117-forward-review.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-forward-review.md (41 lines)
-# Kalshi forward review (queue 117, Mon 16 03:49, practice money only)
-
-```
-no settled rounds for 2026-11-11
-FORWARD REVIEW (pretend money, after fees). Start Wed 11 00:00. Run Mon 16 03:49
-
-A) SINCE START, every strategy on its own rounds:
-  v_hold_s250            440 rounds | profit  -3106.66 | win  62% | avg/round    -7.06 | median round   +2.20 | stake/round 114
-  v_hold_s250_cheap100   440 rounds | profit   -302.01 | win  62% | avg/round    -0.69 | median round   +2.20 | stake/round 103
-  v_hold_s250_agree      384 rounds | profit  -1302.78 | win  63% | avg/round    -3.39 | median round   +2.20 | stake/round 100
-  v_hold_s100            440 rounds | profit   -910.94 | win  62% | avg/round    -2.07 | median round   +2.20 | stake/round 49
-  hold                   454 rounds | profit   +305.48 | win  61% | avg/round    +0.67 | median round   +2.59 | stake/round 10
-  v_edge10_s100          161 rounds | profit   -100.43 | win  32% | avg/round    -0.62 | median round  -42.26 | stake/round 55
-  v_hold_s500            440 rounds | profit  -2676.41 | win  62% | avg/round    -6.08 | median round   +2.20 | stake/round 222
-
-B) PAIRED vs v_hold_s250 (same rounds only; positive = the test beat the baseline):
-  v_hold_s250_cheap100   440 shared | total diff  +2804.65 | avg   +6.37/round | t-score +1.40 | better in 67, worse in 22, same in 351
-  v_hold_s250_agree      384 shared | total diff   +954.86 | avg   +2.49/round | t-score +0.23 | better in 136, worse in 115, same in 133
-  v_hold_s100            440 shared | total diff  +2195.72 | avg   +4.99/round | t-score +0.77 | better in 114, worse in 100, same in 226
-  hold                   440 shared | total diff  +3485.05 | avg   +7.92/round | t-score +0.75 | better in 195, worse in 155, same in 90
-  v_edge10_s100          161 shared | total diff  -3469.78 | avg  -21.55/round | t-score -0.99 | better in 64, worse in 97, same in 0
-   (t-score: about 2 or more = probably real, under 1 = could easily be luck)
-
-C) LUCK CHECK, all history:
-  v_edge10_s100: 190 rounds, total +908.74
-     without best 3 rounds -579.55 | without best 5 -1479.73 | without best 10% (19 rounds) -4974.54
-     first half +1527.56 (Tue 10 07:55 to Thu 12 20:52) | second half -618.82 (to Mon 16 02:23)
-     by day: Tue 10 +1009  Wed 11 +908  Thu 12 -596  Fri 13 +751  Sat 14 -794  Sun 15 -392  Mon 16 +22  -> 4 of 7 days positive
-  v_hold_s250_cheap100: 547 rounds, total -2953.74
-     without best 3 rounds -6317.06 | without best 5 -8195.85 | without best 10% (54 rounds) -23075.11
-     first half -2402.86 (Mon 09 20:30 to Thu 12 21:30) | second half -550.88 (to Mon 16 03:31)
-     by day: Mon 09 -645  Tue 10 -2006  Wed 11 +1070  Thu 12 -1209  Fri 13 +627  Sat 14 -1702  Sun 15 +1152  Mon 16 -239  -> 3 of 8 days positive
-  v_hold_s250: 735 rounds, total -5263.10
-     without best 3 rounds -9062.29 | without best 5 -11274.49 | without best 10% (73 rounds) -38420.15
-     first half -3263.57 (Sat 07 10:30 to Wed 11 18:15) | second half -1999.53 (to Mon 16 03:31)
-     by day: Sat 07 +885  Sun 08 +351  Mon 09 -295  Tue 10 -3097  Wed 11 +597  Thu 12 -1809  Fri 13 -245  Sat 14 -1375  Sun 15 -522  Mon 16 +248  -> 4 of 10 days positive
-  v_hold_s500: 735 rounds, total -7263.95
-     without best 3 rounds -15125.12 | without best 5 -19813.17 | without best 10% (73 rounds) -73790.58
+t best 10% (73 rounds) -73790.58
      first half -6668.58 (Sat 07 10:30 to Wed 11 18:15) | second half -595.37 (to Mon 16 03:31)
      by day: Sat 07 +1311  Sun 08 +1219  Mon 09 -534  Tue 10 -6583  Wed 11 +1304  Thu 12 -3669  Fri 13 -622  Sat 14 -1907  Sun 15 +1679  Mon 16 +539  -> 5 of 10 days positive
 ```
@@ -833,5 +741,23 @@ try 3: {"ticker": "KXBTC15M-26DEC190215-15", "strike": 47024.75, "close_ep": 179
 quote ms: 0.001397
 quote ms: 0.001556
 quote ms: 0.001306
+(exit 0)
+```
+
+## 2026-12-19 01:13:02 tasks/queue/203-kalshi-raw.sh
+```
+{"can_close_early": true, "close_time": "2026-12-19T07:15:00Z", "created_time": "2026-12-18T21:00:47.99446Z", "custom_strike": {"round_digits": "2"}, "event_ticker": "KXBTC15M-26DEC190215", "exchange_index": 2, "expected_expiration_time": "2026-12-19T07:20:00Z", "expiration_value": "", "floor_strike": 47024.75, "last_price_dollars": "0.7200", "latest_expiration_time": "2026-12-26T07:15:00Z", "market_type": "binary", "no_ask_dollars": "0.2800", "no_bid_dollars": "0.2700", "no_sub_title": "Target price: TBD", "notional_value_dollars": "1.0000", "occurrence_datetime": "2026-12-19T07:20:00Z", "open_interest_fp": "607781.43", "open_time": "2026-12-19T07:00:00Z", "previous_price_dollars": "0.0000", "previous_yes_ask_dollars": "0.0000", "previous_yes_bid_dollars": "0.0000", "price_level_structure": "tapered_deci_cent", "price_ranges": [{"end": "0.1000", "start": "0.0000", "step": "0.0010"}, {"end": "0.9000", "start": "0.1000", "step": "0.0100"}, {"end": "1.0000", "start": "0.9000", "step": "0.0010"}], "result": "", "rules_primary": "If the simple average of the sixty seconds of CF Benchmarks' BRTI before 2:15 AM EST on Dec 19, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' BRTI before 2:00 AM EST on December 19, 2026, then the market resolves to Yes.", "rules_secondary": "Not all cryptocurrency price data is the same. While checking a source like Google or Coinbase may help guide your decision, the price used to determine this market is based on CF Benchmarks' corresponding Real Time Index (RTI). At the last minute before expiration, 60 RTI prices are collected. The official and final value is the average of these prices, rounded to the nearest 2 decimal places.", "settlement_bounds_type": "default", "settlement_timer_seconds": 1, "status": "active"
+
+=== ORDERBOOK KXBTC15M-26DEC190215-15
+{"orderbook_fp":{"no_dollars":[["0.1100","5394.00"],["0.1200","1908.03"],["0.1300","2686.00"],["0.1400","1903.43"],["0.1500","242.12"]],"yes_dollars":[["0.8000","4405.01"],["0.8100","2422.00"],["0.8200","1676.46"],["0.8300","2792.88"],["0.8400","3028.81"]]}}
+
+=== TRADES
+{"cursor":"EhIKEAcoubPs8ZrLY2vYQSxDs3saDAj-3JjZBhDg_LCvAQ","trades":[{"count_fp":"59.02","created_time":"2026-12-19T07:13:02.510153Z","is_block_trade":false,"no_price_dollars":"0.1600","taker_book_side":"ask","taker_outcome_side":"no","taker_side":"no","ticker":"KXBTC15M-26DEC190215-15","trade_id":"0728b9b3-ecf1-a19f-e422-2e85599b062f","yes_price_dollars":"0.8400"},{"count_fp":"29.51","created_time":"2026-12-19T07:13:02.415682Z","is_block_trade":false,"no_price_dollars":"0.1600","taker_book_side":"ask","taker_outcome_side":"no","taker_side":"no","ticker":"KXBTC15M-26DEC190215-15","trade_id":"0728b9b3-ecf1-a35b-9cab-2cc54e932943","yes_price_dollars":"0.8400"},{"count_fp":"3.29","created_time":"2026-12-19T07:13:02.41229Z","is_block_trade":false,"no_price_dollars":"0.1500","taker_book_side":"bid","taker_outcome_side":"yes","taker_side":"yes","ticker":"KXBTC15M-26DEC190215-15","trade_id":"07
+
+=== SERIES
+{"series":{"additional_prohibitions":["Persons who are employed by any of the Source Agencies are not permitted to trade on the Contract.","Persons who hold any material, non-public information on the Underlying are not permitted to trade on the Contract."],"categories":["Crypto"],"category":"Crypto","contract_terms_url":"https://assets.kalshi.com/contract_terms/CRYPTO.pdf","contract_url":"https://assets.kalshi.com/regulatory/product-certifications/CRYPTO.pdf","exchange_index":2,"fee_multiplier":1,"fee_type":"quadratic","frequency":"fifteen_min","last_updated_ts":"2026-12-14T23:58:25.097878Z","product_metadata":{"important_info":{"id":"CRYPTO15M-bulk-2026-04-20","markdown":"**Important infor
+
+=== LAST SETTLED
+{"cursor":"CgwI_72W2QYQqPf3vAISF0tYQlRDMTVNLTI2REVDMTkwMjAwLTAw","markets":[{"can_close_early":true,"close_time":"2026-12-19T07:00:00Z","created_time":"2026-12-18T21:00:47.664665Z","custom_strike":{"round_digits":"2"},"event_ticker":"KXBTC15M-26DEC190200","exchange_index":2,"expected_expiration_time":"2026-12-19T07:05:00Z","expiration_value":"47024.75","floor_strike":47035.2,"last_price_dollars":"0.0010","latest_expiration_time":"2026-12-26T07:00:00Z","market_type":"binary","no_ask_dollars":"1.0000","no_bid_dollars":"0.0000","no_sub_title":"Target price: TBD","notional_value_dollars":"1.0000","occurrence_datetime":"2026-12-19T07:05:00Z","open_interest_fp":"1411884.24","open_time":"2026-12-19T06:45:00Z","previous_price_dollars":"0.0000","previous_yes_ask_dollars":"0.0000","previous_yes_bid_dollars":"0.0000","price_level_structure":"tapered_deci_cent","price_ranges":[{"end":"0.1000","start":"0.0000","step":"0.0010"},{"end":"0.9000","start":"0.1000","step":"0.0100"},{"end":"1.0000","start":"0.9000","step":"0.0010"}],"result":"no","rules_primary":"If the simple average of the sixty seconds of CF Benchmarks' BRTI before 2:00 AM EST on Dec 19, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' BRTI before 1:45 AM EST on December 19, 2026, then the market resolves to Yes.","rules_secondary":"Not all cryptocurrency price data is the same. While checking a source like Google or Coinbase may help guide your decision, the price used to determine this market is ba
 (exit 0)
 ```
