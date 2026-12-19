@@ -1,63 +1,4 @@
-8:01 tasks/queue/126-kalshi-update-1123.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-update-1123.md (163 lines)
-(exit 0)
-```
-
-## 2026-11-28 07:07:02 tasks/queue/127-check-mult25.sh
-```
-# v_mult25 check (queue 127, Sat 28 07:07)
-```
-agent: active; repo: 8afb9cf Queue 127: check v_mult25
-live flags: {"active": true, "id": 1794764597, "strategy": "auto", "start": 1000.0}
-v_mult25 rows: 0
-```
-(exit 0)
-```
-
-## 2026-11-28 07:10:02 tasks/queue/128-kalshi-leaderboard.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-leaderboard.md (165 lines)
-(exit 0)
-```
-
-## 2026-11-28 07:16:01 tasks/queue/129-kalshi-after-cleanup.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-cleanup-check.md
-(exit 0)
-```
-
-## 2026-11-28 16:10:02 tasks/queue/130-mult25-wallet.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-mult25-wallet.md
-(exit 0)
-```
-
-## 2026-11-28 16:19:01 tasks/queue/131-mult-family.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-mult-family.md
-(exit 0)
-```
-
-## 2026-11-29 07:16:01 tasks/queue/132-mult-family.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-mult-family2.md
-(exit 0)
-```
-
-## 2026-12-12 19:16:01 tasks/queue/133-kalshi-update-1212.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-update-1212.md
-(exit 0)
-```
-
-## 2026-12-12 19:31:01 tasks/queue/134-kalshi-time-of-day.sh
-```
-wrote /home/kylarlovelady/starship/memory/inbox/kalshi-time-of-day.md (101 lines)
-(exit 0)
-```
-
-## 2026-12-12 19:43:02 tasks/queue/135-tape-probe.sh
+probe.sh
 ```
 wrote /home/kylarlovelady/starship/memory/inbox/tape-probe.md
 (exit 0)
@@ -724,5 +665,29 @@ copied new index.html
 ## 2026-12-19 06:25:04 tasks/queue/213-satellite-vad-noise.sh
 ```
 done
+(exit 0)
+```
+
+## 2026-12-19 08:19:02 tasks/queue/214-ledger-judge2.sh
+```
+== ladder wallets from ladder.json ==
+file: True age_min: 0.3
+lad_fix2 rounds 24 wins 14 profit 36.31 invested 315.73 roi 11.5 open True
+lad_trail20 rounds 24 wins 14 profit -0.21 invested 315.64 roi -0.1 open True
+lad_trail20_be rounds 24 wins 8 profit -21.42 invested 334.44 roi -6.4 open True
+lad_trail35_be rounds 24 wins 8 profit -71.57 invested 334.44 roi -21.4 open True
+lad_hold rounds 24 wins 8 profit -166.8 invested 329.8 roi -50.6 open True
+== collector /ladder raw (first 200 chars) ==
+
+== crowd, candle and ladder strategies from the full leaderboard ==
+  strategy                       rounds     profit   win%   avg/rnd  ret%   1st half   2nd half     r14     last14 last round
+  v_mom3_100                        103      +1125    71%    +10.93 +11.4%       -664      +1789     103      +1125 Fri 18 22:50
+  v_engulf100                        46       -477    52%    -10.37 -10.9%       -624       +147      46       -477 Fri 18 22:50
+  v_mult25_raw                       65       -982    54%    -15.11 -27.7%       -920        -62      65       -982 Mon 14 22:02
+  strategy                       rounds     actual    flipped flip ret   flip 1st   flip 2nd
+  v_mom3_100                        103      +1125      -3387   -34.2%       -472      -2915
+== book1s recorder size ==
+-rw-r--r-- 1 kylarlovelady kylarlovelady 637333 Dec 19 08:15 /home/kylarlovelady/market-data/book1s.jsonl
+25 /home/kylarlovelady/market-data/book1s.jsonl
 (exit 0)
 ```
