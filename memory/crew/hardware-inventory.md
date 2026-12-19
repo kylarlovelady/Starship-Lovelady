@@ -1,0 +1,28 @@
+# Hardware inventory (Tinker, started 2026-12-19)
+Built only from what the repo already says. Condition and exact models are blank until Kylar sends details or photos. No serial numbers, no keys.
+
+| Device | Model / detail | Condition | Job | Upgrade options |
+|---|---|---|---|---|
+| Hub computer | Raspberry Pi 5 8 GB, "LoveladyMainAiHub", Pi OS 13, on Wi-Fi (not cable yet) | working | Home Assistant, Jarvis voice, Pi-hole, market agent, dashboards | Ethernet run, UPS, SSD |
+| AI accelerator | Hailo-8 (benchmark 2026-11-06: YOLOv6n about 283 fps, about 1.8 W) | working | camera detection (no camera attached yet) | NoIR camera plus IR |
+| Case | Pironman 5 (OLED, LEDs) | working | Pi 5 case; OLED planned as Jarvis's face | n/a |
+| Storage | USB SSD | ? | local storage | bigger SSD for camera recording |
+| Touch screen | GeekPi 10.1 in touch screen with its own Pi 5 4GB kit (kitchen screen project) | in build | kitchen/family dashboard | 3D-printed ASA shell |
+| Satellite Pis | Pi Zero 2 W x3 in small clear cases (ordered Oct 16) | new, not set up | bedroom voice satellites (may be too weak; test) | Pi 5 if a Zero cannot keep up |
+| Speakers | Pebble USB speakers x3 (model unconfirmed) | ? | one per satellite | 3D-printed enclosure with screen |
+| Dongle mics | tiny USB dongle mics x3 | poor | SPARE SHELF | none |
+| Room mic | MXL AC-44 USB boundary mic | poor fit, no echo cancel | home mic on the hub | replaced by XVF3800 plan |
+| Cameras | Blink (planned integration); none on the Pi | ? | doorbell, security | NoIR + IR camera for living room |
+| Lights | Philips Hue | working | HA lighting | n/a |
+| Thermostat | Amazon thermostat (model unknown) | ? | HA | n/a |
+| Locks | door locks (models unknown) | ? | HA | n/a |
+| Desktop | PC with RTX 2060 | working | big PC; local AI/tests | 24-32 GB GPU build in living-room project |
+| Laptop, iPad (Warren's), Sharee's iPhone, Kylar's iPhone | models unknown | ? | clients | n/a |
+| Printer | Bambu 3D printer | working | enclosures, cases | n/a |
+| Old phone | Galaxy Note 20 Ultra | spare | Starship terminal/camera node idea | n/a |
+
+## Spare-parts shelf
+- 3 tiny USB dongle mics: poor pickup, no echo cancel. Reuse: bench tests, a cheap mic for a non-voice sensor job.
+
+## Open questions for Kylar
+Pebble exact model; thermostat and lock models; laptop model; USB SSD size.

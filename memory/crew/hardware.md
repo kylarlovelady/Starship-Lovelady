@@ -6,19 +6,23 @@ Reports to: the Captain (Claude). Created 2026-12-19. Kylar may rename.
 (1) Keep memory/crew/hardware-inventory.md: every device (Pi 5 hub + Hailo-8, Pironman 5 case, USB SSD, touch screen with its own Pi, Pi Zero 2 W x3 in clear cases, Pebble speakers x3, 3 dongle mics (spare shelf), MXL AC-44 mic, cameras, Hue, Amazon thermostat, locks, desktop with RTX 2060, laptop, iPad, Sharee's phone, Bambu printer) with model, condition, job, upgrade options; Kylar will send details. (2) BUY LIST for tomorrow (Dec 20) with exact products, current prices and links: master bedroom satellite (ReSpeaker XVF3800 USB 4-mic array + small powered USB hub + cables; verify it works with Pi Zero 2 W and with the Pebble on its 3.5 mm jack) plus the living-room/kitchen mic and Pi; same setup in all three bedrooms; test one first. (3) The 'shelf' of retired parts with reuse ideas. (4) Later: bedroom touch screen (dark OLED clock mode, red/amber, Wi-Fi icon, alarms line, doorbell live view), 3D-printed enclosure for screen plus Pebble speaker guts, a GPU cabinet for local AI, camera + IR for the living room. Rules: do not buy anything; prices must be checked on the live page; say when stock or price could not be confirmed.
 
 ## Checklist (check each run; update the date when you actually researched it)
-- ReSpeaker XVF3800 current model, price, Pi Zero compatibility: not verified
-- Pi Zero 2 W as a satellite (CPU limits, USB hub, Wi-Fi): not verified
+- ReSpeaker XVF3800 current model, price, Pi Zero compatibility: researched 2026-12-19 (USB model confirmed, single price and Zero 2 W fit NOT confirmed)
+- Pi Zero 2 W as a satellite (CPU limits, USB hub, Wi-Fi): researched 2026-12-19 (warnings found, see board)
 - Camera + Hailo options: never
 - GPU cabinet / local AI hardware: never
 
 ## Board
 ### Done
+- 2026-12-19: Saturday Dec 20 buy list written in memory/buy-list.md; memory/crew/hardware-inventory.md started.
 ### Looked into
+- 2026-12-19: Seeed XVF3800 page (only a 10+ price of $58.99 visible), Seeed wiki and CNX (3.5 mm jack and USB Audio Class 2.0 yes; XIAO version ships on I2S firmware so buy the plain USB model; AEC over the jack not stated), linux-voice-assistant README (Respeaker Lite has a Zero 2W problem; suggests Pi 3+), CanaKit Pi 5 4GB $110 in stock, Adafruit $130 out of stock, Pebble V2 $38.99.
 ### Proposed
+- Test ONE satellite first with the Pebble in the array's 3.5 mm jack; if the Zero 2 W stutters, use a Pi 5 or Pi 4 instead.
 ### Waiting on Kylar
 ### Voted down / dropped (with reason)
 
 ## Memory shelf (facts this agent keeps, one per line, dated)
+- 2026-12-19: fetch tool returns stored copies; Newegg, B&H and Creative pages failed; always confirm price at checkout.
 
 ## After the trial
 Run once a week unless Kylar says otherwise.

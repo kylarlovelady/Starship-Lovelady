@@ -10,6 +10,10 @@
 ## 2026-12-19 Echo run 1: Jarvis speed measurement queued
 - Where: tasks/queue/211-stt-cloud-vs-local.sh (read-only: times the same clip on local Whisper vs the cloud path, lists the HA pipeline STT and whether it is writable), crew/jarvis.md. Found: home pipeline still uses local Whisper (6.8 s per 8.8 s of speech), the biggest delay. Status: queued, results next run in inbox/stt-compare.md; nothing changed on the Pi's behavior; no web research possible this run.
 
+## 2026-12-19 Tinker: Saturday buy list and hardware inventory
+- Where: memory/buy-list.md (top section), memory/crew/hardware-inventory.md, memory/crew/hardware.md. Status: pushed; nothing bought; XVF3800 single price and Zero 2 W fit unconfirmed.
+
+
 ## 2026-12-19 05:00 Hardware answers filed (voice)
 - Where: pi-home-assistant.md (master bedroom, speaker side, Sharee 4:00 alarm, ReSpeaker plan, enclosure idea), buy-list.md (ReSpeaker + hub). Status: filed; nothing bought; next is the room alarm build.
 
