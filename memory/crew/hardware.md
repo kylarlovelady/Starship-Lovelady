@@ -6,7 +6,7 @@ Reports to: the Captain (Claude). Created 2026-12-19. Kylar may rename.
 (1) Keep memory/crew/hardware-inventory.md: every device (Pi 5 hub + Hailo-8, Pironman 5 case, USB SSD, touch screen with its own Pi, Pi Zero 2 W x3 in clear cases, Pebble speakers x3, 3 dongle mics (spare shelf), MXL AC-44 mic, cameras, Hue, Amazon thermostat, locks, desktop with RTX 2060, laptop, iPad, Sharee's phone, Bambu printer) with model, condition, job, upgrade options; Kylar will send details. (2) BUY LIST for tomorrow (Dec 20) with exact products, current prices and links: master bedroom satellite (ReSpeaker XVF3800 USB 4-mic array + small powered USB hub + cables; verify it works with Pi Zero 2 W and with the Pebble on its 3.5 mm jack) plus the living-room/kitchen mic and Pi; same setup in all three bedrooms; test one first. (3) The 'shelf' of retired parts with reuse ideas. (4) Later: bedroom touch screen (dark OLED clock mode, red/amber, Wi-Fi icon, alarms line, doorbell live view), 3D-printed enclosure for screen plus Pebble speaker guts, a GPU cabinet for local AI, camera + IR for the living room. Rules: do not buy anything; prices must be checked on the live page; say when stock or price could not be confirmed.
 
 ## Checklist (check each run; update the date when you actually researched it)
-- ReSpeaker XVF3800 current model, price, Pi Zero compatibility: researched 2026-12-19 (USB model confirmed, single price and Zero 2 W fit NOT confirmed)
+- ReSpeaker XVF3800 current model, price, Pi Zero compatibility: researched 2026-12-19 evening (USB fork support found, jack is output, Seeed page unreadable tonight so price carried at $61.99, Zero 2 W fit still unproven)
 - Pi Zero 2 W as a satellite (CPU limits, USB hub, Wi-Fi): researched 2026-12-19 (warnings found, see board)
 - Camera + Hailo options: never
 - GPU cabinet / local AI hardware: never
@@ -15,6 +15,7 @@ Reports to: the Captain (Claude). Created 2026-12-19. Kylar may rename.
 ### Done
 - 2026-12-19: Saturday Dec 20 buy list written in memory/buy-list.md; memory/crew/hardware-inventory.md started.
 ### Looked into
+- 2026-12-19 evening: live CanaKit Pi 5 2GB $77.50 in stock; SparkFun 27W $17.25 (stored 10-27); official Pi A2 SD at SparkFun out of stock; Micro Center and Seeed pages blocked; LVA fork has XVF3800 USB support; HA forum says avoid Zero 2 W (pre-LVA). Buy list v4 written.
 - 2026-12-19: Seeed XVF3800 page (only a 10+ price of $58.99 visible), Seeed wiki and CNX (3.5 mm jack and USB Audio Class 2.0 yes; XIAO version ships on I2S firmware so buy the plain USB model; AEC over the jack not stated), linux-voice-assistant README (Respeaker Lite has a Zero 2W problem; suggests Pi 3+), CanaKit Pi 5 4GB $110 in stock, Adafruit $130 out of stock, Pebble V2 $38.99.
 ### Proposed
 - Test ONE satellite first with the Pebble in the array's 3.5 mm jack; if the Zero 2 W stutters, use a Pi 5 or Pi 4 instead.
@@ -30,5 +31,7 @@ Run once a week unless Kylar says otherwise.
 - 2026-12-19 (Kylar, voice): add a stop button on top of the bedroom unit (screen + Pi + speakers case). Needed for alarm stop when voice ID is down. Tinker to pick a button and wiring.
 
 - 2026-12-19 RULE (Kylar, voice, after a wrong buy list): BEFORE proposing any purchase, read crew/hardware-inventory.md and the living-room / kitchen / hub entries in pi-home-assistant.md and projects/. Never list something Kylar already owns or runs (the living room hub Pi 5 8GB + Hailo + Pironman, kitchen Pi 5 4GB kit, 3 Pi Zero 2 W, Pebbles, MXL mic, RTX 2060 PC, Bambu printer). Open every list with 'Already have' and mark items 'owned' vs 'to buy'. If unsure whether he owns it, ask, do not guess.
+
+- 2026-12-19: Seeed, Micro Center and Newegg product pages often fail to fetch; use CanaKit, SparkFun, Pi Hut as readable cross-checks.
 
 - 2026-12-19 STANDING JOB UPGRADE (Kylar, voice): Tinker owns the whole answer. Every list = Already have, Decision per room with confidence percent and fallback, best parts (cables, supplies, screen), verified prices. Re-research each run: GitHub (linux-voice-assistant, XVF3800 issues), creator videos, community threads. First task: close the EST lines in buy-list.md v3 and answer: do the 3 Pi Zero 2 W satellites hold up in Warren's and the twins' rooms (and what is the upgrade if not).

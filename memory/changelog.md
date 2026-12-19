@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 evening Tinker: buy list v4
+- Where: buy-list.md (shopping list and compatibility findings), crew/hardware-inventory.md, crew/hardware.md. Live: Pi 5 2GB $77.50 in stock (CanaKit). Not verified: Seeed mic price tonight (carried $61.99), SD card, Micro Center pickup, Seeed shipping. Total about $219 (SD card is owned). Nothing bought. Status: pushed.
+
 ## 2026-12-19 13:40 Save block explained, lists consolidated
 - Cause of the blocked saves: my command staged everything, including the private .widget-cal/ calendar folder, which must never reach this public repo. Fixed: .gitignore now lists it and commits name files explicitly. Buy list: SD card removed (owned), supply $17.25 verified, bedroom $157, total $219. Tinker's shelf = crew/hardware-inventory.md, wall = buy-list.md (single places). Tinker's Workshop room added to the Starship.
 

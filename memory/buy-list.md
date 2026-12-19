@@ -20,23 +20,33 @@ Format rule (Kylar): ALREADY HAVE first; then DECISION per room with a confidenc
 
 ### DECISION 3: optional screen = Raspberry Pi Touch Display 2, 7 in (DSI ribbon, powered from the Pi, works on Pi 5, used by people as alarm clocks with backlight turned down at night). Honest limit: it is LCD, not OLED, so "dark clock" is dim, not truly black. Buy later, after the bedroom unit works. 5 in ($40) is too small. Kitchen keeps the GeekPi 10.1.
 
-### SHOPPING LIST
+### SHOPPING LIST (v4, Tinker 2026-12-19 evening; replaces v3 prices)
 Master bedroom unit:
-| Item | Price | Status |
-|---|---|---|
-| reSpeaker XVF3800 USB plain (Seeed SKU 101991441) | $61.99, in stock | VERIFIED 12-19 (Seeed, computingforgeeks 12-12) |
-| Raspberry Pi 5 2 GB | $77.50 list | VERIFIED 12-19 (Raspberry Pi price rise 10-01-2026; 4 GB is $110 if wanted for headroom) |
-| Official Raspberry Pi 27 W USB-C power supply (black, US plug) | $17.25 | VERIFIED 12-19 (SparkFun) |
-| microSD | $0: Kylar already has SD cards for all his Pis and reflashes one for the Pi 5 | OWNED |
-| Pebble speaker | own | USB power from the Pi, no hub needed (Pi 5 has 4 USB ports); no OTG cable, no hub |
+| Item | Price | Status | Link |
+|---|---|---|---|
+| reSpeaker XVF3800 USB 4-Mic Array, plain (no ESP32, no case), Seeed | $61.99 | CARRIED from the 12-19 midday check (Seeed, in stock). Tinker could not open the Seeed page tonight (fetch blocked), so NOT re-read. Confirm at checkout. | https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html |
+| Raspberry Pi 5 2GB board only (CanaKit SKU PI5-2GB) | $77.50 | VERIFIED 12-19 (live CanaKit page, In Stock) | https://www.canakit.com/raspberry-pi-5-2gb.html |
+| Raspberry Pi 27W USB-C PD power supply, black (SparkFun) | $17.25 | Captain read $17.25 at SparkFun 12-19; Tinker re-read only a stored copy dated 2026-10-27 (same price), so confirm at checkout. Cheaper option Kylar already chose for the kitchen: SANOOV 27W 5.1V 5A GaN, $10.99 (his own cart price, Nov 8, not re-checked). | https://www.sparkfun.com/raspberry-pi-27w-usb-c-pd-power-supply-black.html |
+| microSD | $0: Kylar already owns SD cards for all his Pis; reflash one | OWNED | none |
+| Pebble speaker | own | USB power from the Pi (no hub needed) | |
 Subtotal about $157 (61.99 + 77.50 + 17.25).
 
-Living room: second XVF3800 $61.99 (VERIFIED). Subtotal $62.
+Living room: second XVF3800 $61.99 (same status as above). Subtotal $62.
 
-TOTAL about $219 for two rooms (Pi 5 2 GB, two mics). LATER: Touch Display 2 7 in $60 list, retailers $88 to $154 so shop around (VERIFIED range 12-19), plus a case/stand about $45 EST.
+TOTAL about $219 before tax and shipping for two rooms (Pi 5 2 GB, two mics, one supply). Only the Pi 5 price is a live read tonight; the mics are carried from midday and the supply is as marked.
 
-### Open items Tinker must close on its next run (EST lines above)
-Verify an exact 27 W supply and SD card with live prices; check Seeed shipping date to Texas and whether an Amazon/Micro Center option can be picked up Saturday; check the XVF3800 + Pi 5 + Pebble echo-cancel question on GitHub issues; check linux-voice-assistant XVF3800 support; give Echo the satellite software change plan.
+Saturday pickup: Micro Center Pi 5 2GB page would not load for Tinker, so local pickup stock is NOT confirmed. Seeed shipping time to Texas is NOT confirmed. If the mic cannot arrive by Saturday, buy the Pi side first and test with the dongle mic until it ships.
+
+LATER: Touch Display 2 7 in $60 list, retailers $88 to $154 (VERIFIED range 12-19), plus case/stand about $45 EST.
+
+### Compatibility findings (Tinker, 2026-12-19)
+- XVF3800 over USB works with linux-voice-assistant in a community fork (commit 2026-01-12 "Add ReSpeaker XVF3800 USB 4-Mic Array support"). The upstream OHF-Voice README does not mention the XVF3800; Echo should confirm which version the Pi will run.
+- The 3.5 mm jack on the array is an audio OUTPUT (headphones or active speakers per Seeed wiki). Whether the chip's echo cancel covers audio played through that jack is NOT stated on the wiki: keep the fallback (Pebble on the Pi's own USB audio, test both).
+- Pi Zero 2 W: upstream README lists it as a recommended satellite (with the Satellite1 Hat) and the minimum is 1 GHz / 512 MB, but it notes the ReSpeaker Lite has a problem on the Zero 2 W, and a July 2025 HA forum thread (Wyoming era, before LVA) says not to use it. One user reportedly runs LVA on Zero 2 boards with PipeWire (unverified). Keep the v3 decision: Pi 5 in the master bedroom, Zero in the kids' rooms with a Pi 5 swap if it stutters.
+- LVA upstream calls itself experimental; Docker is the recommended install.
+
+### Still open for Tinker's next run
+Re-read the Seeed page for price/stock/shipping; live SD card price; Micro Center and Amazon Saturday availability; confirm 27W price live; give Echo the satellite software change plan.
 
 ## To buy
 | Project | Item | Why | Added |

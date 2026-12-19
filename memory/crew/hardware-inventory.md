@@ -25,10 +25,15 @@ Built only from what the repo already says. Condition and exact models are blank
 | Desktop | PC with RTX 2060 | working | big PC; local AI/tests | 24-32 GB GPU build in living-room project |
 | Laptop, iPad (Warren's), Sharee's iPhone, Kylar's iPhone | models unknown | ? | clients | n/a |
 | Printer | Bambu 3D printer | working | enclosures, cases | n/a |
+| Kitchen Pi | Pi 5 4GB kit (SANOOV, active cooler, vented case) with 27W 5.1V 5A GaN supply (in cart Nov 8) | in build | brain for the GeekPi screen | n/a |
+| Game handheld | Steam Deck LCD | working | personal | n/a |
 | Old phone | Galaxy Note 20 Ultra | spare | Starship terminal/camera node idea | n/a |
 
 ## Spare-parts shelf
 - 3 tiny USB dongle mics: poor pickup, no echo cancel. Reuse: bench tests, a cheap mic for a non-voice sensor job.
+
+## Updated 2026-12-19 (Tinker)
+Added kitchen Pi 5 4GB kit and Steam Deck from the buy-list "already have" section. Nothing bought yet; the Saturday items are in buy-list.md.
 
 ## Open questions for Kylar
 Pebble exact model; thermostat and lock models; laptop model; USB SSD size.
