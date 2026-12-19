@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 14:40 Pebble correction
+- Where: hardware-inventory.md, buy-list.md. Kylar: Pebbles are USB-A, no aux. Earlier V3 note withdrawn. Tinker to verify the echo-cancel path and, if needed, a speaker pick. Status: pushed.
+
 ## 2026-12-19 14:50 No-guessing rule; thermostat and speaker facts verified
 - Where: CLAUDE.md, crew/README.md (rule for all agents), hardware-inventory.md, jarvis.md. Status: pushed.
 
