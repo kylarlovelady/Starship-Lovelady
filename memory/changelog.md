@@ -1,5 +1,7 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Echo run 2: room alarms design + speed audit (Kylar asked now)
+- Where: memory/projects/room-alarms-design.md (design only, nothing deployed), tasks/queue/212-alarm-facts.sh (read-only), crew/jarvis.md. Waiting on Kylar: 4 questions about snooze loop and owner-only stop. Status: design filed; 211/212 results next run.
 ## 2026-12-19 Ledger run 2: first crowd wallets
 - Where: markets/sim.py (sim[last_out], CANDLE modes 3 and 4, wallets v_prev100 and v_prev45_100 added to KEEP_VARIANTS), memory/crew/kalshi.md. Practice only, py_compile and a headless check passed, live trading untouched. Status: Pi pulls it; judge after 100+ rounds. Queue 211 result still pending.
 
