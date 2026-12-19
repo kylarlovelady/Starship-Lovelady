@@ -8,6 +8,7 @@ One line per project. Status: idea / in progress / stalled / done. Finish what i
 | Crew (agents, boards, conference room, vault, 7-day trial) | designed, not built | Boards + vault meter first; $25 cap | architecture.md |
 | Jarvis alarms, timers, DND, voices, face, camera | specs filed | Build alarm system on satellites first (priority 1) | pi-home-assistant.md |
 | Hardware Engineer / inventory | not started | Kylar sends hardware list | buy-list.md, architecture.md |
+| Kalshi multiplier ladder (Kylar's by-hand strategy, automated) | practice wallets built 12-19 | Read /ladder + backtest (queue 206/207); judge after 100+ rounds; then offer real-money automation behind the confirm switch | kalshi-ai.md, ladder.py |
 | Kalshi agent: copy the crowd + shared signal feed | in progress (catalogued, wallets next) | Build v_prev, v_prev45, v_mom15, v_consensus; signals.json shared with the Cockpit | kalshi-research.md |
 | Kalshi Cockpit (one-stop live page + practice bet buttons) | built, speed fix v11.2 pushed 12-19, Kylar retesting | Kylar tries http://loveladymainaihub.taild703ca.ts.net:8095/cockpit.html; fix failing feeds; then iPhone snapshot widget + Kalshi widget; live money only after new key and his go | kalshi-ai.md, changelog.md |
 | Shared memory (Claude, Jarvis, Pi) | in progress | Run for a week; daily Claude check to file inbox notes | README.md |

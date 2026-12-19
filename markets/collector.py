@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# v11.4 restart: checks no longer use Kalshi's lagging market list; v11.3 was: Kalshi order book ladder, trades, volume, checks, /hist; v11.2 was: fast Kalshi quote thread + /quote + threaded control server; v11.1 was: Cockpit page practice buttons (/bet, /mybets); v11.0 restart: found the old entry filters were blocking the mult25 and candle tests; RAW mode + v_mult25_raw; v10.9 was: candle-test wallets v_engulf100 and v_mom3_100; v10.8 was: recorder now records an aggr.trade-style tape (7 exchanges, liquidations, OI, funding, long/short); v10.7 was: session-gated time-of-day wallets (v_hold_s100_nyam/nypm/wkend/london); v10.6 was: 2026-12-12 Kylar: innovator ON again (12 experiments max, laggards retired to variants-retired.json), time-of-day study; v10.5 was: v_mult wallets
+# v12.0 restart: Kylar's multiplier ladder practice wallets (ladder.py), book1s.jsonl recorder; v11.4 was: checks no longer use Kalshi's lagging market list; v11.3 was: Kalshi order book ladder, trades, volume, checks, /hist; v11.2 was: fast Kalshi quote thread + /quote + threaded control server; v11.1 was: Cockpit page practice buttons (/bet, /mybets); v11.0 restart: found the old entry filters were blocking the mult25 and candle tests; RAW mode + v_mult25_raw; v10.9 was: candle-test wallets v_engulf100 and v_mom3_100; v10.8 was: recorder now records an aggr.trade-style tape (7 exchanges, liquidations, OI, funding, long/short); v10.7 was: session-gated time-of-day wallets (v_hold_s100_nyam/nypm/wkend/london); v10.6 was: 2026-12-12 Kylar: innovator ON again (12 experiments max, laggards retired to variants-retired.json), time-of-day study; v10.5 was: v_mult wallets
 """BTC 15-minute call engine. PAPER MODE ONLY: it reads public data, makes one
 call per 15-minute window (UP / DOWN / NONE), scores itself, and writes
 market.json for the Markets page. It never places orders and never touches
@@ -1084,6 +1084,14 @@ def _fq_meta(force=False):
             "open_time": x.get("open_time"), "rules": (x.get("rules_primary") or "")[:400]}
     if not m or m["ticker"] != meta["ticker"]:
         _FQ["prev"] = None
+        try:
+            with _FQ_LOCK:
+                oh = list(_FQ["hist"])
+            if m and len(oh) > 60:                       # keep every finished round's second-by-second Kalshi book for exact backtests
+                with open(os.path.join(DIR, "book1s.jsonl"), "a") as f:
+                    f.write(json.dumps({"ticker": m["ticker"], "close_ep": m["close_ep"], "strike": m["strike"], "h": oh}) + "\n")
+        except Exception:
+            pass
         with _FQ_LOCK:
             _FQ["hist"] = []; _FQ["hist_tk"] = meta["ticker"]; _FQ["trades"] = []
         threading.Thread(target=_fq_prev, daemon=True).start()
@@ -1160,6 +1168,10 @@ def fast_book_loop():
             q["trades"] = _FQ["trades"][:10]
             q["checks"] = _fq_checks(q, m)
             _FQ["q"] = q
+            try:
+                ladder_step(q)
+            except Exception as e:
+                print("ladder error:", e, flush=True)
             if q["yes_bid"] is not None and q["state"] == "open":
                 try:
                     mybets.act(os.path.join(DIR, "mybets.json"), {"action": "state"}, q, get_result)
@@ -1212,6 +1224,34 @@ def _fq_checks(q, m):
     except Exception as e:
         c.append(["checks", False, str(e)[:60]])
     return c
+
+
+
+_LAD = {"st": None, "tk": None, "saved": 0}
+_LAD_PATH = os.path.join(DIR, "ladder.json")
+
+
+def ladder_step(q):
+    """Kylar's multiplier ladder: practice wallets driven by every fresh Kalshi quote."""
+    import ladder
+    if _LAD["st"] is None:
+        _LAD["st"] = ladder.load_state(_LAD_PATH)
+    st = _LAD["st"]; now = q["now"]; ev_any = False
+    if _LAD["tk"] != q["ticker"]:
+        for w in st.values():
+            ladder.rollover(w)
+        _LAD["tk"] = q["ticker"]; ev_any = True
+    if q.get("state") == "open" and q.get("yes_bid") is not None and q.get("yes_ask") is not None:
+        for name, P in ladder.VARIANTS.items():
+            if ladder.step(st[name], P, now, q["ticker"], q["close_ep"], q["yes_bid"], q["yes_ask"]):
+                ev_any = True
+    if now - _LAD.get("res_t", 0) > 5:
+        _LAD["res_t"] = now
+        for w in st.values():
+            if w.get("pend"):
+                ladder.settle_pending(w, get_result, now); ev_any = True
+    if ev_any or now - _LAD["saved"] > 20:
+        ladder.save_state(_LAD_PATH, st); _LAD["saved"] = now
 
 
 def fast_k():
@@ -1281,6 +1321,9 @@ class Control(BaseHTTPRequestHandler):
             return self._send(load(os.path.join(DIR, "run.json"), {}))
         if self.path.startswith("/config"):
             return self._send(cfg())
+        if self.path.startswith("/ladder"):
+            import ladder
+            return self._send({"summary": ladder.summary(_LAD["st"] or {}), "variants": ladder.VARIANTS})
         if self.path.startswith("/hist"):
             with _FQ_LOCK:
                 return self._send({"ticker": _FQ["hist_tk"], "h": list(_FQ["hist"])})
