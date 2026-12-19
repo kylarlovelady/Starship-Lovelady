@@ -1,29 +1,4 @@
-ady   4096 Nov 11 15:03 .
-drwxr-xr-x 3 kylarlovelady kylarlovelady   4096 Nov 11 15:10 ..
--rw-rw-r-- 1 kylarlovelady kylarlovelady  35051 Nov 11 15:10 index.html
--rw-rw-r-- 1 kylarlovelady kylarlovelady   6407 Nov 11 15:10 media_server.py
--rw-rw-r-- 1 kylarlovelady kylarlovelady 357575 Nov 11 15:10 ocean.jpg
-free space:
-200G free of 234G
-(exit 0)
-```
-
-## 2026-11-11 15:13:01 tasks/queue/114-hub-media-check.sh
-```
-process:
-state:
-
-crew-update line:
-1
-(exit 0)
-```
-
-## 2026-11-11 15:16:02 tasks/queue/115-hub-media-debug.sh
-```
-python: Python 3.13.5
--- foreground test (3 s)
-Traceback (most recent call last):
-  File "/home/kylarlovelady/starship/hub2/media_server.py", line 116, in <module>
+in <module>
     ThreadingHTTPServer(("0.0.0.0", 8097), H).serve_forever()
     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/lib/python3.13/socketserver.py", line 457, in __init__
@@ -844,5 +819,18 @@ try 3:
 collector.py v-line: # v11.1 restart: Cockpit page practice buttons (/bet, /mybets); v11.0 restart: found the o
 collector uptime: Wed 2026-11-18 11:18:03 CST
 page: 000
+(exit 0)
+```
+
+## 2026-12-19 00:49:02 tasks/queue/201-cockpit-check2.sh
+```
+try 1: {"bal": 1000.0, "wins": 0, "losses": 0, "log": [], "pos": null, "live": false, "q": {"up": 0.8, "down": 0.20999999999999996}, "armed": false}
+page: 200
+repo marker on Pi: # v11.1 restart: Cockpit page practice buttons (/bet, /mybet
+service since: Wed 2026-11-18 11:18:03 CST
+Dec 18 21:45:28 LoveladyMainAiHub python3[2095]: collector updated, restarting
+Dec 18 21:45:28 LoveladyMainAiHub python3[2095]: market agent started (paper mode)
+Dec 18 22:00:17 LoveladyMainAiHub python3[2095]: collector updated, restarting
+Dec 18 22:00:17 LoveladyMainAiHub python3[2095]: market agent started (paper mode)
 (exit 0)
 ```
