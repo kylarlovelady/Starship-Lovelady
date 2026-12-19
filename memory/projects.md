@@ -9,7 +9,7 @@ One line per project. Status: idea / in progress / stalled / done. Finish what i
 | Jarvis alarms, timers, DND, voices, face, camera | specs filed | Build alarm system on satellites first (priority 1) | pi-home-assistant.md |
 | Hardware Engineer / inventory | not started | Kylar sends hardware list | buy-list.md, architecture.md |
 | Kalshi agent: copy the crowd + shared signal feed | in progress (catalogued, wallets next) | Build v_prev, v_prev45, v_mom15, v_consensus; signals.json shared with the Cockpit | kalshi-research.md |
-| Kalshi Cockpit (one-stop live page + practice bet buttons) | built, installing | Kylar tries http://loveladymainaihub.taild703ca.ts.net:8095/cockpit.html; fix failing feeds; then iPhone snapshot widget + Kalshi widget; live money only after new key and his go | kalshi-ai.md, changelog.md |
+| Kalshi Cockpit (one-stop live page + practice bet buttons) | built, speed fix v11.2 pushed 12-19, Kylar retesting | Kylar tries http://loveladymainaihub.taild703ca.ts.net:8095/cockpit.html; fix failing feeds; then iPhone snapshot widget + Kalshi widget; live money only after new key and his go | kalshi-ai.md, changelog.md |
 | Shared memory (Claude, Jarvis, Pi) | in progress | Run for a week; daily Claude check to file inbox notes | README.md |
 | Pi health and network | in progress | Net watchdog installed 2026-11-05; at-home tasks (router reservations, Pi-hole pilot) | pi-home-assistant.md |
 | One site (Hub + Jarvis front door merged) | built, waiting on Pi | Overview tab in Hub (queue 016), /home redirects after pi_update | projects/field-deck.md (parts: projects/parts-inventory.md; offline brain: projects/offline-brain.md) |

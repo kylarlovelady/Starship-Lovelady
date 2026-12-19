@@ -1,6 +1,9 @@
 # Changelog: what Claude did (newest first)
 
 
+## 2026-12-19 01:30 Cockpit speed fix (Kylar: laggy buttons, slow sell price, jumpy numbers, no round close)
+- Where: markets/collector.py (v11.2: fast Kalshi quote thread about 3x per second, GET /quote, threaded control server, practice take-profit checked every quote), markets/mybets.py (lock), markets/cockpit.html (polls /quote every 0.35 s with server clock, countdown and position P/L and sell price update live, smoothed BTC and vs-target numbers, banner "Round closes in N s / Round closed, next round starting / New round started with target", buy buttons disabled while closed). Status: pushed, Pi pulls and collector restarts itself; Kylar to retest.
+
 ## 2026-12-19 00:55 Filed the whole long voice session
 - Where: architecture.md (crew design, boards, trial, agents), pi-home-assistant.md (alarms, timers, DND, permissions, lights, thermostat, Blink, face, name), kalshi-ai.md (Cockpit tabs, history analysis), family.md, buy-list.md, todo.md, projects.md. Also queued tasks/queue/200-cockpit-check.sh to verify the Cockpit backend is running (the 21:43 check showed the old collector still running). Status: filed; nothing new built.
 

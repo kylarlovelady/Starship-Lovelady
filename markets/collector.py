@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# v11.1 restart: Cockpit page practice buttons (/bet, /mybets); v11.0 restart: found the old entry filters were blocking the mult25 and candle tests; RAW mode + v_mult25_raw; v10.9 was: candle-test wallets v_engulf100 and v_mom3_100; v10.8 was: recorder now records an aggr.trade-style tape (7 exchanges, liquidations, OI, funding, long/short); v10.7 was: session-gated time-of-day wallets (v_hold_s100_nyam/nypm/wkend/london); v10.6 was: 2026-12-12 Kylar: innovator ON again (12 experiments max, laggards retired to variants-retired.json), time-of-day study; v10.5 was: v_mult wallets
+# v11.2 restart: fast Kalshi quote thread + /quote + threaded control server; v11.1 was: Cockpit page practice buttons (/bet, /mybets); v11.0 restart: found the old entry filters were blocking the mult25 and candle tests; RAW mode + v_mult25_raw; v10.9 was: candle-test wallets v_engulf100 and v_mom3_100; v10.8 was: recorder now records an aggr.trade-style tape (7 exchanges, liquidations, OI, funding, long/short); v10.7 was: session-gated time-of-day wallets (v_hold_s100_nyam/nypm/wkend/london); v10.6 was: 2026-12-12 Kylar: innovator ON again (12 experiments max, laggards retired to variants-retired.json), time-of-day study; v10.5 was: v_mult wallets
 """BTC 15-minute call engine. PAPER MODE ONLY: it reads public data, makes one
 call per 15-minute window (UP / DOWN / NONE), scores itself, and writes
 market.json for the Markets page. It never places orders and never touches
@@ -7,7 +7,7 @@ Kalshi accounts or keys. Standard library only."""
 import calendar, json, math, os, re, sys, time, urllib.request
 import threading
 import xml.etree.ElementTree as ET
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer, ThreadingHTTPServer
 from email.utils import parsedate_to_datetime
 
 HOME = os.path.expanduser("~")
@@ -1050,11 +1050,91 @@ def run_cycle(now, S):
     }
 
 
+
+_FQ = {"q": None, "meta": None, "meta_t": 0, "ob_ok": 0}
+
+
+def _fq_meta(force=False):
+    """Current open KXBTC15M market (ticker, strike, close). Re-read every 4 s, or every 1 s around a round change."""
+    now = time.time(); m = _FQ["meta"]
+    stale = (not m) or now - _FQ["meta_t"] > 4 or (m.get("close_ep") and now >= m["close_ep"] - 1 and now - _FQ["meta_t"] > 1) or force
+    if not stale:
+        return m
+    d = fetch_json("https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=open&limit=5", 4)
+    ms = sorted(d.get("markets", []), key=lambda x: x.get("close_time", ""))
+    ms = [x for x in ms if (close_epoch(x) or 0) > now - 1] or ms
+    if not ms:
+        raise ValueError("no open market")
+    x = ms[0]
+    _FQ["meta"] = {"ticker": x.get("ticker"), "close_ep": close_epoch(x),
+                   "strike": x.get("floor_strike") if x.get("floor_strike") is not None else x.get("cap_strike")}
+    _FQ["meta_t"] = now
+    return _FQ["meta"]
+
+
+def _fq_book(tk):
+    d2 = fetch_json("https://api.elections.kalshi.com/trade-api/v2/markets/%s/orderbook?depth=1" % tk, 3)
+    ob = d2.get("orderbook") or d2.get("orderbook_fp") or d2
+    def _best(side):
+        lv = ob.get(side + "_dollars") or ob.get(side)
+        if not lv:
+            return None
+        row = max(lv, key=lambda x: float(x[0]))
+        p_ = float(row[0]); p_ = p_ * 100 if p_ <= 1.0 else p_
+        return p_, _num(row[1])
+    yb, nb = _best("yes"), _best("no")
+    if yb and nb:
+        return yb[0], 100.0 - nb[0], yb[1], nb[1]
+    return None
+
+
+def fast_quote_loop():
+    """Refresh the Kalshi quote about 3 times a second for the Cockpit page. Also runs the practice take-profit and settling."""
+    import mybets
+    while True:
+        t0 = time.time()
+        try:
+            m = _fq_meta()
+            now = time.time()
+            q = {"ticker": m["ticker"], "strike": m["strike"], "close_ep": m["close_ep"], "now": now, "yes_bid": None, "yes_ask": None}
+            old = _FQ["q"]
+            if old and old.get("ticker") == m["ticker"]:
+                q["yes_bid"], q["yes_ask"] = old.get("yes_bid"), old.get("yes_ask")
+            if m["close_ep"] and now >= m["close_ep"]:
+                q["state"] = "closing"
+            else:
+                b = _fq_book(m["ticker"])
+                if b:
+                    q["yes_bid"], q["yes_ask"], q["bid_size"], q["ask_size"] = b
+                    _FQ["ob_ok"] = now
+                q["state"] = "open"
+            q["new_round"] = bool(old and old.get("ticker") != m["ticker"])
+            q["age_book"] = round(now - _FQ["ob_ok"], 2)
+            _FQ["q"] = q
+            if q["yes_bid"] is not None:
+                try:
+                    mybets.act(os.path.join(DIR, "mybets.json"), {"action": "state"}, q, get_result)
+                except Exception:
+                    pass
+        except Exception as e:
+            old = _FQ["q"]
+            if old:
+                old["state"] = old.get("state", "open"); old["err"] = str(e)[:80]
+        time.sleep(max(0.05, 0.35 - (time.time() - t0)))
+
+
+def fast_k():
+    q = _FQ["q"]
+    if q and q.get("yes_bid") is not None and q.get("yes_ask") is not None and time.time() - q["now"] < 5:
+        return q
+    return (load(OUT, {}) or {}).get("kalshi")
+
+
 def my_bets(body):
     """Cockpit page buttons. Practice money by default; real Kalshi orders only while Live money is armed on the page."""
     try:
         import mybets
-        k = (load(OUT, {}) or {}).get("kalshi")
+        k = fast_k()
         ap = os.path.join(DIR, "cockpit_arm.json")
         a = body.get("action")
         if a == "arm":
@@ -1110,6 +1190,9 @@ class Control(BaseHTTPRequestHandler):
             return self._send(load(os.path.join(DIR, "run.json"), {}))
         if self.path.startswith("/config"):
             return self._send(cfg())
+        if self.path.startswith("/quote"):
+            q = dict(_FQ["q"] or {}); q["server_now"] = time.time()
+            return self._send(q)
         if self.path.startswith("/mybets"):
             return self._send(my_bets({"action": "state", "live": "live=1" in self.path}))
         if self.path.startswith("/live"):
@@ -1214,8 +1297,9 @@ class Control(BaseHTTPRequestHandler):
 
 def start_control():
     try:
-        srv = HTTPServer((os.environ.get("MARKET_BIND", "127.0.0.1"), int(os.environ.get("MARKET_PORT", "8097"))), Control)
+        srv = ThreadingHTTPServer((os.environ.get("MARKET_BIND", "127.0.0.1"), int(os.environ.get("MARKET_PORT", "8097"))), Control)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
+        threading.Thread(target=fast_quote_loop, daemon=True).start()
     except Exception as e:
         print("control server not started:", e, flush=True)
 

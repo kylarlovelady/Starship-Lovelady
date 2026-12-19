@@ -44,6 +44,7 @@ button.b:active{transform:scale(.97)}
 button.s{border:1px solid var(--line);background:#141d36;color:var(--tx);border-radius:10px;padding:9px 10px;font:inherit;font-weight:700;font-size:13px}
 button.s.red{border-color:#6b2830;color:#ffb3b8}
 .pos{font-size:13px;padding:6px 9px;border-radius:10px;background:#0b1120;border:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rb{display:none;text-align:center;font-size:13px;font-weight:600;padding:6px;border-radius:8px;margin:0 0 6px}.rb.show{display:block}.rb.cl{background:#ffffff14;color:var(--mut)}.rb.nw{background:#10d68f33;color:var(--up)}.bb .b:disabled{opacity:.45}
 .msg{font-size:12px;min-height:16px;color:var(--mut)}
 .more{grid-area:more;display:grid;gap:8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
@@ -71,6 +72,7 @@ canvas#cvc{display:block;width:100%;height:46px;margin-top:4px}
 </style></head><body>
 <div class="app">
 <div class="top"><h1>Kalshi Cockpit</h1><button class="pill" id="mode" type="button">PRACTICE</button><button class="pill" id="gear" type="button">&#9881;</button></div>
+<div class="rb" id="rb"></div>
 <div class="strip" id="strip">
  <div><small>Time left</small><b class="cd" id="cd">-</b></div>
  <div><small>BTC</small><b id="px">-</b></div>
@@ -156,10 +158,32 @@ function demoTick(){var t=nowS(),p=S.lastPx||97000;p+=(Math.random()-.5)*14+Math
   S.fund=0.0001;S.oi=(S.oi||52000)+(Math.random()-.5)*20;if(S.oi0==null)S.oi0=S.oi;if(Math.random()<.05)S.liqs.unshift({t:Date.now(),long:Math.random()<.5,usd:Math.random()*400000});
   if(!S.c1.length){var q=p;for(var m=300;m>0;m--){var o=q;q+=(Math.random()-.5)*40;S.c1.push({t:t-m*60,o:o,c:q,h:Math.max(o,q)+8,l:Math.min(o,q)-8,v:3e6+Math.random()*4e6})}var q5=p;for(m=300;m>0;m--){var o5=q5;q5+=(Math.random()-.5)*90;S.c5.push({t:t-m*300,o:o5,c:q5,h:Math.max(o5,q5)+20,l:Math.min(o5,q5)-20,v:1.5e7+Math.random()*2e7})}}
   var end=Math.ceil((t+1)/900)*900;if(!S.tgt||t%900<2)S.tgt=Math.round(p);S.k={ticker:'DEMO',yes_bid:52,yes_ask:54,strike:S.tgt,close_ep:end};S.kt=Date.now()}
-function pollKalshi(){fetch('market.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){S.k=j.kalshi;S.kt=Date.now();S.kalErr=0}).catch(function(){S.kalErr++})}
+function gotQ(q){if(!q||!q.ticker)return;if(S.k&&S.k.ticker&&S.k.ticker!==q.ticker){S.newRound=Date.now();S.heat=[];S.sec=S.sec}S.k=q;S.kt=Date.now();S.kalErr=0}
+function pollKalshi(){if(S.polling)return;S.polling=true;var t0=Date.now();
+  fetch(SW+'quote',{cache:'no-store'}).then(function(r){return r.json()}).then(function(q){if(q.server_now)S.off=q.server_now-(t0+Date.now())/2000;gotQ(q)})
+   .catch(function(){return fetch('market.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){gotQ(j.kalshi)})}).catch(function(){S.kalErr=(S.kalErr||0)+1})
+   .then(function(){S.polling=false})}
+function srvT(){return Date.now()/1000+(S.off||0)}
+function feeC(n,p){return Math.ceil(0.07*n*p*(1-p)*100-1e-9)/100}
+function fastUI(){var k=S.k,p=S.lastPx,t=srvT();
+  if(p!=null){S.dp=S.dp==null?p:S.dp+(p-S.dp)*0.35;$('px').textContent='$'+S.dp.toFixed(0)}
+  var tg=k&&k.strike!=null?+k.strike:null;if(S.dp!=null&&tg!=null)setd('dif',S.dp-tg);
+  var end=k&&k.close_ep?+k.close_ep:null,left=end?end-t:null,closed=!!(k&&(k.state==='closing'||(left!=null&&left<=0)));
+  if(left!=null){var l=Math.max(0,Math.ceil(left));$('cd').textContent=Math.floor(l/60)+':'+('0'+l%60).slice(-2);$('cd').style.color=closed?'var(--mut)':l<=30?'var(--dn)':''}
+  var fresh=k&&k.yes_bid!=null&&k.yes_ask!=null;
+  if(fresh){$('qu').textContent='at '+Math.round(k.yes_ask)+'\u00a2';$('qd').textContent='at '+Math.round(100-k.yes_bid)+'\u00a2'}
+  var nr=S.newRound&&Date.now()-S.newRound<5000,rb=$('rb');
+  if(closed){rb.className='rb show cl';rb.textContent='Round closed. Next round starting...'}
+  else if(nr){rb.className='rb show nw';rb.textContent='New round started'+(tg!=null?'. Target $'+tg.toFixed(0):'')}
+  else if(left!=null&&left<=30&&left>0){rb.className='rb show cl';rb.textContent='Round closes in '+Math.ceil(left)+' s'}
+  else rb.className='rb';
+  ['bu','bd','badd'].forEach(function(i){$(i).disabled=closed||!fresh});
+  var P=lastPos;if(P&&fresh&&k.ticker===P.ticker){var m=(P.side==='UP'?k.yes_bid:100-k.yes_ask)/100,sn=P.n*m-feeC(P.n,m),pl=sn-P.cost;
+    var e=$('plv');if(e){e.textContent=(pl>=0?'+':'-')+'$'+Math.abs(pl).toFixed(2);e.className=pl>=0?'up':'dn'}var e2=$('sellpx');if(e2)e2.textContent='sell '+Math.round(m*100)+'\u00a2'}}
+
 function setLive(v){if(v===live)return;live=v;
   if(v){liveSince=Date.now();status={};if(DEMO)chip('Demo',['wait','fake data']);else startFeeds();
-    timers.push(setInterval(tick,1000));timers.push(setInterval(seedCandles,60000));if(!DEMO){timers.push(setInterval(pollKalshi,1200));pollKalshi()}timers.push(setInterval(betState,3000));
+    timers.push(setInterval(tick,1000));timers.push(setInterval(seedCandles,60000));if(!DEMO){timers.push(setInterval(pollKalshi,350));pollKalshi()}timers.push(setInterval(betState,2500));timers.push(setInterval(fastUI,200));
     try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){wake=l}).catch(function(){})}catch(e){}}
   else{Object.keys(socks).forEach(function(k){try{socks[k].close()}catch(e){}});socks={};timers.forEach(clearInterval);timers=[];try{if(wake)wake.release()}catch(e){}wake=null;}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&live){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){wake=l}).catch(function(){})}catch(e){}Object.keys(socks).forEach(function(k){var w=socks[k];if(w&&w.readyState>1){try{w.close()}catch(e){}}})}});
@@ -207,10 +231,9 @@ function setTile(id,txt,lean,label){calc[id]=[txt,lean,label]}
 function drawTiles(){var h='';TILES.forEach(function(t){if(!on(t[0]))return;var c=calc[t[0]]||['-',0];h+='<div class="tile '+(c[1]>0?'up':c[1]<0?'dn':'')+'"><small>'+(c[2]||t[1])+'</small><b>'+c[0]+'</b></div>'});$('tiles').innerHTML=h}
 function tick(){
   if(DEMO)demoTick();fill();var t=nowS(),cf=SCALES[SC],win=cf.win,L=cf.l;
-  var p=S.lastPx,k=S.k,tg=k&&k.strike!=null?+k.strike:null,end=k&&k.close_ep?+k.close_ep:(Math.ceil((t+1)/900)*900),left=Math.max(0,end-t);
-  $('cd').textContent=Math.floor(left/60)+':'+('0'+left%60).slice(-2);$('px').textContent=p?'$'+p.toFixed(0):'-';$('tg').textContent=tg!=null?'$'+tg.toFixed(0):'';
-  var a=avg60();setd('dif',p!=null&&tg!=null?p-tg:null);setd('avg',a!=null&&tg!=null?a-tg:null);
-  if(k){$('qu').textContent='at '+Math.round(k.yes_ask)+'\u00a2';$('qd').textContent='at '+Math.round(100-k.yes_bid)+'\u00a2'}
+  var p=S.lastPx,k=S.k,tg=k&&k.strike!=null?+k.strike:null,end=k&&k.close_ep?+k.close_ep:(Math.ceil((t+1)/900)*900),left=Math.max(0,end-srvT());
+  $('tg').textContent=tg!=null?'$'+tg.toFixed(0):'';
+  var a=avg60();setd('avg',a!=null&&tg!=null?a-tg:null);
   var sig=sigma(),pu=null;if(p!=null&&tg!=null&&sig)pu=Phi((p-tg)/(sig*p*Math.sqrt(Math.max(left,5))));
   if(pu!=null&&k){var eu=(pu-k.yes_ask/100)*100,ed=((1-pu)-(1-k.yes_bid/100))*100,best=Math.max(eu,ed);setTile('edge',(eu>=ed?'Up ':'Down ')+sg(best,0)+'\u00a2',best>=10?(eu>=ed?1:-1):0,'Edge (this round)')}else setTile('edge','-',0,'Edge (this round)');
   var b0=priceAgo(win),thr=Math.max(8,p?p*0.00008*Math.sqrt(win/30):8);setTile('mom',b0!=null&&p!=null?sg(p-b0):'-',b0!=null&&p!=null&&Math.abs(p-b0)>=thr?(p>b0?1:-1):0,'Move '+L);
@@ -268,7 +291,7 @@ function showBet(j,press,action){
   if(j.error){$('msg').style.color='var(--dn)';$('msg').textContent=j.error;return}
   $('msg').style.color='var(--mut)';var L=j.log&&j.log[0];$('msg').textContent=press&&L?(L.a+' '+L.side+' '+L.n+(L.px?' at '+Math.round(L.px*100)+'\u00a2':'')+(real?'':' (practice)')):(j.note||'');
   var h='<span>'+(real?'Account':'Practice')+' $'+(j.bal!=null?j.bal.toFixed(2):'-')+(j.wins!=null&&!real?' \u00b7 '+j.wins+'W '+j.losses+'L':'')+'</span>';
-  if(j.pos){var p=j.pos;h='<span><b>'+p.side+'</b> '+p.n+' @ '+Math.round(p.cost/p.n*100)+'\u00a2 \u00b7 <b class="'+(p.pnl_now>=0?'up':'dn')+'">'+(p.pnl_now>=0?'+':'-')+'$'+Math.abs(p.pnl_now).toFixed(2)+'</b> <span class="mut">'+(p.tp?'TP '+Math.round(p.tp*100)+'\u00a2':'no TP')+'</span></span><button class="s" id="tpedit" type="button">Take profit</button>'}
+  if(j.pos){var p=j.pos;h='<span><b>'+p.side+'</b> '+p.n+' @ '+Math.round(p.cost/p.n*100)+'\u00a2 \u00b7 <b id="plv" class="'+(p.pnl_now>=0?'up':'dn')+'">'+(p.pnl_now>=0?'+':'-')+'$'+Math.abs(p.pnl_now).toFixed(2)+'</b> <span class="mut" id="sellpx"></span> <span class="mut">'+(p.tp?'TP '+Math.round(p.tp*100)+'\u00a2':'no TP')+'</span></span><button class="s" id="tpedit" type="button">Take profit</button>'}
   $('pos').innerHTML=h;var te=$('tpedit');if(te)te.onclick=function(){openTP(j.pos)};
   if(press&&(action==='buy_up'||action==='buy_down')&&j.pos)openTP(j.pos);lastPos=j.pos}
 function betState(){fetch(SW+'mybets'+(real?'?live=1':'')).then(function(r){return r.json()}).then(function(j){if(!j.error)showBet(j,false)}).catch(function(){})}

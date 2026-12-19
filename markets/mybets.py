@@ -2,7 +2,8 @@
 Actions: buy_up, buy_down, add (more of the side already held), sell_all.
 Prices come from the market agent's latest Kalshi quote (market.json). Settles on Kalshi's official result.
 State file: ~/market-data/mybets.json. Real orders go through kalshi_trade.Broker (immediate-or-cancel, priced from Kalshi's live book)."""
-import json, math, os, time
+import json, math, os, threading, time
+_LOCK = threading.RLock()
 
 START = 1000.0
 MAX_BET = 250.0
@@ -85,6 +86,11 @@ def view(st, k):
 
 
 def act(path, body, k, get_result):
+    with _LOCK:
+        return _act(path, body, k, get_result)
+
+
+def _act(path, body, k, get_result):
     """body: {action, dollars}. k: Kalshi quote dict from market.json. Returns the new view or {"error":..}."""
     st = _load(path)
     settle(st, k, get_result)
@@ -193,6 +199,11 @@ def live_view(st, k, bal, err=None):
 
 
 def act_live(path, body, k, broker, runjson):
+    with _LOCK:
+        return _act_live(path, body, k, broker, runjson)
+
+
+def _act_live(path, body, k, broker, runjson):
     """Real orders. Everything here uses Kalshi's own live order book through the broker. Returns the view or {"error"}."""
     if runjson.get("live") and runjson.get("active"):
         return {"error": "The agent has a live session running. End it first."}
