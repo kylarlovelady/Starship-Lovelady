@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 15:05 Kylar chose 4 mics; extras list
+- Where: buy-list.md. Status: pushed.
+
 ## 2026-12-19 Muse run 3: theme previews made
 - Where: memory/crew/designer-previews/ (3 PNGs), designer.md (glitch list, test log), waiting.md (theme question now points to the pictures). index.html untouched; headless check zero page errors at phone and desktop. Confirmed the Design Studio is sparse next to the Captain's Office. Status: pushed. Next: furniture for the four sparse rooms, mid and max zoom click tests.
 

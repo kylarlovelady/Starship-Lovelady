@@ -70,6 +70,10 @@ SATURDAY PICKUP: Micro Center's Austin store page loaded only as a stored copy, 
 - Amazon: NOT CONFIRMED. Searches found no Amazon listing for the XVF3800 or the Pi 5 2GB. Not needed: the stores above sell everything.
 - Shipping time and Saturday/Sunday pickup: NOT CONFIRMED for SparkFun or Seeed. Micro Center showed 10 Pi 5 2GB in stock at its Sharonville store (Ohio), not Kylar's.
 
+### KYLAR'S ORDER DECISION (2026-12-19 14:55)
+- Kylar wants 4 XVF3800 mics now (master bedroom, living room, Warren, twins); his Amazon cart had 4 x $79.90 = $319.60 (Seeed with-case listing, Prime, delivery Jan 4 to 14). Tinker's Seeed price is $54.90 each = $219.60 for 4 (stock and shipping NOT CONFIRMED). Captain told him the $100 gap.
+- Also needed: Pi 5 2GB $70.00 + 27 W supply $17.25 at SparkFun (master bedroom); 4 short 3.5 mm male-to-male aux cables (~$6 each EST, not verified, none in inventory); 2 micro-USB OTG adapters for the two Pi Zero 2 W rooms (~$6 each EST, none in inventory). Zero 2 W has ONE micro-USB data port (VERIFIED, Raspberry Pi/Jeff Geerling). Whether a Zero can power the mic directly is NOT CONFIRMED; Tinker to say if a powered hub is needed.
+
 ### ANSWER: will the 3 Zero 2 W hold up in Warren's and the twins' rooms?
 About 75% yes for voice-only (quiet rooms, XVF3800 plus Pebble, wake word and speech run on the hub). Evidence: upstream linux-voice-assistant README names the Zero 2 W as a recommended satellite and its minimum is 512 MB / 1 GHz; one user reportedly runs it on Zero 2 boards with PipeWire. Against: a July 2025 forum thread says avoid it (pre-LVA), the README flags a ReSpeaker Lite problem on the Zero 2 W, only one USB port (needs a hub for mic plus speaker unless the Pebble uses the array jack), 2.4 GHz Wi-Fi only. The other 25%: dropouts or stutter. Exact upgrade if one fails: Pi 5 2GB $77.50 (VERIFIED, CanaKit) plus 27W supply $17.25 = $94.75 per room, SD card owned. Rule: test ONE Zero first with the Pebble in the array's jack; if it stutters in the first week, swap that room only.
 
