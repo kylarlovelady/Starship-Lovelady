@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Ledger run 2: first crowd wallets
+- Where: markets/sim.py (sim[last_out], CANDLE modes 3 and 4, wallets v_prev100 and v_prev45_100 added to KEEP_VARIANTS), memory/crew/kalshi.md. Practice only, py_compile and a headless check passed, live trading untouched. Status: Pi pulls it; judge after 100+ rounds. Queue 211 result still pending.
+
 ## 2026-12-19 Ledger run 1: judge queue script
 - Where: tasks/queue/211-ledger-judge.sh, memory/crew/kalshi.md. Prints live ladder wallets, practice leaderboard and recorder size to queue-results. Status: queued, no code changed, live trading stays off; next run judges the result, then builds the crowd wallets.
 

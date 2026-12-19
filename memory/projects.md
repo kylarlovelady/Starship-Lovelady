@@ -9,7 +9,7 @@ One line per project. Status: idea / in progress / stalled / done. Finish what i
 | Jarvis alarms, timers, DND, voices, face, camera | specs filed | Build alarm system on satellites first (priority 1) | pi-home-assistant.md |
 | Hardware Engineer / inventory | not started | Kylar sends hardware list | buy-list.md, architecture.md |
 | Kalshi multiplier ladder (Kylar's by-hand strategy, automated) | practice wallets built 12-19 | Queue 211 (Ledger) reads /ladder live; backtest lost all 5 variants; judge after 100+ rounds; then offer real-money automation behind the confirm switch | kalshi-ai.md, ladder.py |
-| Kalshi agent: copy the crowd + shared signal feed | in progress (catalogued, wallets next) | Build v_prev, v_prev45, v_mom15, v_consensus; signals.json shared with the Cockpit | kalshi-research.md |
+| Kalshi agent: copy the crowd + shared signal feed | in progress (v_prev100 and v_prev45_100 built 12-19) | Build v_mom15, v_consensus (judge v_prev wallets after 100 rounds); signals.json shared with the Cockpit | kalshi-research.md |
 | Kalshi Cockpit (one-stop live page + practice bet buttons) | built, speed fix v11.2 pushed 12-19, Kylar retesting | Kylar tries http://loveladymainaihub.taild703ca.ts.net:8095/cockpit.html; fix failing feeds; then iPhone snapshot widget + Kalshi widget; live money only after new key and his go | kalshi-ai.md, changelog.md |
 | Shared memory (Claude, Jarvis, Pi) | in progress | Run for a week; daily Claude check to file inbox notes | README.md |
 | Pi health and network | in progress | Net watchdog installed 2026-11-05; at-home tasks (router reservations, Pi-hole pilot) | pi-home-assistant.md |

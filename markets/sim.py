@@ -105,6 +105,8 @@ VARIANTS = {
     "v_hold_s100": ("Size test: hold to the end, $100 per round", "distance", {"STOP_ON": 0, "EXIT_ON": 0, "ODDS_SELL": 0, "CAP": 100.0, "FLAT_BET": 100.0}),
     "v_engulf100": ('Candle test (2026-12-12): bet $100 WITH an engulfing 1-minute candle at minute 2, 5 or 8, hold to the end (history: +2.7c per contract after fees, both halves)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 1, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_mom3_100": ('Candle test (2026-12-12): bet $100 WITH 3-candle momentum at minute 5 or 8, hold to the end (history: +0.9c per contract, small)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 2, 'MAX_TRADES': 1, 'RAW': 1}),
+    "v_prev100": ('Crowd test (2026-12-19, Ledger): bet $100 on the SAME side that won the last round, from minute 1 to 8, hold to the end (Simple Kalshi Bot PREVIOUS)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 3, 'MAX_TRADES': 1, 'RAW': 1}),
+    "v_prev45_100": ('Crowd test (2026-12-19, Ledger): same as v_prev100 but only when that side costs 45c or less (PREVIOUS_2)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 4, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_hold_s100_nyam": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York mornings 9:30 to 12 (the best session in the study)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 9.5, 'GATE_TO': 12.0}),
     "v_hold_s100_nypm": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York afternoons 12 to 4 pm (the worst session; control to see if it keeps losing)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 12.0, 'GATE_TO': 16.0}),
     "v_hold_s100_wkend": ('Time-of-day test (2026-12-12): v_hold_s100 but only on weekends (all hours)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 2}),
@@ -136,7 +138,7 @@ VARIANTS = {
 }
 # CLEANUP (Kylar 2026-11-28): weeks of tests, almost all lost after fees (see memory/kalshi-retired.md). Only this short list keeps trading.
 # Everything else stays defined in VARIANTS_RETIRED (nothing deleted) and its history stays in trades.jsonl. To bring one back, add its key here.
-KEEP_VARIANTS = {"v_mult25_raw", "v_engulf100", "v_mom3_100", "v_hold_s100_nyam", "v_hold_s100_nypm", "v_hold_s100_wkend", "v_hold_s100_london", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_snipe"}
+KEEP_VARIANTS = {"v_mult25_raw", "v_engulf100", "v_mom3_100", "v_prev100", "v_prev45_100", "v_hold_s100_nyam", "v_hold_s100_nypm", "v_hold_s100_wkend", "v_hold_s100_london", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_snipe"}
 VARIANTS_RETIRED = {k: v for k, v in VARIANTS.items() if k not in KEEP_VARIANTS}
 VARIANTS = {k: v for k, v in VARIANTS.items() if k in KEEP_VARIANTS}
 STRATS.update({k: v[0] for k, v in VARIANTS.items()})
@@ -590,6 +592,7 @@ def settle_one(sim, name, a, w, pos, up_won, DIR, hour, src):
 
 
 def finish_round(sim, pend, up_won, src, DIR):
+    sim["last_out"] = "UP" if up_won else "DOWN"   # crowd test (2026-12-19): the round that just settled, for the PREVIOUS wallets
     hour = time.localtime(pend["win"]).tm_hour
     for name, d in pend["accs"].items():
         a = sim["acc"].get(name)
@@ -904,6 +907,8 @@ def run_equity(a, bid, ask):
 
 def _candle_side(sim, el, mode):
     """Candle test: the 1-minute closes of this round (minute marks 0..14) say UP, DOWN or nothing. Same rules as markets/tape_study.py."""
+    if mode >= 3:   # crowd tests: 3 = PREVIOUS (bet the side that won the last round), 4 = same but only at 45c or less; first 8 minutes only
+        return sim.get("last_out") if 60 <= el <= 480 else None
     mk = sim.get("mk") or {}
     for cp in (120, 300, 480):
         if cp <= el <= cp + 20:
@@ -1160,8 +1165,10 @@ def step(S, now, win, window_len, price, strike, pm, kal, sigs, score, enabled, 
             act = "skipped"; why += " Outside this strategy's trading hours (time-of-day test), so no new bet this round."
         elif CANDLE and w["first"] is None and w["trades"] == 0 and not a["pos"]:
             _cs = _candle_side(sim, window_len - left, CANDLE)
+            if _cs and CANDLE == 4 and ask_s(_cs) > 0.45:
+                _cs = None   # PREVIOUS_2: wait for a cheap price
             if _cs is None:
-                act = "waiting"; why += " Waiting for a candle signal (candle test: %s)." % ("engulfing 1-minute candle" if CANDLE == 1 else "3-candle momentum")
+                act = "waiting"; why += " Waiting for a candle signal (candle test: %s)." % ("engulfing 1-minute candle" if CANDLE == 1 else ("same side as the last round" if CANDLE >= 3 else "3-candle momentum"))
             elif buy(a, _cs, size(1.0, a["bal"], 0.0, 1.0, ref), ask, bid, "Opening bet (candle test): the 1-minute candles point %s (%s), so it bets with them and holds to the end." % (_cs, "engulfing candle" if CANDLE == 1 else "3-candle momentum")):
                 act = "opened"
                 if w.get("mix") is None:
