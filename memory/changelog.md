@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Ledger run 4: ladder judged, two more crowd wallets
+- Where: markets/sim.py (CANDLE modes 5 and 6, wallets v_mom15_100 and v_consensus100 in KEEP_VARIANTS), memory/crew/kalshi.md, projects.md. Judged queue 214: of the 5 live ladder wallets only lad_fix2 is up (+$36 over 24 rounds), lad_hold is -$167; too few rounds to call it an edge. Practice only, py_compile and signal tests passed, live trading untouched. Status: Pi pulls it; judge the four crowd wallets after 100 rounds each.
+
 ## 2026-12-19 Ledger run 3: sturdier judge script
 - Where: tasks/queue/214-ledger-judge2.sh, memory/crew/kalshi.md. Queue 211's ladder part failed (no JSON from /ladder); 214 reads ladder.json directly and filters the crowd wallets. Read-only, no code changed, live trading off. Status: queued; judged next run.
 
