@@ -1,7 +1,7 @@
 """Replay Kylar's ladder on recorded rounds (ticks-*.jsonl in ~/market-data). Run on the Pi: python3 ladder_backtest.py
 Caveat: the ticks hold Kalshi's market-list quotes, which can lag the live book by 10-20 cents in fast moves,
 so this is a rough test. The live practice wallets (real book) are the real test."""
-import glob, json, os, sys
+import glob, gzip, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ladder, calendar, time
 D = os.path.expanduser("~/market-data")
@@ -12,8 +12,8 @@ try:
 except Exception as e:
     print("no rounds.jsonl", e)
 rounds = {}
-for f in sorted(glob.glob(os.path.join(D, "ticks-*.jsonl"))):
-    for line in open(f):
+for f in sorted(glob.glob(os.path.join(D, "ticks-*.jsonl*"))):
+    for line in (gzip.open(f, "rt") if f.endswith(".gz") else open(f)):
         try:
             x = json.loads(line); k = x.get("k") or {}
             tk = k.get("ticker"); b = k.get("yes_bid_dollars"); a = k.get("yes_ask_dollars"); ct = k.get("close_time")
