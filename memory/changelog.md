@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Muse: Sleeping Quarters removed from the Starship
+- Where: index.html, memory/crew/designer.md. Room, bunks, cat bed, menu and legend entries gone; later rooms moved left, ship size and pan limits re-fitted, hallway now reaches every room; outage rest happens at each agent's desk. Tested headless at 390, 430 and 1280 wide with zero page errors, plus a forced outage. Status: pushed. Next: click and swipe tests, fill the four sparse rooms, theme previews.
+
 ## 2026-12-19 14:00 One waiting-on-Kylar place + Starship swipe fix
 - Where: memory/crew/waiting.md (new single inbox), crew/README.md rule, index.html (Captain tray shows every agent's questions; office boards now say Voted down and point to the tray; drawing area and pan limits widened so rooms past the Design Studio can be reached). Status: testing, then pushed. Still to do (Muse): remove Sleeping Quarters.
 

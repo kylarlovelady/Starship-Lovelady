@@ -699,66 +699,6 @@ Pe(4.0, 2.5, { shirt: '#ffb703', kind: 'plain', hair: '#4a3a2a', clip: true }); 
 agentLight(['trainer'], st);
 return { kicker: 'TRAINING ROOM / TRAINER', title: 'THE TRAINING ROOM', sub: 'A briefing room. He trains Jarvis first, and helps any agent do better.' };
 }
-function sceneSleeping(st) {
-setDims(10, 17);
-newScene(RW, RD, 0.82);
-const gy = 15, WC = '#3a2a22', TR = '#c9a227', LC = '#4a2c1a', ge = gy - 0.9, uyw = (y) => y / ge;
-const N = Bx(0, -0.2, RW, 0.2, WH, WC, 0, { wall: true, op: WOP, decals: [R('S', 0, 1, 0, 0.05, TR), R('S', 0, 1, 0.94, 1, TR)] });
-const Wt = Bx(-0.2, 0, 0.2, ge, WH, shade(WC, -0.1), 0, { wall: true, op: WOP, decals: [R('E', 0, 1, 0, 0.05, TR), R('E', 0, 1, 0.94, 1, TR)] });
-Bx(-0.2, ge, 0.2, 1.8, 0.7, shade(WC, -0.1), 2.7, { wall: true, op: WOP, decals: [R('E', 0, 1, 0, 0.1, TR)] });
-Bx(-0.075, gy + 0.9, 0.15, RD - gy - 0.9, 1.0, LC);
-Bx(-0.15, gy - 1.05, 0.3, 0.2, 2.7, TR); Bx(-0.15, gy + 0.85, 0.3, 0.2, 2.7, TR);
-Bx(RW - 0.075, 0, 0.15, RD, 1.0, LC); Bx(0, RD - 0.075, RW, 0.15, 1.0, LC);
-Fl(0, 0, RW, RD, '#2e1c14', '#8a6a2a', 1.5);
-for (let y = 1.7; y < RD; y += 1.7) S.floor.push({ pts: pts([[0, y, 0], [RW, y, 0], [RW, y + 0.04, 0], [0, y + 0.04, 0]]), fill: '#1f120c', stroke: 'none', sw: 0, op: 0.7 });
-if (typeof COMP === 'undefined') Fl(-3, gy - 2, 0, gy + 2, '#0b1330', '#2a3a56', 1.5);
-Fl(-0.35, gy - 0.9, 0.25, gy + 0.9, '#4a5870', '#8a9ab5', 1);
-Fl(1.2, 6.8, 7.9, 13.9, '#2a3f35', '#c9a227', 1.5); Fl(1.5, 7.1, 7.6, 13.6, 'none', '#8a6a2a', 0.8);
-const col = { captain: '#ffd166', librarian: '#b388eb', security: '#4a6fa5', mechanic: '#f4a261', trainer: '#ffb703' };
-const nm = { captain: 'CAPTAIN', librarian: 'LIBRARIAN', security: 'SECURITY', mechanic: 'MECHANIC', trainer: 'TRAINER' };
-const BL = '#2a3f78', SHT = '#efe9d8', PW = '#f4f1e8', FR = '#5a3a22';
-const item = (k, x, y, z) => {
-if (k === 'captain') { Bx(x, y, 0.4, 0.3, 0.1, '#10183a', z); Bx(x + 0.05, y, 0.3, 0.3, 0.05, '#ffd166', z + 0.1); }
-if (k === 'librarian') { Bx(x, y, 0.45, 0.35, 0.1, '#7a2a3a', z); Bx(x + 0.02, y + 0.02, 0.41, 0.31, 0.03, '#f2efe6', z + 0.1); }
-if (k === 'security') { Bx(x, y, 0.28, 0.28, 0.05, '#ffd166', z); Bx(x + 0.07, y + 0.07, 0.14, 0.14, 0.03, '#8a6a2a', z + 0.05); }
-if (k === 'mechanic') { Bx(x, y, 0.75, 0.12, 0.07, '#a8aebb', z); Bx(x + 0.65, y - 0.07, 0.18, 0.26, 0.07, '#a8aebb', z); }
-if (k === 'trainer') { Bx(x, y, 0.42, 0.55, 0.05, '#8a5a2a', z); Bx(x + 0.04, y + 0.05, 0.34, 0.45, 0.03, '#f2efe6', z + 0.05); }
-};
-const nstand = (x, y) => { Bx(x, y, 0.5, 0.5, 0.55, '#6a4326', 0, { decals: [R('S', 0.1, 0.9, 0.12, 0.45, '#4a2c1a', '#2a1a10', 0.8), R('S', 0.4, 0.6, 0.25, 0.3, '#c9a227')] }); Cy(x + 0.25, y + 0.25, 0.1, 0.03, '#c9a227', 0.55); Cy(x + 0.25, y + 0.25, 0.03, 0.2, '#c9a227', 0.58); Cy(x + 0.25, y + 0.25, 0.13, 0.14, '#ffd166', 0.78, { top: '#fff0b0' }); glow(x + 0.25, y + 0.25, 0.85, 28, '#ffd166', 0.14); };
-const bedN = (x, k) => {
-Bx(x, 0.3, 1.4, 2.8, 0.3, FR, 0); Bx(x + 0.05, 0.35, 1.3, 2.7, 0.16, SHT, 0.3); Bx(x + 0.05, 1.15, 1.3, 1.9, 0.12, BL, 0.46); Bx(x + 0.25, 0.42, 0.9, 0.5, 0.1, PW, 0.46);
-Bx(x, 0.2, 1.4, 0.1, 0.85, FR, 0); const fb = Bx(x, 3.1, 1.4, 0.1, 0.55, '#6a4326', 0, { decals: [R('S', 0.08, 0.92, 0.12, 0.88, '#1a1008', col[k], 1.2)] }); FT(fb, 'S', 0.5, 0.5, nm[k], 5.5, col[k], 800);
-item(k, x + 0.45, 2.1, 0.58);
-hitBox('bunk:' + k, nm[k] + ' bunk', x, 0.2, 0, x + 1.4, 3.2, 0.9, 4);
-};
-const bedW = (y, k) => {
-Bx(0.3, y, 2.8, 1.4, 0.3, FR, 0); Bx(0.35, y + 0.05, 2.7, 1.3, 0.16, SHT, 0.3); Bx(1.15, y + 0.05, 1.9, 1.3, 0.12, BL, 0.46); Bx(0.42, y + 0.25, 0.5, 0.9, 0.1, PW, 0.46);
-Bx(0.2, y, 0.1, 1.4, 0.85, FR, 0); const fb = Bx(3.1, y, 0.1, 1.4, 0.55, '#6a4326', 0, { decals: [R('E', 0.08, 0.92, 0.12, 0.88, '#1a1008', col[k], 1.2)] }); FT(fb, 'E', 0.5, 0.5, nm[k], 5.5, col[k], 800);
-item(k, 2.0, y + 0.45, 0.58);
-hitBox('bunk:' + k, nm[k] + ' bunk', 0.2, y, 0, 3.2, y + 1.4, 0.9, 4);
-};
-bedW(0.5, 'captain'); nstand(0.3, 1.95); bedW(2.55, 'librarian'); nstand(0.3, 3.99);
-bedN(4.2, 'security'); nstand(3.65, 0.3); bedN(6.2, 'mechanic'); nstand(5.65, 0.3); bedN(8.2, 'trainer'); nstand(7.65, 0.3);
-Wt.decals.push(R('E', uyw(8.4), uyw(12.0), 0.2, 0.86, '#10141c', '#8a95a8', 2.5)); Wt.decals.push(R('E', uyw(8.55), uyw(11.85), 0.26, 0.8, '#13243a', '#2a3a56', 1));
-FT(Wt, 'E', uyw(10.2), 0.53, 'CREW TV', 12, '#5ce1ff', 700); FT(Wt, 'E', uyw(10.2), 0.4, 'standby', 8, '#5a7a98', 600);
-Bx(0, 8.4, 0.5, 3.6, 0.45, '#4a2c1a', 0, { decals: [R('E', 0.04, 0.48, 0.15, 0.85, '#2a1a10', '#c9a227', 0.8), R('E', 0.52, 0.96, 0.15, 0.85, '#2a1a10', '#c9a227', 0.8)] });
-Wt.decals.push(R('E', uyw(4.9), uyw(6.5), 0.2, 0.9, '#4a2c1a', '#c9a227', 1.5)); [0.45, 0.7].forEach((v) => Wt.decals.push(R('E', uyw(5.0), uyw(6.4), v, v + 0.03, '#c9a227')));
-['#c0453a', '#4a8fd6', '#7bc47f', '#d9a441'].forEach((c, i) => { Wt.decals.push(R('E', uyw(5.05 + i * 0.33), uyw(5.05 + i * 0.33 + 0.27), 0.5, 0.67, c, '#1a0f08', 0.5)); Wt.decals.push(R('E', uyw(5.05 + i * 0.33), uyw(5.05 + i * 0.33 + 0.27), 0.25, 0.42, ['#e8e2d0', '#c0453a', '#4a8fd6', '#d9a441'][i], '#1a0f08', 0.5)); });
-N.decals.push(R('S', ux(0.8), ux(2.6), 0.42, 0.84, '#0a1426', '#c9a227', 2));
-FT(N, 'S', ux(1.7), 0.7, 'TEAM RULES', 8, '#ffd166'); FT(N, 'S', ux(1.7), 0.57, 'Rest well', 7, '#e8eeff', 600); FT(N, 'S', ux(1.7), 0.48, 'Wake ready', 7, '#e8eeff', 600);
-[[4.5, 5.7], [6.5, 7.7], [8.4, 9.4]].forEach((q, i) => { N.decals.push(R('S', ux(q[0]), ux(q[1]), 0.6, 0.88, '#3a2a12', '#c9a227', 1.5)); N.decals.push(R('S', ux(q[0] + 0.1), ux(q[1] - 0.1), 0.65, 0.83, ['#14264a', '#2a1a40', '#1a3a3a'][i])); });
-Bx(4.4, 8.8, 1.5, 3.2, 0.45, '#8a4a3a'); Bx(5.9, 8.8, 0.4, 3.2, 1.2, '#7a3a2a'); Bx(4.4, 8.8, 1.5, 0.3, 0.8, '#7a3a2a'); Bx(4.4, 11.7, 1.5, 0.3, 0.8, '#7a3a2a'); Bx(4.45, 9.15, 1.3, 1.1, 0.12, '#a85a46', 0.45); Bx(4.45, 10.3, 1.3, 1.1, 0.12, '#a85a46', 0.45); Bx(4.7, 9.0, 0.28, 0.3, 0.3, '#d9a441', 0.57);
-Bx(2.4, 9.8, 1.2, 1.6, 0.4, '#6a4326', 0, { decals: [R('T', 0.06, 0.94, 0.06, 0.94, '#7a5232', '#3b2412', 1)] });
-mug(2.9, 10.1, 0.4); Bx(2.8, 10.7, 0.3, 0.2, 0.05, '#2a2f3d', 0.4);
-const fl = (x, y) => { Cy(x, y, 0.2, 0.06, '#2a2f3d', 0); Cy(x, y, 0.04, 1.7, '#c9a227', 0.06); Cy(x, y, 0.26, 0.4, '#ffd166', 1.7, { top: '#fff0b0' }); glow(x, y, 1.9, 56, '#ffd166', 0.12); };
-fl(6.6, 8.2);
-plant(0.8, 13.0);
-Fl(7.6, 13.7, 9.8, 16.5, '#3a2418', '#c9a227', 1);
-Cy(8.5, 15.1, 0.55, 0.18, '#b0452f', 0); Cy(8.5, 15.1, 0.42, 0.06, '#e8d8b8', 0.14);
-Cy(9.3, 14.3, 0.17, 0.1, '#9fc3d6', 0, { top: '#5ca8d6' }); Cy(9.3, 15.9, 0.17, 0.1, '#c9a227', 0, { top: '#6a4a1a' });
-Cat(8.5, 15.1, { pose: 'sleep', zoff: 0.2, z0: 0.3 }); hitBox('cat', 'The cat', 7.9, 14.5, 0, 9.1, 15.7, 0.9, 6);
-return { kicker: 'SLEEPING QUARTERS', title: 'THE SLEEPING QUARTERS', sub: 'Five single bunks and a lounge. During a Wi-Fi outage everyone sleeps here with the lights low.' };
-}
 function sceneArchive(st) {
 setDims(8, 13);
 newScene(RW, RD);
@@ -897,13 +837,12 @@ const ROOMS = [
 { n: 'Training Room', x: 38.6, y: 0, w: 8, d: 13, door: 'S', built: 'trainer' },
 { n: 'Workshop', x: 50.8, y: 0, w: 8, d: 13, door: 'S', built: 'workshop' },
 { n: 'Data Archive', x: 63.0, y: 0, w: 8, d: 13, door: 'S', built: 'archive' },
-{ n: 'Sleeping Quarters', x: 75.2, y: 0, w: 10, d: 17, door: 'W', gy: 15, built: 'sleeping' },
-{ n: 'Kalshi Office', x: 88.4, y: 0, w: 8, d: 13, door: 'S', built: 'kalshiroom' },
-{ n: 'Jarvis Lab', x: 100.6, y: 0, w: 8, d: 13, door: 'S', built: 'jarvisroom' },
-{ n: 'Design Studio', x: 112.8, y: 0, w: 8, d: 13, door: 'S', built: 'designroom' },
-{ n: "Tinker's Workshop", x: 125.0, y: 0, w: 8, d: 13, door: 'S', built: 'hardwareroom' }
+{ n: 'Kalshi Office', x: 75.2, y: 0, w: 8, d: 13, door: 'S', built: 'kalshiroom' },
+{ n: 'Jarvis Lab', x: 87.4, y: 0, w: 8, d: 13, door: 'S', built: 'jarvisroom' },
+{ n: 'Design Studio', x: 99.6, y: 0, w: 8, d: 13, door: 'S', built: 'designroom' },
+{ n: "Tinker's Workshop", x: 111.8, y: 0, w: 8, d: 13, door: 'S', built: 'hardwareroom' }
 ];
-const BW = 133, BD = 17, WC = '#2f3a4e', TRIM = '#8a9ab5', LOWC2 = '#394559';
+const BW = 119.8, BD = 17, WC = '#2f3a4e', TRIM = '#8a9ab5', LOWC2 = '#394559';
 function shellRoom(r) {
 WH = 3.4; OX = r.x; OY = r.y;
 const W = r.w, D = r.d, gx = W / 2, gy = r.gy || D / 2;
@@ -958,13 +897,13 @@ else if (r.door === 'E') { const y1 = r.gy - 1.25, y0 = y1 - 3.8; const b = Bx(r
 else { const x0 = r.x + 0.8; const b = Bx(x0, r.y + r.d - 0.2, 3.6, 0.12, 0.55, bg, 1.05, { decals: [R('S', 0, 1, 0, 0.1, ed), R('S', 0, 1, 0.9, 1, ed)] }); FT(b, 'S', 0.5, 0.5, r.n, 15, tc, 700); }
 }
 function corridor() {
-OX = 0; OY = 0;
-Fl(10, 13, 75.2, 17, '#2b3342', '#5a6a85', 1.5);
-for (let x = 14; x < 74; x += 4) S.floor.push({ pts: pts([[x, 13, 0], [x + 0.08, 13, 0], [x + 0.08, 17, 0], [x, 17, 0]]), fill: '#3a4660', stroke: 'none', sw: 0, op: 0.9 });
-const lw = Bx(10, 17, 65.2, 0.15, 0.35, '#3a4458', 0, { decals: [R('S', 0, 1, 0, 0.12, '#8a9ab5'), R('S', 0, 1, 0.88, 1, '#8a9ab5')] });
-for (let x = 12.5; x < 75; x += 2.4) S.floor.push({ pts: pts([[x, 14.97, 0], [x + 1.1, 14.97, 0], [x + 1.1, 15.03, 0], [x, 15.03, 0]]), fill: '#5a6a85', stroke: 'none', sw: 0, op: 0.7 });
+OX = 0; OY = 0; const CE = BW;
+Fl(10, 13, CE, 17, '#2b3342', '#5a6a85', 1.5);
+for (let x = 14; x < CE - 1; x += 4) S.floor.push({ pts: pts([[x, 13, 0], [x + 0.08, 13, 0], [x + 0.08, 17, 0], [x, 17, 0]]), fill: '#3a4660', stroke: 'none', sw: 0, op: 0.9 });
+const lw = Bx(10, 17, CE - 10, 0.15, 0.35, '#3a4458', 0, { decals: [R('S', 0, 1, 0, 0.12, '#8a9ab5'), R('S', 0, 1, 0.88, 1, '#8a9ab5')] });
+for (let x = 12.5; x < CE; x += 2.4) S.floor.push({ pts: pts([[x, 14.97, 0], [x + 1.1, 14.97, 0], [x + 1.1, 15.03, 0], [x, 15.03, 0]]), fill: '#5a6a85', stroke: 'none', sw: 0, op: 0.7 });
 ROOMS.forEach((r) => { if (r.door === 'S') { const gx = r.x + r.w / 2; Fl(gx - 1.6, 13.05, gx + 1.6, 14.9, '#34405a', '#5a6a85', 0.8); } });
-for (let x = 14; x < 75; x += 8) { Bx(x, 17.02, 0.35, 0.11, 0.3, '#2a2f3d', 0.35); Bx(x + 0.05, 17.04, 0.25, 0.07, 0.14, '#dff0ff', 0.65); }
+for (let x = 14; x < CE; x += 8) { Bx(x, 17.02, 0.35, 0.11, 0.3, '#2a2f3d', 0.35); Bx(x + 0.05, 17.04, 0.25, 0.07, 0.14, '#dff0ff', 0.65); }
 }
 let OUTCTL = null;
 const REAL = { seen: false, ok: false, data: null, lastTime: 0, lastChange: 0, bad: 0, good: 0 };
@@ -993,7 +932,7 @@ if (bad) { R.bad++; R.good = 0; } else { R.good++; R.bad = 0; }
 if (R.bad >= 2 && !OUTCTL) OUTCTL = { t0: n + 60, t1: null, req: null };
 else if (R.good >= 2 && OUTCTL && OUTCTL.t1 === null && OUTCTL.req === null) OUTCTL.req = n + 60;
 }
-const RM = { conf: ROOMS[0], cap: ROOMS[1], sec: ROOMS[2], trn: ROOMS[3], wrk: ROOMS[4], arc: ROOMS[5], slp: ROOMS[6] };
+const RM = { conf: ROOMS[0], cap: ROOMS[1], sec: ROOMS[2], trn: ROOMS[3], wrk: ROOMS[4], arc: ROOMS[5] };
 const LN = { captain: 14.4, librarian: 14.9, security: 15.4, mechanic: 15.9, trainer: 16.2, cat: 16.55 };
 const AGK = ['captain', 'librarian', 'security', 'mechanic', 'trainer'];
 function entryPt(r) { return r.door === 'S' ? [r.x + r.w / 2, 13.5] : r.door === 'E' ? [r.x + r.w + 0.9, r.y + r.gy] : [r.x - 0.9, r.y + r.gy]; }
@@ -1082,11 +1021,10 @@ const g = segs[segs.length - 1], q = absPts(g.spot)[0]; return { x: q[0], y: q[1
 }
 function agentAt(k, tick) { const slot = Math.floor(tick / TL), u = tick - slot * TL, pl = planOf(slot); return Object.assign({ pl: pl, u: u }, evalSegs(pl.segs[k], u)); }
 const CATSPOTS = [
-sp(RM.slp, 8.5, 15.1, [[2.0, 15.0]], { sleep: true }), sp(RM.slp, 8.5, 15.1, [[2.0, 15.0]], { sleep: true }),
 RM.arc.built ? sp(RM.arc, 1.5, 10.0, [[2.0, 10.0], [4.0, 12.3]], { sleep: true }) : generic(RM.arc, 9.0),
 sp(RM.conf, 5.0, 14.0, [[9.4, 15]]), sp(RM.cap, 5.2, 9.6, [[4.0, 12.3]]), sp(RM.sec, 5.0, 8.4, [[4.0, 12.3]]), sp(RM.trn, 4.4, 8.6, [[4.0, 12.3]]),
 RM.wrk.built ? sp(RM.wrk, 4.4, 9.4, [[4.0, 12.3]]) : generic(RM.wrk, 9.0), generic(RM.arc, 7.0),
-sp(null, 20, 16.55, []), sp(null, 34, 16.55, []), sp(null, 48, 16.55, []), sp(null, 60, 16.55, [])
+sp(null, 20, 16.55, []), sp(null, 34, 16.55, []), sp(null, 48, 16.55, []), sp(null, 60, 16.55, []), sp(null, 76, 16.55, []), sp(null, 92, 16.55, []), sp(null, 108, 16.55, [])
 ];
 const TC = 150;
 function catSpot(slot) { return CATSPOTS[Math.floor(rnd01(slot, 31) * CATSPOTS.length)]; }
@@ -1098,12 +1036,9 @@ if (u < dep) { const q = absPts(prev)[0]; return { x: q[0], y: q[1], spot: prev,
 if (u < arr) { const d = (u - dep) * spd, q = along(path, d), q2 = along(path, d + 1.5); return { x: q[0], y: q[1], spot: null, moving: true, ddx: (q2[0] - q[0]) - (q2[1] - q[1]), ds: d, de: len - d }; }
 const q = absPts(cur)[0]; return { x: q[0], y: q[1], spot: cur, moving: false, ddx: 1 };
 }
+/* Sleeping Quarters removed (Kylar 2026-12-19): during a Wi-Fi outage each agent rests quietly at their own desk. */
 const BSTAND = {}, BLIE = {};
-(function () {
-const via = (y) => [[3.95, y], [3.95, 15], [1.0, 15]];
-const defs = { captain: [3.7, 1.2, 'W', 0.5], librarian: [3.7, 3.25, 'W', 2.55], security: [4.9, 3.75, 'N', 4.2], mechanic: [6.9, 3.75, 'N', 6.2], trainer: [8.9, 3.75, 'N', 8.2] };
-Object.keys(defs).forEach((k) => { const d = defs[k]; BSTAND[k] = sp(RM.slp, d[0], d[1], via(d[1])); BLIE[k] = sp(RM.slp, d[0], d[1], via(d[1]), { bunk: true, bed: d[2], b0: d[3] }); });
-})();
+AGK.forEach((k) => { BSTAND[k] = HOME[k]; BLIE[k] = HOME[k]; });
 function outBuild(c) {
 c.down = {}; c.downEnd = 0;
 AGK.forEach((k, i) => {
@@ -1139,17 +1074,6 @@ if (tick < c.quietUntil) return Object.assign({ pl: null, u: 0 }, evalSegs([{ t0
 }
 return agentAt(k, tick);
 }
-function lieFig(k, o) {
-const b = o.b0, west = o.bed === 'W', ax = RM.slp.x, ay = RM.slp.y, d = AG[k], SK = '#f0c8a0', BL2 = '#34508f';
-OX = 0; OY = 0;
-const Q = (u, v, du, dv, h, col, z) => west ? Bx(ax + u, ay + b + v, du, dv, h, col, z) : Bx(ax + b + v, ay + u, dv, du, h, col, z);
-Q(0.94, 0.28, 0.28, 0.84, 0.2, d.shirt, 0.46);
-Q(1.2, 0.3, 1.75, 0.8, 0.14, BL2, 0.58);
-Q(0.44, 0.47, 0.46, 0.46, 0.22, SK, 0.56);
-if (d.kind === 'captain') Q(0.72, 0.5, 0.18, 0.4, 0.05, '#efefef', 0.78);
-else { const hc = d.hair; Q(0.44, 0.47, 0.2, 0.46, 0.06, hc, 0.78); if (d.kind === 'librarian') Q(0.3, 0.52, 0.18, 0.36, 0.2, hc, 0.56); if (d.kind === 'engineer') Q(0.74, 0.5, 0.16, 0.4, 0.04, hc, 0.78); }
-Q(0.6, 0.55, 0.06, 0.1, 0.02, '#2a2018', 0.78); Q(0.6, 0.77, 0.06, 0.1, 0.02, '#2a2018', 0.78);
-}
 const MAST = [18, 20.6];
 function mast(tick, oc) {
 OX = 0; OY = 0; const x = MAST[0], y = MAST[1], down = oc && oc.t1 === null, slowOn = Math.floor(tick / 6) % 2 === 1;
@@ -1175,7 +1099,7 @@ if (oc.intro) lights = null; else AGK.forEach((k) => { lights[k] = oc.t1 === nul
 }
 LIGHT_OV = lights;
 const st = { health: 'green', on: slow ? (Math.floor(tick / 6) % 2 === 1) : !!(tick % 2), busy: false, gold: 14, pending: INIT_PENDING, log: INIT_LOG, meeting: true, stale: 'ok', gv: 0, mood: 'calm', alert: false };
-const FN = { kalshiroom: sceneKalshi, jarvisroom: sceneJarvis, designroom: sceneDesign, hardwareroom: sceneHardware, captain: sceneCaptain, conference: sceneConference, watch: sceneWatch, trainer: sceneTrainer, archive: sceneArchive, workshop: sceneWorkshop, sleeping: sceneSleeping };
+const FN = { kalshiroom: sceneKalshi, jarvisroom: sceneJarvis, designroom: sceneDesign, hardwareroom: sceneHardware, captain: sceneCaptain, conference: sceneConference, watch: sceneWatch, trainer: sceneTrainer, archive: sceneArchive, workshop: sceneWorkshop };
 SKIPPE = true;
 ROOMS.forEach((r) => { if (r.built) { OX = r.x; OY = r.y; WOP = 1; FN[r.built](st); } });
 SKIPPE = false; S.texts = S.texts.filter((t) => t.text !== '?');
@@ -1192,7 +1116,6 @@ const info = {};
 AGK.forEach((k) => { info[k] = agentNow(k, TK); });
 AGK.forEach((k) => {
 const ps = info[k], sp0 = ps.spot, o = Object.assign({}, AG[k]);
-if (sp0 && sp0.bunk) { lieFig(k, sp0); st2.push({ k: k, ps: ps, o: o, lie: true }); return; }
 if (sp0 && sp0.pose === 'sit') Object.assign(o, { seated: true, zoff: sp0.zoff, face: sp0.face, kadd: 0.3 });
 else if (ps.moving) { o.zoff = (tick % 2) ? 0.04 : 0; o.ph = tick % 2; o.face = faceOf(ps.fdx || 0, ps.fdy || 0); }
 else {
@@ -1205,8 +1128,7 @@ Pe(ps.x, ps.y, o);
 });
 {
 const lp = agentNow('librarian', TK - 7), lh = absPts(HOME.librarian)[0], chair = RM.arc.built ? [RM.arc.x + 5.2, RM.arc.y + 6.35] : [lh[0] + 0.9, lh[1] + 0.6], onC = RM.arc.built ? 0.5 : 0;
-if (lp.spot && lp.spot.bunk) Cat(RM.slp.x + 8.5, RM.slp.y + 15.1, { pose: 'sleep', zoff: 0.2, z0: 0.3, dir: 1 });
-else if (lp.moving) {
+if (lp.moving) {
 let cx = lp.x, cy = lp.y, cz = 0; const wi = Math.min(1, lp.ds / 3), wo = Math.min(1, lp.de / 3), w = Math.min(wi, wo);
 if (w < 1) { cx = chair[0] + (cx - chair[0]) * w; cy = chair[1] + (cy - chair[1]) * w; cz = onC * (1 - w); }
 Cat(cx, cy, { pose: 'walk', zoff: cz, ph: Math.floor(tick) % 2, dir: (lp.fdx || 0) - (lp.fdy || 0) >= 0 ? 1 : -1 });
@@ -1216,7 +1138,7 @@ else Cat(lp.x + 0.9, lp.y + 0.7, { pose: 'sit', zoff: 0 });
 const pl0 = planOf(Math.floor(TK / TL)), uu = TK - Math.floor(TK / TL) * TL;
 if (quiet) {
 const c2 = OUTCTL;
-st2.forEach((q) => { if (q.lie) { const sb = q.ps.spot, hx = sb.bed === 'W' ? RM.slp.x + 0.67 : RM.slp.x + sb.b0 + 0.7, hy = sb.bed === 'W' ? RM.slp.y + sb.b0 + 0.7 : RM.slp.y + 0.67; bubble(hx, hy, 'zz', 0.8, 40); } else if (c2 && c2.t1 !== null && !q.ps.moving && q.ps.spot === HOME[q.k] && (TK - c2.t1) < c2.pass[q.k]) bubble(q.ps.x, q.ps.y, 'mag', q.o.seated ? q.o.zoff : 0, 0); });
+st2.forEach((q) => { if (c2 && c2.t1 === null && !q.ps.moving && q.ps.spot === HOME[q.k]) { bubble(q.ps.x, q.ps.y, 'zz', q.o.seated ? q.o.zoff : 0, 0); } else if (c2 && c2.t1 !== null && !q.ps.moving && q.ps.spot === HOME[q.k] && (TK - c2.t1) < c2.pass[q.k]) bubble(q.ps.x, q.ps.y, 'mag', q.o.seated ? q.o.zoff : 0, 0); });
 } else if (pl0.talk && uu >= pl0.talk[0] && uu < pl0.talk[1]) {
 const who = pl0.who.map((k) => st2.filter((q) => q.k === k)[0]), n = who.length, ph = Math.floor(tick / 5) % n;
 who.forEach((q, i) => { const zz = q.o.seated ? q.o.zoff : 0, dy = 0; if (n <= 2 || i === ph || i === (ph + 1) % n) bubble(q.ps.x, q.ps.y, i === ph ? 'dots' : (Math.floor(tick / 10) % 2 ? 'q' : 'mag'), zz, dy); });
@@ -1228,14 +1150,14 @@ else { S.bg.push({ x: sx.toFixed(1), y: sy.toFixed(1), r: 70, fill: '#dfe8ff', o
 if (dim > 0) S.top.unshift({ pts: '0,0 2440,0 2440,1400 0,1400', fill: '#030816', stroke: 'none', sw: 0, op: (0.5 * dim).toFixed(3) });
 const r = finish();
 if (dim > 0) r.circles = r.circles.map((c) => Object.assign({}, c, { op: c.op * (1 - dim) }));
-r.kicker = 'CONTROL ROOM / STATION MAP'; r.title = 'STARSHIP LOVELADY: THE WHOLE STATION'; r.sub = !oc ? (REAL.ok ? 'Live from the Pi, updated ' + Math.max(0, Math.round((Date.now() - REAL.lastChange) / 1000)) + ' seconds ago. Tap a room to step inside.' : 'All seven rooms are finished. Tap a room to step inside.') : oc.t1 === null ? (oc.intro ? 'The crew is asleep. They wake up in a moment.' : 'Wi-Fi is down. The crew is resting with the lights low.') : (oc.intro ? 'Good morning. The crew is heading to their offices.' : 'Wi-Fi is back. The crew is walking to their offices to run checks.');
+r.kicker = 'CONTROL ROOM / STATION MAP'; r.title = 'STARSHIP LOVELADY: THE WHOLE STATION'; r.sub = !oc ? (REAL.ok ? 'Live from the Pi, updated ' + Math.max(0, Math.round((Date.now() - REAL.lastChange) / 1000)) + ' seconds ago. Tap a room to step inside.' : 'All seven rooms are finished. Tap a room to step inside.') : oc.t1 === null ? (oc.intro ? 'The crew is resting at their desks. They wake up in a moment.' : 'Wi-Fi is down. The crew is resting at their desks with the lights low.') : (oc.intro ? 'Good morning. The crew is heading to their offices.' : 'Wi-Fi is back. The crew is walking to their offices to run checks.');
 r.labels = r.texts;
 const hull = (pp) => { pp = pp.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); const lo = [], up = []; pp.forEach((p) => { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }); pp.slice().reverse().forEach((p) => { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }); return lo.slice(0, -1).concat(up.slice(0, -1)); };
 r.roomHitsData = ROOMS.map((q) => { const w3 = 3.4, pp = [P(q.x, q.y, 0), P(q.x + q.w, q.y, 0), P(q.x + q.w, q.y + q.d, 0), P(q.x, q.y + q.d, 0), P(q.x, q.y, w3), P(q.x + q.w, q.y, w3), P(q.x, q.y + q.d, w3)]; return { id: q.built, label: q.n, pts: hull(pp).map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') }; });
 return r;
 }
 
-const SCENES = [['captain', 'Captain', sceneCaptain], ['conference', 'Conference', sceneConference], ['watch', 'Security Office', sceneWatch], ['trainer', 'Training Room', sceneTrainer], ['archive', 'Data Archive', sceneArchive], ['sleeping', 'Sleeping Quarters', sceneSleeping], ['workshop', 'Workshop', sceneWorkshop], ['kalshiroom', 'Kalshi Office', sceneKalshi], ['jarvisroom', 'Jarvis Lab', sceneJarvis], ['designroom', 'Design Studio', sceneDesign], ['hardwareroom', "Tinker's Workshop", sceneHardware]];
+const SCENES = [['captain', 'Captain', sceneCaptain], ['conference', 'Conference', sceneConference], ['watch', 'Security Office', sceneWatch], ['trainer', 'Training Room', sceneTrainer], ['archive', 'Data Archive', sceneArchive], ['workshop', 'Workshop', sceneWorkshop], ['kalshiroom', 'Kalshi Office', sceneKalshi], ['jarvisroom', 'Jarvis Lab', sceneJarvis], ['designroom', 'Design Studio', sceneDesign], ['hardwareroom', "Tinker's Workshop", sceneHardware]];
 function buildScene(id, st) {
 COMP = false; TS = 1; PS = 1; OX = 0; OY = 0; WOP = 1; SW = 1280; SH = 900; SKIPPE = false;
 const f = SCENES.filter((q) => q[0] === id)[0] || SCENES[0];
@@ -1406,8 +1328,6 @@ o.title = 'Next meeting'; o.sub = 'Planned for 4:00 am'; o.rows = [row('Topic', 
 o.title = 'Monitor wall'; if (true) o.actions = [{ label: 'Open the device list (names, online, new)', bg: '#14204a', edge: '#5ce1ff', go: () => { if (window.__nav) window.__nav.pane('network'); } }]; o.sub = 'Live health checks'; o.rows = [row('Pi health', REAL.extra && REAL.extra.pi ? REAL.extra.pi.temp + ', memory ' + REAL.extra.pi.mem + ', disk ' + REAL.extra.pi.disk + ' (live)' : 'No live report yet (sample: 48 C, memory 41%, disk 32%)', '#2fbf71'), row('Wi-Fi and internet', 'OK', '#2fbf71'), row('Devices', '14 connected, 0 unknown', '#2fbf71'), row('Pi-hole', 'Answering. 214 blocked today', '#2fbf71'), row('Backups', 'Last backup yesterday', '#2fbf71'), row('Alerts', 'None today', '#2fbf71')];
 } else if (open === 'bookshelf') {
 o.title = 'Rule book and minutes'; o.sub = 'Search box at the top (later)'; o.rows = REAL.crew ? [row('Rule book', 'CLAUDE.md: ' + REAL.crew.rules + ' shared-memory rules, plus ' + REAL.crew.files.memory_files + ' memory files'), row('Latest entry', REAL.crew.log[0] ? REAL.crew.log[0].t + ': ' + REAL.crew.log[0].what : 'none'), row('Search', 'Later')] : [row('Rule book', 'Crew rules, then each role rules'), row('Latest minutes', 'Voice ports meeting, 11:40 am'), row('Search', 'Type to find anything')];
-} else if (open.indexOf('bunk:') === 0) {
-const a = agent(open.slice(5)); o.title = a.name + ' bunk'; o.sub = 'Rest log (sample)'; o.rows = [row('Last outage', 'Slept here 14 min during the Wi-Fi drop on Tuesday', '#ffd166'), row('Woke up', 'Walked back to the office and ran the department check', '#7be0a0'), row('Check result', 'All clear', '#2fbf71')]; o.backLabel = 'Back to the room'; o.back = close;
 } else if (open === 'gauges') {
 o.title = 'Pi health gauges'; o.sub = 'The Mechanic watches these'; const gs = st.gauge || 0; o.rows = [row('CPU heat', '48 C. Fine under 70 C', '#2fbf71'), row('Memory', '41% used', '#2fbf71'), row('Disk', gs === 0 ? '32% used' : gs === 1 ? '86% used. Getting full' : '96% used. Almost full', ['#2fbf71', '#ffd166', '#ff3b3b'][gs]), row('Uptime', '12 days since last restart', '#2fbf71')]; o.note = 'Yellow means something is off but not urgent. Only red blinks. The dials show sample numbers for now.';
 } else if (open === 'services') {
@@ -1426,13 +1346,12 @@ lr('Security Office', 'Monitor wall (health checks, and a button to open the dev
 lr('Training Room', 'Training board (wake word practice). Training notes. Trainer shelf.'),
 lr('Workshop', 'Pi health gauges. Weak spots board. Services rack. Blueprint table. Rolling toolbox. Mechanic shelf.'),
 lr('Data Archive', 'Bookshelf wall (rule book and minutes). Filing cabinets (a button opens Memory). Trash can (a button opens the Janitor). Librarian shelf.'),
-lr('Sleeping Quarters', "Each agent's bunk. The cat sleeps here sometimes."),
 lr('Everywhere', 'Tap any agent to see their role, light, what they are doing now and their history. Tap the cat any time. Inside a room, Show clickable outlines everything you can tap there.', '#5ce1ff')
 ];
-o.actions = [['captain', "Captain's Office"], ['conference', 'Conference Room'], ['watch', 'Security Office'], ['trainer', 'Training Room'], ['workshop', 'Workshop'], ['archive', 'Data Archive'], ['sleeping', 'Sleeping Quarters'], ['kalshiroom', 'Kalshi Office'], ['jarvisroom', 'Jarvis Lab'], ['designroom', 'Design Studio'], ['hardwareroom', "Tinker's Workshop"]].map((q) => ({ label: 'Go to ' + q[1], bg: '#14204a', edge: '#2a3a6b', go: () => { set({ open: null }); if (window.__nav) window.__nav.fly(q[0]); } }));
+o.actions = [['captain', "Captain's Office"], ['conference', 'Conference Room'], ['watch', 'Security Office'], ['trainer', 'Training Room'], ['workshop', 'Workshop'], ['archive', 'Data Archive'], ['kalshiroom', 'Kalshi Office'], ['jarvisroom', 'Jarvis Lab'], ['designroom', 'Design Studio'], ['hardwareroom', "Tinker's Workshop"]].map((q) => ({ label: 'Go to ' + q[1], bg: '#14204a', edge: '#2a3a6b', go: () => { set({ open: null }); if (window.__nav) window.__nav.fly(q[0]); } }));
 o.backLabel = 'Back to the cat'; o.back = () => set({ open: 'cat' }); o.note = 'Tip: a room that has a button inside a screen (Monitor wall, Filing cabinets) opens the matching Hub page.';
 } else if (open === 'cat') {
-o.title = 'The cat'; o.actions = [{ label: 'Legend: what can I tap?', bg: '#14204a', edge: '#5ce1ff', go: () => set({ open: 'legend' }) }]; o.sub = 'Orange, still unnamed'; o.rows = [row('Purr', 'Purrrr... (heart)', '#ff8a6a'), row('Right now', 'Napping in the bed in the Data Archive'), row('Favorite spots', 'The Archive bed and the bunk room bed'), row('Job', 'None. Just the cat.', '#7be0a0')];
+o.title = 'The cat'; o.actions = [{ label: 'Legend: what can I tap?', bg: '#14204a', edge: '#5ce1ff', go: () => set({ open: 'legend' }) }]; o.sub = 'Orange, still unnamed'; o.rows = [row('Purr', 'Purrrr... (heart)', '#ff8a6a'), row('Right now', 'Napping in the bed in the Data Archive'), row('Favorite spots', 'The Archive bed and the Conference Room'), row('Job', 'None. Just the cat.', '#7be0a0')];
 } else if (open === 'bin') {
 o.title = 'Trash folder'; if (true) o.actions = [{ label: 'Open the Janitor (review, restore, empty)', bg: '#14204a', edge: '#5ce1ff', go: () => { if (window.__nav) window.__nav.pane('janitor'); } }]; o.sub = 'Nothing is deleted for good without Kylar'; o.rows = REAL.crew ? [row('Dropped items', REAL.crew.dropped + ' in memory/_archive.md (nothing is deleted)'), row('Next empty', 'Never automatic')] : [row('Waiting', '312 MB in 41 files'), row('Next empty', 'After you approve it'), row('For Kylar', '3 files he is not sure about')];
 } else if (open === 'weak') {
@@ -1476,7 +1395,7 @@ hulls: () => { try { const b = window.__ship && window.__ship._last; return (b &
 (function () {
 'use strict';
 var D = document, W = innerWidth, H = innerHeight, DPR = Math.min(2, window.devicePixelRatio || 1);
-var SHIP = [1700, 980], SHIP_W = 3500, SHIP_H = 1800, KMIN = 0.018, KMAX = 9;
+var SHIP = [1540, 930], SHIP_W = 3100, SHIP_H = 1700, KMIN = 0.018, KMAX = 9;
 var cam = { k: 0.5, x: SHIP[0], y: SHIP[1] }, anim = null, supp = 0, down = false;
 function kfit() { return Math.min(W / SHIP_W, H / SHIP_H) * 0.96; }
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -1529,7 +1448,7 @@ function bound() {
   cam.k = clamp(cam.k, KMIN, KMAX);
   var f = kfit();
   if (cam.k < f) { var t = Math.min(1, (1 - cam.k / f) * 0.6); cam.x += (SHIP[0] - cam.x) * t; cam.y += (SHIP[1] - cam.y) * t; }
-  cam.x = clamp(cam.x, 0, 3300); cam.y = clamp(cam.y, 100, 1800);
+  cam.x = clamp(cam.x, 0, 3050); cam.y = clamp(cam.y, 100, 1700);
   { var yl = 341 + (cam.x - 366) * 0.484, dd = cam.y - yl, M = 520; if (dd > M) cam.y = yl + M; else if (dd < -M) cam.y = yl - M; }
 }
 function zoomAt(sx, sy, k1) {
