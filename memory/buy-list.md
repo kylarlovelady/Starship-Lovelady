@@ -81,6 +81,8 @@ Local store, same day: 4 x 3.5 mm male-to-male aux cable and 4 x USB-A to USB-C 
 Totals before tax and shipping: $219.60 + $95.15 = $314.75 VERIFIED prices; cables about $40 to $60 EST on top.
 Amazon compared 12-19: mic $79.90 with case (Jan 4 to 14), Pi 5 2GB board $119.99 "High price", official 27 W supply unavailable. Do not buy there.
 
+- 2026-12-19 15:20 Kylar's Seeed screen recording (In-stock filter ON): plain XVF3800 SKU 101991441 $54.90 is listed under In stock but shows NO warehouse flag; the case version SKU 114993701 ($59.90) shows a US warehouse flag; XIAO ESP32 versions 114993700 $60.90 and 114993702 $64.90 also US. Shipping times NOT CONFIRMED. Captain pick: case version 114993701, 4 x $59.90 = $239.60 (US warehouse should ship faster, about 70% confident), fallback the plain one at $219.60.
+
 ### ANSWER: will the 3 Zero 2 W hold up in Warren's and the twins' rooms?
 About 75% yes for voice-only (quiet rooms, XVF3800 plus Pebble, wake word and speech run on the hub). Evidence: upstream linux-voice-assistant README names the Zero 2 W as a recommended satellite and its minimum is 512 MB / 1 GHz; one user reportedly runs it on Zero 2 boards with PipeWire. Against: a July 2025 forum thread says avoid it (pre-LVA), the README flags a ReSpeaker Lite problem on the Zero 2 W, only one USB port (needs a hub for mic plus speaker unless the Pebble uses the array jack), 2.4 GHz Wi-Fi only. The other 25%: dropouts or stutter. Exact upgrade if one fails: Pi 5 2GB $77.50 (VERIFIED, CanaKit) plus 27W supply $17.25 = $94.75 per room, SD card owned. Rule: test ONE Zero first with the Pebble in the array's jack; if it stutters in the first week, swap that room only.
 

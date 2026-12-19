@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 15:20 Seeed stock view from Kylar's recording
+- Where: buy-list.md. Case version SKU 114993701 has US warehouse flag. Status: pushed.
+
 ## 2026-12-19 15:15 Standing rule: browse Seeed Studio
 - Where: CLAUDE.md, crew/README.md, crew/hardware.md, new memory/ideas.md. Status: pushed.
 
