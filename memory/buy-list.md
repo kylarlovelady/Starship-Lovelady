@@ -1,5 +1,8 @@
 # Buy list (all projects). THIS FILE IS THE BUY-LIST WALL IN TINKER'S OFFICE (one place; Tinker keeps it current, Kylar can add or strike anything)
 
+## RUN NOTE (Tinker, 2026-12-19 4:23 pm Central): LIVE RE-CHECK BLOCKED, NOTHING CHANGED
+Every page read this run (Seeed XVF3800, SparkFun Pi 5 2GB, SparkFun 27W supply, SparkFun OTG adapter, CanaKit Pi 5 2GB) was refused by the fetch tool (permission request unanswered, no page returned). A web search returned only wiki and article links with no price, stock or Zero 2 W/AEC facts. So NO price in this file was re-verified today after the earlier reads: the v5 and FINAL ORDER SHEET numbers below stand as last read (mic $54.90 VERIFIED on Seeed 2026-12-19 earlier; SparkFun Pi $70.00 and supply $17.25 as the Captain read them, NOT re-read by Tinker). Still NOT CONFIRMED: stock and shipping time for the Seeed mic, SparkFun stock/price at checkout, Saturday local pickup, echo cancel over the array's 3.5 mm jack. Confirm the cart total at checkout. Nothing was bought.
+
 ## SATURDAY DEC 20, 2026 BUY LIST v3 (Captain, 2026-12-19 13:10: decisions made, not options)
 Format rule (Kylar): ALREADY HAVE first; then DECISION per room with a confidence number, what fails the other X percent, and the exact upgrade; then prices marked VERIFIED (read on a live page, with date) or EST. Kylar never has to verify anything.
 

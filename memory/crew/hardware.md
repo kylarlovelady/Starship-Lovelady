@@ -17,6 +17,7 @@ Reports to: the Captain (Claude). Created 2026-12-19. Kylar may rename.
 ### Done
 - 2026-12-19: Saturday Dec 20 buy list written in memory/buy-list.md; memory/crew/hardware-inventory.md started.
 ### Looked into
+- 2026-12-19 4:23 pm run: all live page reads (Seeed, SparkFun x3, CanaKit) refused by the fetch tool, so no price re-verified; buy-list.md carries a RUN NOTE and keeps the last verified numbers. Next run: retry Seeed mic stock and shipping, SparkFun Pi 5 2GB and 27W supply, OTG adapter.
 - 2026-12-19 later run: Touch Display 2 7in SparkFun $84.95 / CanaKit $87.95 / Adafruit $154.20 (live); Seeed shipping and Micro Center pickup still unreadable; Zero 2 W answer written in buy-list.md (75%, Pi 5 2GB swap $94.75 per room).
 - 2026-12-19 evening: live CanaKit Pi 5 2GB $77.50 in stock; SparkFun 27W $17.25 (stored 10-27); official Pi A2 SD at SparkFun out of stock; Micro Center and Seeed pages blocked; LVA fork has XVF3800 USB support; HA forum says avoid Zero 2 W (pre-LVA). Buy list v4 written.
 - 2026-12-19: Seeed XVF3800 page (only a 10+ price of $58.99 visible), Seeed wiki and CNX (3.5 mm jack and USB Audio Class 2.0 yes; XIAO version ships on I2S firmware so buy the plain USB model; AEC over the jack not stated), linux-voice-assistant README (Respeaker Lite has a Zero 2W problem; suggests Pi 3+), CanaKit Pi 5 4GB $110 in stock, Adafruit $130 out of stock, Pebble V2 $38.99.

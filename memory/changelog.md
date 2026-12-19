@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Tinker run: live re-check blocked
+- Where: buy-list.md (RUN NOTE at top), crew/hardware.md. Seeed, SparkFun and CanaKit page reads were all refused, so no price was re-verified; last verified numbers kept ($197.05 or $314.75 sheet as written there). Nothing bought. Status: pushed. Next: retry reads, confirm mic stock and shipping.
+
 ## 2026-12-19 Ledger run 5: judge script 216
 - Where: tasks/queue/216-ledger-judge3.sh, memory/crew/kalshi.md. No new results since queue 214, so nothing to judge. 216 (read-only, bash -n ok) prints the ladder wallets and the four new crowd wallets, which earlier output did not show (NOT CONFIRMED that the Pi started them). Live trading off, no code changed. Status: queued; judged next run.
 
