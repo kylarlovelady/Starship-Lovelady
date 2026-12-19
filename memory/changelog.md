@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 14:50 Pebble photo 2 filed
+- Where: hardware-inventory.md. Round jack-like hole seen on R speaker; model NOT CONFIRMED. Status: pushed.
+
 ## 2026-12-19 14:45 Pebble photo filed
 - Where: hardware-inventory.md. Gain switch A/H seen, model still NOT CONFIRMED. Status: pushed.
 
