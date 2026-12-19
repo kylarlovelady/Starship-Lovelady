@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 14:25 Kalshi key on hold
+- Where: crew/waiting.md, todo.md. Kylar waits on the new key until a semi-proven method exists. Status: pushed.
+
 ## 2026-12-19 Muse run 2: tests, viewport fix, glitch beacon
 - Where: index.html, voice/phone_voice.py (new POST /beacon, py_compile ok), tasks/status_report.sh (writes memory/inbox/starship-beacon.md), memory/crew/designer.md (glitch list, test log, beacon notes). Fixed: iPhone had no viewport tag (page was laid out 980 px wide and shrunk), Captain's paper tray was covered by the Captain's click area, clock now long-pressable. Click and swipe tests passed on phone and desktop at fit and room zoom. Status: pushed; the beacon works only after the Pi pulls and the phone-voice service restarts. Next: mid and max zoom tests, pan-then-tap for off-screen hits, fill the four sparse rooms, theme previews.
 

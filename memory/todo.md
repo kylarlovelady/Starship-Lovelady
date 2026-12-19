@@ -3,7 +3,7 @@ Rule: open items only here. Finished items move to ## Done with the date. Droppe
 
 ## Kylar (only you can do these)
 - Buy the master bedroom + living room/kitchen hardware on Sat 12-20 from Tinker's list (memory/buy-list.md top section).
-- Say "start Kalshi key" to get the new Kalshi API key (old one expired Nov 9).
+- Kalshi API key: ON HOLD by Kylar (12-19) until Ledger shows a semi-proven method; then he says "start Kalshi key".
 - Pick a Starship theme when Muse posts the previews (warm glass / Apple-crystal fog / dark gold).
 - Send: thermostat model, Hailo and Pi model, Pironman model, hardware list, Warren's monthly school calendar photo, creator links (Ryo, Snoopy and Money Mikes, Bear Kitty), TikTok/GitHub links in batches of about 5.
 - SAFETY: F-250 pitman arm loose on the spline: torque to spec before driving; inspect front left noise (truck-project.md).
