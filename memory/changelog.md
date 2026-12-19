@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 14:55 Pebble model resolved from Amazon order
+- Where: hardware-inventory.md, buy-list.md. Pebble V3 VERIFIED; other owned items listed. Status: pushed.
+
 ## 2026-12-19 14:50 Pebble photo 2 filed
 - Where: hardware-inventory.md. Round jack-like hole seen on R speaker; model NOT CONFIRMED. Status: pushed.
 
