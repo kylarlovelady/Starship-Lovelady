@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Ledger run 1: judge queue script
+- Where: tasks/queue/211-ledger-judge.sh, memory/crew/kalshi.md. Prints live ladder wallets, practice leaderboard and recorder size to queue-results. Status: queued, no code changed, live trading stays off; next run judges the result, then builds the crowd wallets.
+
 
 ## 2026-12-19 05:00 Hardware answers filed (voice)
 - Where: pi-home-assistant.md (master bedroom, speaker side, Sharee 4:00 alarm, ReSpeaker plan, enclosure idea), buy-list.md (ReSpeaker + hub). Status: filed; nothing bought; next is the room alarm build.

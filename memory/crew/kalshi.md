@@ -14,12 +14,15 @@ Own the PRACTICE agent. Drive Kylar's list: (1) read memory/kalshi-ai.md, kalshi
 
 ## Board
 ### Done
+- 2026-12-19 (run 1): queued tasks/queue/211-ledger-judge.sh (live ladder wallet results since the 04:52 window change, practice leaderboard top 25, book1s.jsonl size). Result lands in memory/inbox/queue-results.md; I judge it next run.
 ### Looked into
+- 2026-12-19: ladder backtest on 768 rounds lost for all 5 variants (-27% to -39% ROI), live ladder showed 0 rounds at the 02:10 check (before restart). pi-status 04:07 scoreboard: v_mom3_100 +1125 over 325 rounds with 22% wins; that is a few big winners, so noise until it repeats on unseen rounds.
 ### Proposed
 ### Waiting on Kylar
 ### Voted down / dropped (with reason)
 
 ## Memory shelf (facts this agent keeps, one per line, dated)
+- 2026-12-19: collector /ladder is on port 8097 (localhost on the Pi). Crowd wallets (v_prev, v_prev45, v_mom15, v_consensus) are still not in sim.py; build them next run, after judging queue 211.
 
 ## After the trial
 Run once a week unless Kylar says otherwise.
