@@ -1,35 +1,36 @@
 # Buy list (all projects)
 
-## SATURDAY DEC 20, 2026 BUY LIST (Tinker, prepared 2026-12-19; nothing bought)
-Goal: build and test ONE master-bedroom satellite, plus a mic and Pi for the living room. Prices below were read from live pages on 2026-12-19 unless marked EST. The fetch tool returns stored copies, so confirm price and stock at checkout.
+## SATURDAY DEC 20, 2026 BUY LIST v2 (Captain + Tinker, rebuilt 2026-12-19 12:55 after Kylar caught two mistakes; nothing bought)
+Rule: list what he HAS first, price only what is missing, mark each price VERIFIED (read on a live page today) or EST.
 
-### A. Master bedroom satellite (test unit)
-| # | Item (exact name) | Price | Link | Why |
-|---|---|---|---|---|
-| 1 | reSpeaker XMOS XVF3800 with Case, 4-Mic Array (Seeed SKU 114993701; take the plain USB model, NOT the "with XIAO ESP32S3" one) | Seeed page shows only "10+: $58.99"; single price NOT confirmed. Plain USB board was $49.99 and case version $53.90 in July 2025 (CNX). Budget $59 | https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-4-Mic-Array-With-Case-p-6490.html | Echo-cancelled far-field mic so "stop" works over a ringing alarm |
-| 2 | Small powered USB hub, 4 ports, with its own 5 V wall adapter (any reputable brand) | EST $15, NOT verified, no specific product checked | n/a | The Zero 2 W has one data USB port; hub powers the mic and speaker |
-| 3 | Micro-USB OTG adapter or cable (micro-USB male to USB-A female) | EST $6, NOT verified | n/a | Zero's data port to the hub |
-| 4 | Short USB-A to USB-C cable (XVF3800 has a USB-C port) | EST $6, NOT verified | n/a | Hub to the mic array |
-| 5 | Speaker: use Kylar's own Pebble (nothing to buy). Spare if needed: Creative Pebble V2 USB-C, 3.5 mm AUX-in | $38.99 (Newegg, add-to-cart shown, stock not stated) | https://www.newegg.com/creative-pebble-v2-wired-2-0/p/N82E16836116214 | Only if Kylar's Pebble lacks a 3.5 mm cable. Check the model name on his speaker first |
-Subtotal A: about $86 (if Seeed single price is $59).
+### ALREADY HAVE (do not buy)
+- Living room hub: Pi 5 8 GB "LoveladyMainAiHub" in Pironman 5 case, Hailo-8, USB SSD, running Home Assistant, Jarvis, Pi-hole, wyoming satellite (hub-satellite service) with an MXL AC-44 boundary mic.
+- Kitchen screen: GeekPi 10.1 in touch screen with its OWN Pi 5 4 GB (LoveladyMainAiHubSCREEN), SD card, 27 W supply, cables in the cart/bought 11-08.
+- Bedroom satellites: 3 x Pi Zero 2 W in clear cases (ordered Oct 16, not set up), 3 x Pebble USB speakers, 3 tiny USB dongle mics (poor, shelved).
+- Also: desktop PC (RTX 2060), Bambu printer, Steam Deck LCD, Galaxy Note 20 Ultra, Hue lights.
 
-### B. Living room mic (CORRECTED 2026-12-19 by Captain after Kylar pointed out the living room Pi already exists)
-Kylar already owns and runs the living room hub: Pi 5 8 GB "LoveladyMainAiHub" in the Pironman 5 case with Hailo-8, USB SSD, official-class power, plus a separate Pi 5 4GB kit for the kitchen screen. NOTHING to buy for the Pi. Only the mic changes.
-| # | Item | Price | Why |
-|---|---|---|---|
-| 6 | Second reSpeaker XVF3800 (same as #1), plugs straight into the hub Pi's USB, replacing the MXL AC-44 boundary mic | budget $59 | Fixes the weak living-room mic (poor fit, no echo cancel) |
-Subtotal B: about $59. (The earlier Pi 5, 27 W supply and SD card lines were struck: already owned.)
+### Master bedroom (one test unit; same build later for Warren and twins)
+| Item | Price | Status |
+|---|---|---|
+| reSpeaker XMOS XVF3800 USB 4-Mic Array, PLAIN USB (Seeed SKU 101991441, no XIAO ESP32S3, no case) | $61.99 single, "In stock" on Seeed page (10+ price $55.99) | VERIFIED today. Case version (SKU 114993701) is $58.99-$59.90 at OpenELAB/Mouser but ships from China or 28-day lead: skip |
+| Micro-USB to USB-A OTG adapter (StarTech UUSBOTG or Pi Hut/Raspberry Pi OTG) | $4.29 to $8.16 | VERIFIED range (Walmart listings) |
+| Powered USB hub, 4 port, own wall adapter | about $15 | EST, no product checked yet |
+| USB-A to USB-C cable (hub to the mic array) | about $6 | EST |
+| Speaker | own Pebble | nothing to buy |
+Subtotal about $91 (two EST lines).
 
-TOTAL if both bought: about $145. Cheaper plan: buy A first (about $86), test, then B.
+### Living room (hub Pi already there: ONLY the mic)
+| reSpeaker XVF3800 plain USB, plugs into the hub Pi 5, replaces the MXL boundary mic | $61.99 | VERIFIED today |
+Subtotal about $62.
 
-### What I could NOT verify
-- Seeed single-unit price and live stock (page shows only a 10+ price and a shipping note: dispatch 1-2 business days after the product arrives; US warehouse ships to USA only). Seeed ships from the US warehouse only if stocked; a Saturday pickup is not possible, order online.
-- Whether the echo cancellation covers sound played through the XVF3800's own 3.5 mm jack. Seeed's wiki lists AEC and the jack but does not say the jack is the AEC reference. Test this first with the Pebble plugged into the array.
-- Pi Zero 2 W with the XVF3800: no page I could read names the combination. The Seeed wiki says it works as a USB Audio Class 2.0 device on Raspberry Pi OS (that page is for the XIAO version, which ships on I2S firmware and needs a USB firmware flash, so buy the plain USB model). The linux-voice-assistant README says its Respeaker Lite "currently has a problem with the Zero 2W" and recommends at least a Pi 3; a forum user says not to use a Zero 2 W for Wyoming. So the Zero may not keep up: keep the Pi 5 as the fallback.
-- No powered-hub, cable, PSU or microSD product was checked live; those are estimates.
-- Kylar's Pebble model (the listed Pebble V2 is USB-C powered with 3.5 mm AUX-in; the original may differ).
+TOTAL about $153. Cheaper plan: buy ONE mic + hub + cables (about $91), test in the bedroom, then the second mic.
 
-Bought items stay here under "Bought" with the date. Nothing is deleted.
+### What research found (2026-12-19)
+- Seeed lists the plain USB board at $61.99 single, "In stock"; shipping/dispatch dates NOT confirmed, so Saturday pickup is unlikely (online order).
+- Home Assistant Voice Preview Edition ($59 MSRP) is mostly sold out; only a Newegg China seller at $137.68. Not recommended.
+- Wyoming-satellite (the current satellite software) is now marked DEPRECATED; its replacement is linux-voice-assistant (OHF-Voice, ESPHome protocol, aimed at Pi Zero 2 W class hardware). Echo must plan the move.
+- Community reports: Pi Zero 2 W works but has only 2.4 GHz Wi-Fi (noisy homes drop it) and a ReSpeaker Lite lost USB on a Zero. Kylar's Wi-Fi is "very strong", so test one Zero first. Best results reported: XVF3800 over USB on a wired Pi; fallback if the Zero struggles = Pi 5 or a cheap ESP32-S3 satellite.
+- Still unconfirmed: echo cancelling when the Pebble plugs into the XVF3800 jack; hub model; Pebble model.
 
 ## To buy
 | Project | Item | Why | Added |

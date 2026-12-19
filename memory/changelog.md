@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 13:00 Buy list v2 (rebuilt from notes + live prices)
+- Where: buy-list.md. Added an Already-have section, verified ReSpeaker $61.99 (Seeed, in stock), total about $153. Noted wyoming-satellite is deprecated (linux-voice-assistant replaces it) and Zero 2 W Wi-Fi risk. Status: pushed. Tinker to double-check hub/cable picks on its next run.
+
 ## 2026-12-19 12:50 Buy list corrected (Kylar caught it)
 - Where: buy-list.md section B, crew/hardware.md rule. Tinker had listed a Pi 5, power supply and SD card for the living room that Kylar already owns. Struck; only a second ReSpeaker remains. Total about $145. New rule for Tinker: check inventory first. Status: pushed.
 
