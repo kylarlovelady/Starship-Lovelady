@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 15:45 Camera hold
+- Where: projects.md (hardware row), ideas.md. Kylar: hold cameras until more research; he will voice call from the truck. Status: pushed.
+
 ## 2026-12-19 16:35 Wide camera idea filed
 - Where: ideas.md (living-room fisheye + Frigate). Status: pushed. Tinker to pick the exact Pi 5 camera.
 
