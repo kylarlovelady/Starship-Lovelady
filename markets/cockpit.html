@@ -69,7 +69,7 @@ canvas#cvc{display:block;width:100%;height:46px;margin-top:4px}
 @media(max-height:760px) and (max-width:899px){canvas#cv{height:clamp(120px,22vh,300px)}.strip .cd{font-size:20px}}
 </style></head><body>
 <div class="app">
-<div class="top"><h1>Kalshi Cockpit</h1><button class="pill" id="mode" type="button">PRACTICE</button><div class="sw" id="sw" role="switch" aria-checked="false" tabindex="0">Live<i></i></div><button class="pill" id="gear" type="button">&#9881;</button></div>
+<div class="top"><h1>Kalshi Cockpit</h1><button class="pill" id="mode" type="button">PRACTICE</button><button class="pill" id="gear" type="button">&#9881;</button></div>
 <div class="strip" id="strip">
  <div><small>Time left</small><b class="cd" id="cd">-</b></div>
  <div><small>BTC</small><b id="px">-</b></div>
@@ -92,7 +92,6 @@ canvas#cvc{display:block;width:100%;height:46px;margin-top:4px}
 </div>
 
 <div class="sheet" id="sheet"><div><h3>Signals</h3><div class="mut small">Tick what you want on screen.</div><div id="plist"></div>
- <label><span style="flex:1">Live turns itself off after</span><select id="auto"><option value="0">never</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select></label>
  <button class="s" id="sheetx" type="button" style="width:100%;margin-top:12px">Done</button></div></div>
 <div class="sheet" id="tpsheet"><div><h3>Take profit</h3><div class="mut small" id="tpinfo"></div>
  <div class="tpb" id="tpb"></div>
@@ -112,8 +111,8 @@ var DEMO=location.hash==='#demo';
 var TILES=[['edge','Edge'],['mom','30 s move'],['flow','Flow 60 s'],['book','Book imbalance'],['liq','Liquidations 5m'],['vwap','vs VWAP'],['ema','EMA 9/21 (1m)'],['rsi','RSI 14 (1m)'],['bb','Bollinger %B'],['rvol','Volume spike']];
 var DET=[['chart','Chart with heat'],['flow','Flow detail'],['book','Order book detail'],['perp','Futures detail'],['ven','Exchanges']];
 var DEF={edge:1,mom:1,flow:1,book:1,liq:1,vwap:1,ema:1,rsi:1,bb:0,rvol:0,chart:1,flow_d:0};
-var cfg={show:{},auto:30,amt:25,mode:'practice'};
-try{var c=JSON.parse(localStorage.getItem('cockpit.cfg2')||'{}');['show','auto','amt'].forEach(function(k){if(c[k]!=null)cfg[k]=c[k]})}catch(e){}
+var cfg={show:{},auto:0,amt:25,mode:'practice'};
+try{var c=JSON.parse(localStorage.getItem('cockpit.cfg2')||'{}');['show','amt'].forEach(function(k){if(c[k]!=null)cfg[k]=c[k]})}catch(e){}
 function save(){try{localStorage.setItem('cockpit.cfg2',JSON.stringify({show:cfg.show,auto:cfg.auto,amt:cfg.amt}))}catch(e){}}
 function on(id){return cfg.show[id]!=null?cfg.show[id]:(DEF[id]!=null?!!DEF[id]:id.indexOf('d_')!==0)}
 function applyPanels(){['flow','book','perp','ven'].forEach(function(id){$('p_'+id).hidden=!on('d_'+id)});$('p_chart').hidden=!on('chart');drawTiles()}
@@ -156,13 +155,12 @@ function demoTick(){var t=nowS(),p=S.lastPx||97000;p+=(Math.random()-.5)*14+Math
   if(!S.cand.length){var q=p;for(var m=300;m>0;m--){var o=q;q+=(Math.random()-.5)*40;S.cand.push({t:t-m*60,o:o,c:q,h:Math.max(o,q)+8,l:Math.min(o,q)-8,v:3e6+Math.random()*4e6})}}
   var end=Math.ceil((t+1)/900)*900;if(!S.tgt||t%900<2)S.tgt=Math.round(p);S.k={ticker:'DEMO',yes_bid:52,yes_ask:54,strike:S.tgt,close_ep:end};S.kt=Date.now()}
 function pollKalshi(){fetch('market.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){S.k=j.kalshi;S.kt=Date.now();S.kalErr=0}).catch(function(){S.kalErr++})}
-function setLive(v){if(v===live)return;live=v;$('sw').classList.toggle('on',v);$('sw').setAttribute('aria-checked',String(v));
+function setLive(v){if(v===live)return;live=v;
   if(v){liveSince=Date.now();status={};if(DEMO)chip('Demo',['wait','fake data']);else startFeeds();
     timers.push(setInterval(tick,1000));if(!DEMO){timers.push(setInterval(pollKalshi,1200));pollKalshi()}timers.push(setInterval(betState,3000));
     try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){wake=l}).catch(function(){})}catch(e){}}
-  else{Object.keys(socks).forEach(function(k){try{socks[k].close()}catch(e){}});socks={};timers.forEach(clearInterval);timers=[];try{if(wake)wake.release()}catch(e){}wake=null;chip('Feeds',['wait','off, saving battery'])}}
-$('sw').onclick=function(){setLive(!live)};$('sw').onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();setLive(!live)}};
-document.addEventListener('visibilitychange',function(){if(document.hidden&&live&&!DEMO)setLive(false)});
+  else{Object.keys(socks).forEach(function(k){try{socks[k].close()}catch(e){}});socks={};timers.forEach(clearInterval);timers=[];try{if(wake)wake.release()}catch(e){}wake=null;}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&live){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){wake=l}).catch(function(){})}catch(e){}Object.keys(socks).forEach(function(k){var w=socks[k];if(w&&w.readyState>1){try{w.close()}catch(e){}}})}});
 
 // ---------- math ----------
 function px(t){var b=S.sec[t];return b&&b.px!=null?b.px:null}
@@ -223,7 +221,7 @@ function line(g,pts,col,w,dash){g.beginPath();var st=0;pts.forEach(function(q){i
 function drawChart(end,tg,a,vw){var c=$('cv'),r=c.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
   var g=c.getContext('2d'),t0=end-900,t=nowS(),ys=[],i,v,px_=W*.12,pl=W-70*dpr-px_;g.clearRect(0,0,W,H);var fs=11*dpr;
   for(i=t0;i<=Math.min(t,end);i++){v=px(i);if(v!=null)ys.push(v)}if(tg!=null)ys.push(tg);
-  if(!ys.length){g.fillStyle='#8593b4';g.font=(14*dpr)+'px system-ui';g.fillText('Turn Live on to start the feed',12*dpr,30*dpr);return}
+  if(!ys.length){g.fillStyle='#8593b4';g.font=(14*dpr)+'px system-ui';g.fillText('Connecting...',12*dpr,30*dpr);return}
   var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=Math.max((hi-lo)*.15,10);lo-=pad;hi+=pad;
   var X=function(s){return 4*dpr+(s-t0)/900*pl},Y=function(q){return H-6*dpr-(q-lo)/(hi-lo)*(H-12*dpr)};
   var mx=1;S.heat.forEach(function(h){if(h[0]>=t0)for(var q in h[1])if(h[1][q]>mx)mx=h[1][q]});
@@ -267,10 +265,10 @@ $('armgo').onclick=function(){fetch(SW+'bet',{method:'POST',headers:{'content-ty
 // ---------- picker ----------
 function plist(){var h='<div class="mut small" style="margin:8px 0 2px">Signal tiles</div>'+TILES.map(function(p){return '<label><input type="checkbox" data-p="'+p[0]+'"'+(on(p[0])?' checked':'')+'><span>'+p[1]+'</span></label>'}).join('')+'<div class="mut small" style="margin:12px 0 2px">Panels</div>'+
   [['chart','Chart with heat'],['d_flow','Flow detail'],['d_book','Order book detail'],['d_perp','Futures detail'],['d_ven','Exchanges and feed status']].map(function(p){return '<label><input type="checkbox" data-p="'+p[0]+'"'+(on(p[0])?' checked':'')+'><span>'+p[1]+'</span></label>'}).join('');
-  $('plist').innerHTML=h;Array.prototype.forEach.call($('plist').querySelectorAll('input'),function(i){i.onchange=function(){cfg.show[i.getAttribute('data-p')]=i.checked;save();applyPanels()}});$('auto').value=String(cfg.auto)}
+  $('plist').innerHTML=h;Array.prototype.forEach.call($('plist').querySelectorAll('input'),function(i){i.onchange=function(){cfg.show[i.getAttribute('data-p')]=i.checked;save();applyPanels()}});}
 $('gear').onclick=function(){plist();$('sheet').classList.add('show')};$('sheetx').onclick=function(){$('sheet').classList.remove('show')};$('sheet').onclick=function(e){if(e.target===$('sheet'))$('sheet').classList.remove('show')};
-$('auto').onchange=function(){cfg.auto=+$('auto').value;save()};
-function init(){amts();applyPanels();betState();chip('Feeds',['wait','off, saving battery']);if(DEMO)setLive(true)}
+
+function init(){amts();applyPanels();betState();setLive(true)}
 init();
 })();
 </script></body></html>
