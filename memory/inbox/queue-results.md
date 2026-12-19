@@ -1,27 +1,4 @@
-%  range%  vol/h  s250 pnl   news(n/bad/shock)
-2026-10-06  wild        -2.50    3.50   2.77        +0   0/0/0
-2026-10-07  wild        -1.77    2.48   2.64        +0   1/0/0
-2026-10-08  wild        -0.54    3.42   3.47        +0   2/0/0
-2026-10-09  wild        +0.53    1.55   2.30        +0   1/0/0
-2026-10-10  wild        +0.40    0.63   0.99        +0   0/0/0
-2026-10-11  wild        +1.32    1.44   1.83        +0   0/0/0
-2026-10-12  wild        -0.80    3.84   3.00        +0   0/0/0
-2026-10-13  wild        +0.44    1.43   2.65        +0   2/0/0
-2026-10-14  wild        -2.56    4.45   4.13        +0   1/0/0
-2026-10-15  wild        +0.61    3.35   3.56        +0   1/0/0
-2026-10-16  wild        -0.96    2.53   2.90        +0   1/1/1
-2026-10-17  wild        +0.31    1.47   1.65        +0   0/0/0
-2026-10-18  wild        +1.23    2.60   2.31        +0   0/0/0
-2026-10-19  wild        -0.71    2.32   2.81        +0   0/0/0
-2026-10-20  wild        +0.91    2.46   2.98        +0   1/0/0
-2026-10-21  wild        +0.11    2.76   2.99        +0   1/0/0
-2026-10-22  wild        -1.64    2.43   2.75        +0   0/0/0
-2026-10-23  wild        -0.91    1.84   2.65        +0   1/0/0
-2026-10-24  wild        +0.05    2.17   2.21        +0   0/0/0
-
----- data file field names (keys only) ----
-== trades.jsonl
-  keys: ['a', 'ask', 'bal', 'bid', 'c', 'd', 'g', 'live', 'px', 'q', 's', 'side', 't', 'ticker', 'v', 'why']
+ ['a', 'ask', 'bal', 'bid', 'c', 'd', 'g', 'live', 'px', 'q', 's', 'side', 't', 'ticker', 'v', 'why']
 == sim_windows.jsonl
   keys: ['hold_pnl', 'hour', 'outcome', 'pnl', 'src', 'staked', 'strat', 't', 'trades']
 == calls.jsonl
@@ -741,5 +718,20 @@ Dec 19 01:37:21 LoveladyMainAiHub python3[2095]: collector updated, restarting
 Dec 19 01:37:21 LoveladyMainAiHub python3[2095]: market agent started (paper mode)
 Dec 19 02:09:20 LoveladyMainAiHub python3[2095]: collector updated, restarting
 Dec 19 02:09:20 LoveladyMainAiHub python3[2095]: market agent started (paper mode)
+(exit 0)
+```
+
+## 2026-12-19 02:16:02 tasks/queue/208-ladder-debug.sh
+```
+ticks-20261102.jsonl.gz
+ticks-20261103.jsonl.gz
+ticks-20261104.jsonl.gz
+48
+-rw-rw-r-- 1 kylarlovelady kylarlovelady 802169 Dec 18 04:10 history/rounds.jsonl
+files 1
+ticks-20261219.jsonl rows 6874 with yes_bid_dollars 6805 tickers 11
+keys ['close_time', 'floor_strike', 'last_price_dollars', 'ticker', 'volume_fp', 'yes_ask_dollars', 'yes_ask_size_fp', 'yes_bid_dollars', 'yes_bid_size_fp']
+{"t": 1797660001.2, "px": 47011.67, "k": {"ticker": "KXBTC15M-26DEC190100-00", "close_time": "2026-12-19T06:00:00Z", "floor_strike": 46922.69, "yes_bid_dollars": "0.9990", "yes_ask_dollars": "1.0000", "yes_bid_size_fp": "776817.17", "yes_ask_size_fp": "0.00", "last_price_dollars": "0.9990", "volume_fp": "6871423.64"}, "left": -1, "ob": {"yes_dollars": [["0.9950", "1146.68"], ["0.9960", "1601.76"], ["0.9970", "43.85"], ["0.9980", "9051.02"], ["0.9990", "686281.73"]]}, "ks": {"cur": {"status": "ac
+[{'ticker': 'KXBTC15M-26DEC170545-45', 'open': 1797503400, 'close': 1797504300, 'strike': 45229.7, 'result': 'UP'}, {'ticker': 'KXBTC15M-26DEC170530-30', 'open': 1797502500, 'close': 1797503400, 'strike': 45117.28, 'result': 'UP'}, {'ticker': 'KXBTC15M-26DEC170515-15', 'open': 1797501600, 'close': 1797502500, 'strike': 44913.04, 'result': 'UP'}]
 (exit 0)
 ```
