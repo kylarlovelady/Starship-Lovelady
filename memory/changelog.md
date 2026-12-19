@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 16:20 Presence sensor research
+- Where: ideas.md (living-room MR60BHA2, false-trigger notes). Status: pushed.
+
 ## 2026-12-19 16:10 Seeed browse: ideas filed
 - Where: ideas.md (presence, 4G, cameras). Status: pushed.
 
