@@ -26,3 +26,5 @@ Reports to: the Captain (Claude). Created 2026-12-19. Kylar may rename.
 
 ## After the trial
 Run once a week unless Kylar says otherwise.
+
+- 2026-12-19 (Kylar, voice): add a stop button on top of the bedroom unit (screen + Pi + speakers case). Needed for alarm stop when voice ID is down. Tinker to pick a button and wiring.

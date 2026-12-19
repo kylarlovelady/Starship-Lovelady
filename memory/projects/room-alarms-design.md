@@ -79,3 +79,4 @@ Order of fixes: (a) shorten end-of-speech wait; (b) cloud STT; (c) streaming rep
 ## Kylar's answers (voice, 2026-12-19 12:31)
 - Q (owner-only stop, someone else says stop): DECIDED. The alarm KEEPS RINGING and says once "Only Kylar can stop this one" (not a snooze for her). Logged and phone alert to Kylar. Still open: question 1 (snooze loop), the no-voice-ID fallback, and the 15-minute extra alert.
 - Q1 (snooze loop): DECIDED. Snooze is 5 minutes every time; an unstopped alarm rings again every 5 minutes for up to 1 HOUR (not 90 min). Open: no-voice-ID fallback, extra phone alert at 15 minutes.
+- Q2 (no voice ID): DECIDED. A physical button on top of the printed unit (screen + Pi + speakers in one case) can stop the alarm when voice ID is unavailable. Tinker: add a button (GPIO or USB) to the enclosure design and the buy list. Open: extra phone alert at 15 minutes.
