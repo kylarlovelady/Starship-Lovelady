@@ -520,9 +520,9 @@ Bx(7.55 + ex, 3.3 + ey, 0.75, 0.6, 0.07, '#2a2d38', 0.95);
 let tp = null;
 for (let i = 0; i < n; i++) { const tc = ['#2fbf71', '#ffd166', '#ff6a5a'][i % 3]; tp = Bx(7.6 + ex + (i % 2) * 0.02, 3.35 + ey, 0.6, 0.5, 0.05, '#f2efe6', 1.02 + i * 0.05, { decals: [R('S', 0.1, 0.8, 0.3, 0.5, '#c8c2b0')] }); Bx(8.22 + ex, 3.42 + ey + (i % 3) * 0.12, 0.08, 0.1, 0.05, tc, 1.02 + i * 0.05); }
 if (n > 0) { FT(tp, 'T', 0.5, 0.5, '' + n, 22, '#8a1f1a', 800); } else T(7.95 + ex, 3.6 + ey, 1.2, '0', 14, '#7be0a0');
-hitBox('tray', 'Paper tray', 7.55 + ex, 3.3 + ey, 0.95, 8.3 + ex, 3.9 + ey, 1.6, 20);
+hitPerson('captain', 'The Captain', 6.5 + ex, 2.3 + ey); hitBox('tray', 'Paper tray', 7.55 + ex, 3.3 + ey, 0.95, 8.3 + ex, 3.9 + ey, 1.6, 20);
 Bx(5.2 + ex, 5.2 + ey, 0.8, 0.7, 0.5, '#8a3b2a'); Bx(5.2 + ex, 5.9 + ey, 0.8, 0.15, 1.1, '#8a3b2a'); Bx(7.0 + ex, 5.2 + ey, 0.8, 0.7, 0.5, '#8a3b2a'); Bx(7.0 + ex, 5.9 + ey, 0.8, 0.15, 1.1, '#8a3b2a');
-Pe(6.5 + ex, 2.3 + ey, { shirt: '#1f2f5a', kind: 'captain', mood: st.mood }); hitPerson('captain', 'The Captain', 6.5 + ex, 2.3 + ey);
+Pe(6.5 + ex, 2.3 + ey, { shirt: '#1f2f5a', kind: 'captain', mood: st.mood });
 Bx(GX - 0.3, RD - 0.1, 0.6, 0.2, 0.3, st.busy ? '#ff4b3e' : '#2fbf71', 2.48);
 
 
