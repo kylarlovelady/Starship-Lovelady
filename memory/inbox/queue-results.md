@@ -1,14 +1,4 @@
-in <module>
-    ThreadingHTTPServer(("0.0.0.0", 8097), H).serve_forever()
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.13/socketserver.py", line 457, in __init__
-    self.server_bind()
-    ~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.13/http/server.py", line 136, in server_bind
-exit: 0
--- tail of crew-update.sh
-cp ~/starship/markets/live.html ~/crew-web/live.html
-cp ~/starship/markets/report.html ~/crew-web/report.html
+/report.html ~/crew-web/report.html
 mkdir -p ~/crew-web/hub2 && cp -r ~/starship/hub2/. ~/crew-web/hub2/
 pgrep -f hub2/media_server.py >/dev/null || nohup python3 $HOME/starship/hub2/media_server.py >/dev/null 2>&1 &
 -- after detached start
@@ -832,5 +822,16 @@ Dec 18 21:45:28 LoveladyMainAiHub python3[2095]: collector updated, restarting
 Dec 18 21:45:28 LoveladyMainAiHub python3[2095]: market agent started (paper mode)
 Dec 18 22:00:17 LoveladyMainAiHub python3[2095]: collector updated, restarting
 Dec 18 22:00:17 LoveladyMainAiHub python3[2095]: market agent started (paper mode)
+(exit 0)
+```
+
+## 2026-12-19 01:07:02 tasks/queue/202-cockpit-install2.sh
+```
+try 1: {"on": true}
+try 2: {"on": true}
+try 3: {"ticker": "KXBTC15M-26DEC190215-15", "strike": 47024.75, "close_ep": 1797664500, "now": 1797664062.1791005, "yes_bid": 68.0, "yes_ask": 69.0, "bid_size": 3054.2, "ask_size": 12171.87, "state": "open", "new_round": false, "age_boo
+quote ms: 0.001397
+quote ms: 0.001556
+quote ms: 0.001306
 (exit 0)
 ```
