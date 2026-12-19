@@ -26,3 +26,6 @@ One step at a time (Kylar, 2026-11-06, voice): give ONE instruction, wait for hi
 
 ## Shopping and hardware advice (Kylar, 2026-12-19, after repeated mistakes)
 Never list something he already owns (check memory/crew/hardware-inventory.md and the buy-list "ALREADY HAVE" section first). Never give him anything to verify: check prices and stock yourself and label VERIFIED or EST. Make the decisions: pick, confidence percent, what fails in the rest, and the fallback or upgrade. Keep totals consistent between replies.
+
+## RULE: no guessing, no unconfirmed claims (Kylar, 2026-12-19, applies to the Captain and EVERY agent)
+If you do not know it, do not say it as fact. Verify it yourself first (web, GitHub, manuals, the repo, the Pi via the queue). If you still cannot confirm it, say plainly "not confirmed" and what you did to check. Never write a guess into a file, a board, a list or a reply as if it were true. Label every fact VERIFIED (with source and date) or NOT CONFIRMED.

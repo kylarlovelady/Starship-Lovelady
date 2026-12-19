@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 14:50 No-guessing rule; thermostat and speaker facts verified
+- Where: CLAUDE.md, crew/README.md (rule for all agents), hardware-inventory.md, jarvis.md. Status: pushed.
+
 ## 2026-12-19 14:35 Thermostat and speaker models identified from Kylar's photos
 - Where: crew/waiting.md, crew/hardware-inventory.md, crew/jarvis.md. Amazon Smart Thermostat S6ED3R; Creative Pebble (USB-C). Status: pushed. Echo to research the Home Assistant route.
 

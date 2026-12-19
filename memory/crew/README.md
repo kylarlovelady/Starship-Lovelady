@@ -36,3 +36,6 @@ All agents run on their schedule for 7 days (Dec 19 to Dec 26) to measure real c
 
 ## RULE: questions for Kylar go to memory/crew/waiting.md ONLY (2026-12-19)
 Do not leave 'Waiting on Kylar' items on your own office board. Put them in waiting.md under OPEN; the Starship Captain's paper tray shows them. At the start of every run read ANSWERED items for you and act on them.
+
+## RULE: no guessing, no unconfirmed claims (Kylar, 2026-12-19, applies to the Captain and EVERY agent)
+If you do not know it, do not say it as fact. Verify it yourself first (web, GitHub, manuals, the repo, the Pi via the queue). If you still cannot confirm it, say plainly "not confirmed" and what you did to check. Never write a guess into a file, a board, a list or a reply as if it were true. Label every fact VERIFIED (with source and date) or NOT CONFIRMED.
