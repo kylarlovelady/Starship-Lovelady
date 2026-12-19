@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Echo run 4: HA is out of date (security), end-of-speech test queued
+- Where: tasks/queue/215-vad-offline-test.sh (read-only; installs only into a throwaway venv ~/vad-test; tested here on synthetic clips; bash -n ok), crew/jarvis.md, projects.md. Found: queue 213 shows Home Assistant 2026.10.2 (the critical security fix is 2026.12.2); satellite has no VAD library and mic boost is 2.5 with a noisy floor; HA itself ends a command after 0.7 s of quiet or 15 s total. Status: nothing on the Pi's behavior changed; 215 result next run in inbox/vad-offline.md, then one mic-gain change and the HA update steps.
+
 ## 2026-12-19 Ledger run 4: ladder judged, two more crowd wallets
 - Where: markets/sim.py (CANDLE modes 5 and 6, wallets v_mom15_100 and v_consensus100 in KEEP_VARIANTS), memory/crew/kalshi.md, projects.md. Judged queue 214: of the 5 live ladder wallets only lad_fix2 is up (+$36 over 24 rounds), lad_hold is -$167; too few rounds to call it an edge. Practice only, py_compile and signal tests passed, live trading untouched. Status: Pi pulls it; judge the four crowd wallets after 100 rounds each.
 
