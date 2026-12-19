@@ -73,6 +73,13 @@ out["pihole"] = ph; md += ["", "## Pi-hole", "- " + ph]
 # memory notes
 nm = len(glob.glob(os.path.join(H, "voice-data", "memory", "*.md"))); md += ["", "## Notes", "- Jarvis note files: %d (synced to memory/inbox)" % nm]
 out["time"] = now
+try:
+    bj = json.load(open(os.path.join(H, "voice-data", "starship-beacon.json")))
+    bm = ["# Starship glitch beacon (auto: long-press the clock on the Starship page)", "Newest last. Camera, zoom, open panel, last page errors. No secrets.", ""]
+    for e in bj[-8:]:
+        bm.append("## " + time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(e.get("at", 0)))); bm.append("```"); bm.append(json.dumps(e.get("snap"), indent=1)[:3500]); bm.append("```")
+    open(os.path.join(R, "memory", "inbox", "starship-beacon.md"), "w").write("\n".join(bm) + "\n")
+except Exception: pass
 open(os.path.join(R, "memory", "inbox", "pi-status.md"), "w").write("\n".join(md) + "\n")
 json.dump(out, open(os.path.join(R, "hub-extra.json"), "w"))
 print("\n".join(md))

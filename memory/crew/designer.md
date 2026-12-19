@@ -42,8 +42,16 @@ Run once a week unless Kylar says otherwise.
 2. F Hallway floor ended before the Kalshi Office, so the four newest rooms had no floor outside their doors (corridor now spans the ship).
 3. O Kalshi Office, Jarvis Lab, Design Studio and Tinker's Workshop are sparse next to the Captain's Office (one desk, two chairs, two boards). Needs furniture and decoration.
 4. O Page prints console errors for raw {{c.x}} / {{p.pts}} template text before it renders (harmless, no page errors; tidy later).
-5. O Click test and full swipe test at every zoom not yet run this round.
+5. F (partly) Click test: every board, shelf, tray, agent and door hit in all 10 rooms opens its panel and Back closes it (phone and desktop, fly-to-room zoom). Still open: hits that are off-screen at that zoom need a pan-then-tap test, and the other zoom levels.
+7. F Captain's Paper tray was covered by the Captain's click area (center tap opened the Captain). Fixed by ordering.
+8. F The page had no viewport meta tag, so iPhones laid it out 980 px wide and shrank it: tiny clock and text, camera maths using the wrong width. Added the tag; clock and chip now readable.
+9. O The Librarian's click area covers the Librarian shelf while she walks past it (animated, acceptable; leave unless Kylar complains).
+10. F Clock was not clickable (pointer-events none); now long-press works for the glitch beacon.
 6. O Theme previews (warm glass, Apple-crystal fog, dark gold) not made yet.
 
 ## TEST LOG (continued)
 - 2026-12-19 Muse: Chrome headless, phone 390x780 and 430x930 (touch) and desktop 1280x800. Whole ship fits at every size; all 10 rooms render (hulls: conference to Tinker's Workshop); flying to each room works; forced Wi-Fi outage then wake ran with zero page errors; node --check passed on all script blocks. Not yet done: per-zoom click test, finger-drag swipe test. Fixed: items 1 and 2 above.
+- 2026-12-19 Muse run 2: phone 390x780 and desktop 1280x800. Click test per room at fly-to-room zoom: all 10 rooms, every hit opened its panel and Back closed it (desktop all 10 rooms clean; phone clean for everything on screen, 1 to 6 hits per room were off-screen at k=2 and need a pan test next). Swipe test (touch drag x40 along the ship at k=2): reached Tinker's Workshop from the Conference Room and came back; at fit zoom one drag moves to the last room; camera never stuck, no page errors. Zoom levels: fit and k=2 done, mid levels and max still to do. Fixed: items 7, 8, 10. Beacon built and tested with a fake receiver: long-press the clock about 0.8 s, it says REPORT SENT.
+
+## GLITCH BEACON (built 2026-12-19)
+Long-press the clock on the Starship page for about 0.8 s. The page posts camera, zoom, open panel, visible rooms, last 8 page errors and shape count to the Pi (port 8099, /beacon, handler added to voice/phone_voice.py, last 20 kept in voice-data/starship-beacon.json). tasks/status_report.sh copies the newest 8 into memory/inbox/starship-beacon.md, so Claude reads it from the repo. The clock shows REPORT SENT, NO PI LINK or SEND FAILED. It needs the Pi to pull this commit and phone-voice to restart (Echo/Captain: restart service phone-voice once). Not yet included: a picture; browsers cannot capture the screen, so Kylar should also drop an iPhone screen recording in the chat.

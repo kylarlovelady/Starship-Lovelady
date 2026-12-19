@@ -872,6 +872,18 @@ class H(http.server.BaseHTTPRequestHandler):
         if p == "/feedback":
             with LOCK: jl_append("feedback.jsonl", {"t": b.get("t"), "tag": str(b.get("tag", ""))[:40], "at": now()})
             return self._send(200, {"ok": True})
+        if p == "/beacon":
+            # Starship glitch beacon (Muse, 2026-12-19): the page posts its camera, open panel and last errors; kept to the last 20 (no secrets, small).
+            try:
+                snap = json.dumps(b)[:12000]
+                with LOCK:
+                    fn = os.path.join(DATA, "starship-beacon.json"); cur = []
+                    try: cur = json.load(open(fn))
+                    except Exception: cur = []
+                    cur = (cur + [{"at": now(), "snap": json.loads(snap) if len(snap) < 12000 else {"cut": snap[:500]}}])[-20:]
+                    json.dump(cur, open(fn, "w"))
+            except Exception: pass
+            return self._send(200, {"ok": True})
         if p == "/pron":
             cur = {}
             for k, v in (b.get("map") or {}).items():

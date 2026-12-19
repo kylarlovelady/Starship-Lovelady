@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Control Room, connected station</title>
 <script src="./support.js"></script>
 </head>
@@ -1407,7 +1408,7 @@ css.textContent = 'html,body{margin:0;overflow:hidden;background:#02030a;overscr
   '#rooms{position:fixed;left:0;top:0;width:3500px;height:1900px;transform-origin:0 0;pointer-events:none;z-index:2}' +
   '#rooms .rl{position:absolute;left:0;top:0;width:3500px;height:1900px;pointer-events:none}#rooms .ri{position:absolute;left:0;top:0;width:1280px;height:900px;transform-origin:0 0}' +
   '#rooms .hit{position:absolute;padding:0;margin:0;background:transparent;border:0;border-radius:10px;cursor:pointer;pointer-events:none;outline:0}#rooms .on .hit{pointer-events:auto}#rooms .hit:hover{box-shadow:0 0 0 3px rgba(255,209,102,.85),0 0 26px rgba(255,209,102,.45) inset}' +
-  '#clock{position:fixed;right:2.2vw;top:2.4vh;z-index:5;text-align:right;color:#eafcff;font-family:Orbitron,"Chakra Petch",sans-serif;padding:.35em .75em .45em;border-radius:18px;background:rgba(6,12,30,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(92,225,255,.22);text-shadow:0 0 14px rgba(92,225,255,.55);pointer-events:none}' +
+  '#clock{position:fixed;right:2.2vw;top:2.4vh;z-index:5;text-align:right;color:#eafcff;font-family:Orbitron,"Chakra Petch",sans-serif;padding:.35em .75em .45em;border-radius:18px;background:rgba(6,12,30,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(92,225,255,.22);text-shadow:0 0 14px rgba(92,225,255,.55);pointer-events:auto;-webkit-user-select:none;user-select:none}' +
   '#clock .t{font-weight:700;font-size:clamp(30px,4.4vw,72px);letter-spacing:.04em;line-height:1.05}#clock .t small{font-size:.42em;margin-left:.25em;opacity:.85}#clock .d{font-weight:500;font-size:clamp(11px,1.15vw,19px);letter-spacing:.22em;opacity:.78;margin-top:.15em}' +
   '#micchip{position:fixed;right:2.2vw;top:calc(2.4vh + clamp(72px,8.2vw,120px));z-index:5;display:flex;align-items:center;gap:.5em;padding:.5em .9em;border-radius:999px;background:rgba(6,12,30,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(92,225,255,.22);color:#eafcff;font:600 clamp(11px,1.1vw,16px) Orbitron,sans-serif;letter-spacing:.14em;cursor:pointer;pointer-events:auto}#micchip i{width:.8em;height:.8em;border-radius:50%;background:#2fbf71;box-shadow:0 0 10px #2fbf71}#micchip.m i{background:#ff3b3b;box-shadow:0 0 10px #ff3b3b}' +
   '#intro{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100;background:#02030a;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity 1.6s ease;pointer-events:all}' +
@@ -1423,6 +1424,28 @@ var cx = cv.getContext('2d');
 var roomsEl = D.createElement('div'); roomsEl.id = 'rooms'; D.body.appendChild(roomsEl);
 var clock = D.createElement('div'); clock.id = 'clock'; clock.innerHTML = '<div class="t"></div><div class="d"></div>'; D.body.appendChild(clock);
 var pane = D.createElement('div'); pane.id = 'pane'; pane.innerHTML = '<div class="ph"><span id="pt"></span><button class="px" aria-label="Close">&#10005;</button></div><iframe></iframe>'; D.body.appendChild(pane);
+/* GLITCH BEACON (Kylar 2026-12-19): long-press the clock (about 0.8 s) and the page posts its camera, zoom, open panel, visible rooms and last page errors to the Pi (port 8099, /beacon); Claude reads memory/inbox/starship-beacon.md. */
+var ERRS = [];
+function noteErr(m) { ERRS.push(String(m).slice(0, 300)); if (ERRS.length > 8) ERRS.shift(); }
+addEventListener('error', function (e) { noteErr((e.message || 'error') + ' @' + (e.lineno || '?') + ':' + (e.colno || '?')); });
+addEventListener('unhandledrejection', function (e) { noteErr('promise: ' + (e.reason && e.reason.message || e.reason)); });
+function beaconSnap() {
+  var bd = D.getElementById('board'), sh = D.querySelector('.sheet'), st = D.querySelector('.stitle'), vis = [];
+  try { var api = window.__shipApi; (api ? api.hulls() : []).forEach(function (h) { var p = hullOf(h), sx = 0, sy = 0; p.forEach(function (q) { sx += q[0]; sy += q[1]; }); sx /= p.length; sy /= p.length; var X = W / 2 + (sx - cam.x) * cam.k, Y = H / 2 + (sy - cam.y) * cam.k; if (X > 0 && X < W && Y > 0 && Y < H) vis.push(h.id); }); } catch (e) { noteErr('beacon hulls ' + e.message); }
+  return { t: new Date().toISOString(), page: location.pathname, view: [W, H, DPR], cam: { k: +cam.k.toFixed(4), x: Math.round(cam.x), y: Math.round(cam.y) }, fit: +kfit().toFixed(4), board: bd && bd.classList.contains('on') ? (bd.querySelector('.bt') || {}).textContent : null, sheet: sh && sh.getBoundingClientRect().height > 20 && st ? st.textContent : null, pane: pane.classList.contains('on'), visibleRooms: vis, errors: ERRS.slice(), ua: (navigator.userAgent || '').slice(0, 90), shapes: D.querySelectorAll('svg path,svg polygon').length };
+}
+function sendBeacon() {
+  var snap = beaconSnap(), base = (location.protocol === 'http:' || location.protocol === 'https:') ? location.protocol + '//' + location.hostname + ':8099/beacon' : '';
+  var tag = clock.querySelector('.d'), old = tag.textContent;
+  function flash(m) { tag.textContent = m; setTimeout(function () { tickClock(); }, 2200); }
+  if (!base) { flash('NO PI LINK'); return; }
+  try { fetch(base, { method: 'POST', mode: 'no-cors', body: JSON.stringify(snap) }).then(function () { flash('REPORT SENT'); }).catch(function () { flash('SEND FAILED'); }); } catch (e) { flash('SEND FAILED'); }
+}
+(function () { var tm = null; function stop() { if (tm) { clearTimeout(tm); tm = null; } }
+  clock.addEventListener('pointerdown', function (e) { e.stopPropagation(); stop(); tm = setTimeout(function () { tm = null; sendBeacon(); }, 800); }, true);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { clock.addEventListener(n, stop, true); });
+  window.__beacon = { snap: beaconSnap, send: sendBeacon };
+})();
 function tickClock() {
   var d = new Date(), t = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).split(' ');
   clock.firstChild.innerHTML = t[0] + '<small>' + (t[1] || '') + '</small>';
