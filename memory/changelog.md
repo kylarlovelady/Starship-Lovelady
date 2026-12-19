@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 15:45 Mic decision from research: plain XVF3800 x4
+- Where: buy-list.md. AEC route note for Echo. Status: pushed.
+
 ## 2026-12-19 15:30 Seeed case version is backordered (Jan 13, 2027)
 - Where: buy-list.md. Captain pick withdrawn; plain version arrival still NOT CONFIRMED. Status: pushed.
 
