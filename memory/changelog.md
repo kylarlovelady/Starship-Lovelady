@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 06:20 Daily check
+- Where: brief.md, projects.md (header and Kalshi row). Found: Pi healthy, all services active, notes sync fresh, rounds flag 20th day (33 of 96), no new Jarvis notes to file, nothing due beyond Saturday buy day. Status: pushed; Pi untouched.
+
 ## 2026-12-19 06:30 Memory reorganized by owner
 - Where: todo.md rewritten by owner (full old list kept in _todo-history-2026-12-19.md), changelog.md trimmed (entries before 12-09 in changelog-archive.md), STARSHIP-MAP.md (room, agent and file for every topic), README index, projects.md (hardware row, Done). Nothing deleted: finished items sit under ## Done with dates; old text is in the history files. Not done yet: shortening kalshi-ai.md (239 lines) and the inbox reports; Ledger and the daily check should do that next.
 
