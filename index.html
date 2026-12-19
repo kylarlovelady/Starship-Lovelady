@@ -427,8 +427,16 @@ const ROSTER = [
 { k: 'librarian', name: 'Librarian', role: 'Records', color: '#b388eb', light: 'g', doing: 'Filing last meeting minutes', stuck: 'Nothing', level: 4, also: 'Also does the old Janitor job: sorts old files into keep, trash and for-Kylar piles. Nothing is deleted without Kylar.' },
 { k: 'security', name: 'Security', role: 'Threat and health watch', color: '#4a6fa5', light: 'g', doing: 'Checking for unknown devices', stuck: 'Nothing', level: 4, also: 'Also does the old Watchdog job: watches the Pi, Wi-Fi, devices, Pi-hole and backups.' },
 { k: 'mechanic', name: 'Mechanic', role: 'Fixes and builds', color: '#f4a261', light: 'y', doing: 'Reading the backup script for weak spots', stuck: 'Nothing', level: 3, also: 'Also does the old Reliability Engineer, Operator, Developer, Designer and Instrumentation jobs: finds weak spots, applies approved changes with a backup, builds features and sensors, and changes the look of the station.' },
-{ k: 'trainer', name: 'Trainer', role: 'Trains Jarvis', color: '#ffb703', light: 'g', doing: 'Idle', stuck: 'Nothing', level: 1, also: '' }
+{ k: 'trainer', name: 'Trainer', role: 'Trains Jarvis', color: '#ffb703', light: 'g', doing: 'Idle', stuck: 'Nothing', level: 1, also: '' },
+{ k: 'kalshi', name: 'Ledger', role: 'Kalshi Analyst', color: '#2fbf71', light: 'g', doing: 'Judging the ladder wallets and building the crowd-strategy wallets (practice money only)', stuck: 'Nothing', level: 2, also: 'Real agent: runs every 4 hours. Live trading stays OFF until Kylar says go. Office file: memory/crew/kalshi.md' },
+{ k: 'jarvis', name: 'Echo', role: 'Jarvis Engineer', color: '#5ce1ff', light: 'g', doing: 'Speed audit, then room alarms for the satellites', stuck: 'Nothing', level: 2, also: 'Real agent: runs every 6 hours. Anything touching alarms stopping, locks or cameras waits for Kylar. Office file: memory/crew/jarvis.md' },
+{ k: 'designer', name: 'Muse', role: 'Designer', color: '#ff7ab8', light: 'g', doing: 'Auditing the Starship for glitches and preparing theme previews', stuck: 'Nothing', level: 2, also: 'Real agent: runs daily. Theme changes wait for Kylar to pick. Office file: memory/crew/designer.md' }
 ];
+const CREWD = {
+kalshi: { done: ['Fast Kalshi price feed and live view (Cockpit)', 'Multiplier ladder practice wallets (first 8 minutes only)', 'Weekly strategy scout scheduled'], looked: ['Ladder backtest, 768 rounds: all variants lost 27-39 percent after fees'], wait: ['New Kalshi API key (say: start Kalshi key)', 'Go-ahead before any real-money automation'], down: ['Trailing and break-even exits made the ladder worse in the first test'], needs: 'Kylar: the new API key, then his trade history to study' },
+jarvis: { done: ['Priorities and room rules filed (alarms, timers, permissions)', 'Master bedroom plan: ReSpeaker mic array and one setup per room'], looked: ['Local AI plus offline Wikipedia (layered plan)'], wait: ['Owner-only alarm stop (changes how alarms stop)', 'Sharee alarm time confirmed 4:00 am'], down: [], needs: 'Kylar: buy the bedroom hardware' },
+designer: { done: ['Created this office'], looked: ['Starship glitch audit (starting)'], wait: ['Pick a theme: warm glass, Apple-crystal fog, or dark gold'], down: [], needs: 'Kylar: choose a theme from the previews when they arrive' }
+};
 function agent(k) { return ROSTER.filter((a) => a.k === k)[0]; }
 const LIGHT = { g: '#2fbf71', y: '#ffd166', r: '#ff3b3b' };
 function dotsDecals(face, rows, u0, u1, v0, step, dotc) { return []; }
@@ -536,7 +544,7 @@ FT(N, 'S', ux(5.0), 0.68, m ? 'Lock the voice ports' : 'No meeting right now', 1
 FT(N, 'S', ux(5.0), 0.53, m ? 'ROUND 2 OF 3' : 'ROUND -', 9, '#7be0ff');
 const ags = ROSTER.filter((a) => a.k !== 'captain');
 const vcol = ['#2fbf71', '#ff3b3b', '#ffd166', '#2fbf71'];
-ags.forEach((a, i) => { const x0 = 3.6 + i * 0.8; N.decals.push(R('S', ux(x0), ux(x0 + 0.55), 0.27, 0.45, m ? a.color : '#2a3454', '#0a1426', 1)); N.decals.push(R('S', ux(x0 + 0.2), ux(x0 + 0.35), 0.21, 0.25, m ? vcol[i] : '#2a3454')); });
+ags.forEach((a, i) => { const x0 = 3.2 + i * 0.46; N.decals.push(R('S', ux(x0), ux(x0 + 0.34), 0.27, 0.45, m ? a.color : '#2a3454', '#0a1426', 1)); N.decals.push(R('S', ux(x0 + 0.12), ux(x0 + 0.22), 0.21, 0.25, m ? vcol[i % 4] : '#2a3454')); });
 hitBox('live', 'Live meeting screen', 3.1, 0, 0.68, 6.9, 0.1, 3.13, 8);
 for (let i = 0; i < 3; i++) Bx(0.6 + i * 0.7, 0.05, 0.7, 0.6, 1.9, '#7d8594', 0, { decals: [0, 1, 2, 3].map((r) => R('S', 0.1, 0.9, 0.06 + r * 0.235, 0.06 + r * 0.235 + 0.2, '#98a1b3', '#4a5263', 1)).concat([0, 1, 2, 3].map((r) => R('S', 0.38, 0.62, 0.13 + r * 0.235, 0.16 + r * 0.235, '#e8eef5'))) });
 hitBox('history', 'Filing cabinet: past meetings', 0.6, 0.05, 0, 2.7, 0.65, 1.9, 10);
@@ -552,13 +560,15 @@ FT(Wt, 'E', uy(4.35), 0.85, 'VOTE HISTORY', 9, '#ffd166');
 FT(Wt, 'E', uy(4.9), 0.3, 'Approved 5  Denied 2', 6.5, '#9fb0cc', 600);
 hitBox('followups', 'Follow-ups board', 0, 0.5, 0.68, 0.1, 2.8, 3.13, 8); hitBox('votes', 'Vote history', 0, 3.2, 0.68, 0.1, 5.5, 3.13, 8);
 const skin = ['#f1c9a5', '#f1c9a5', '#e0b08a', '#f1c9a5', '#d9a982'];
-ROSTER.forEach((a, i) => { const y0 = 6.2 + i * 0.95; Wt.decals.push(R('E', uy(y0), uy(y0 + 0.75), 0.3, 0.9, '#0a1426', '#c9a227', 2)); Wt.decals.push(R('E', uy(y0 + 0.1), uy(y0 + 0.65), 0.34, 0.5, a.color)); Wt.decals.push(R('E', uy(y0 + 0.24), uy(y0 + 0.51), 0.5, 0.7, skin[i])); Wt.decals.push(R('E', uy(y0 + 0.24), uy(y0 + 0.51), 0.66, 0.72, '#2a2220')); });
-Wt.decals.push(R('E', uy(11.4), uy(16.3), 0.3, 0.9, '#1f2f5a', '#c9a227', 2)); Wt.decals.push(R('E', uy(11.5), uy(16.2), 0.33, 0.87, 'none', '#8a6a2a', 1));
+ROSTER.forEach((a, i) => { const y0 = 6.15 + i * 0.64; Wt.decals.push(R('E', uy(y0), uy(y0 + 0.54), 0.3, 0.9, '#0a1426', '#c9a227', 2)); Wt.decals.push(R('E', uy(y0 + 0.07), uy(y0 + 0.47), 0.34, 0.5, a.color)); Wt.decals.push(R('E', uy(y0 + 0.17), uy(y0 + 0.37), 0.5, 0.7, skin[i % 5])); Wt.decals.push(R('E', uy(y0 + 0.17), uy(y0 + 0.37), 0.66, 0.72, '#2a2220')); });
+Wt.decals.push(R('E', uy(11.6), uy(16.3), 0.3, 0.9, '#1f2f5a', '#c9a227', 2)); Wt.decals.push(R('E', uy(11.7), uy(16.2), 0.33, 0.87, 'none', '#8a6a2a', 1));
 FT(Wt, 'E', uy(13.85), 0.66, 'NO EXCUSES.', 10, '#ffd166', 800); FT(Wt, 'E', uy(13.85), 0.5, 'ONLY UPTIME.', 10, '#ffd166', 800);
 Bx(3.3, 4.6, 3.4, 7.0, 0.8, '#6b4a2a', 0, { decals: [R('T', 0.02, 0.98, 0.03, 0.97, '#7a5632', '#c9a227', 1.5)] });
 const ys = [6.4, 9.6];
+[[4.9, 'R'], [8.0, 'L'], [11.0, 'R']].forEach((q) => { const y = q[0], l = q[1] === 'L', cx = l ? 2.6 : 6.8; Bx(cx, y - 0.35, 0.6, 0.7, 0.45, '#2a3f78'); Bx(l ? 2.5 : 7.4, y - 0.35, 0.1, 0.7, 0.95, '#2a3f78'); });
 ys.forEach((y) => { Bx(2.6, y - 0.35, 0.6, 0.7, 0.45, '#2a3f78'); Bx(2.5, y - 0.35, 0.1, 0.7, 0.95, '#2a3f78'); Bx(6.8, y - 0.35, 0.6, 0.7, 0.45, '#2a3f78'); Bx(7.4, y - 0.35, 0.1, 0.7, 0.95, '#2a3f78'); });
 Bx(4.55, 11.8, 1.0, 0.8, 0.5, '#6a2a35'); Bx(4.45, 11.8, 0.12, 0.8, 0.8, '#5a1f2b'); Bx(5.45, 11.8, 0.12, 0.8, 0.8, '#5a1f2b'); Bx(4.45, 12.6, 1.2, 0.14, 1.6, '#5a1f2b', 0, { decals: [R('S', 0, 1, 0.9, 1, '#c9a227'), R('S', 0.1, 0.9, 0.08, 0.2, '#c9a227')] });
+[['L', 6.4, 'librarian'], ['L', 9.6, 'security'], ['R', 6.4, 'mechanic'], ['R', 9.6, 'trainer'], ['R', 4.9, 'kalshi'], ['L', 8.0, 'jarvis'], ['R', 11.0, 'designer']].forEach((q) => { const a = agent(q[2]), l = q[0] === 'L', tg = Bx(l ? 3.85 : 5.55, (q[1] > 10.9 ? 11.1 : q[1]) - 0.14, 0.6, 0.28, 0.03, a.color, 0.8); FT(tg, 'T', 0.5, 0.5, a.name.toUpperCase(), 5, '#0a1426', 800); });
 ys.forEach((y, i) => { Bx(3.55, y - 0.1, 0.2, 0.2, 0.09, m ? vcol[i] : '#3a4466', 0.8); Bx(6.25, y - 0.1, 0.2, 0.2, 0.09, m ? vcol[i + 2] : '#3a4466', 0.8); });
 const dp = Bx(4.5, 7.7, 0.9, 0.6, 0.04, '#0a1426', 0.8, { decals: [R('T', 0.03, 0.97, 0.06, 0.94, '#10304a', '#5ce1ff', 1.5)] });
 FT(dp, 'T', 0.5, 0.52, m ? 'ROUND 2' : 'ROUND -', 8, '#7be0ff');
@@ -581,6 +591,41 @@ const kd = (k) => (k === 'security' ? 'police' : k === 'mechanic' ? 'engineer' :
 }
 return { kicker: 'CONFERENCE ROOM', title: 'THE CONFERENCE ROOM', sub: 'Agents and the Captain only. Tap the big screen for the live meeting, the filing cabinet for past ones.' };
 }
+
+function officeScene(c) {
+return function (st) {
+setDims(8, 13);
+newScene(RW, RD);
+const wl = walls(RW, RD, GX, '#2a3140', '#7a8aa0', '#323a4a');
+Fl(0, 0, RW, RD, c.floor, c.trim, 1.5); hall(RW, RD);
+Fl(1.2, 2.0, 6.8, 8.6, c.rug, c.trim, 1.2);
+const N = wl.N, Wt = wl.W, d = CREWD[c.k], a = agent(c.k);
+const uy = (y) => y / RD;
+N.decals.push(R('S', ux(0.6), ux(3.9), 0.2, 0.92, '#0a1426', c.trim, 2));
+N.decals.push(R('S', ux(0.7), ux(3.8), 0.8, 0.9, c.band));
+FT(N, 'S', ux(2.25), 0.85, 'DONE', 10, c.trim);
+d.done.slice(0, 3).forEach((t, i) => { const v = 0.66 - i * 0.2; N.decals.push(R('S', ux(0.85), ux(1.0), v + 0.02, v + 0.09, '#2fbf71')); FT(N, 'S', ux(2.45), v + 0.05, t.length > 24 ? t.slice(0, 23) + '..' : t, 5.5, '#e8eeff', 600); });
+hitBox('crew:' + c.k + ':done', c.name + ' board: done and looked into', 0.6, 0, 0.68, 3.9, 0.1, 3.13, 8);
+N.decals.push(R('S', ux(4.1), ux(7.4), 0.2, 0.92, '#0a1426', c.trim, 2));
+N.decals.push(R('S', ux(4.2), ux(7.3), 0.8, 0.9, c.band));
+FT(N, 'S', ux(5.75), 0.85, 'WAITING ON KYLAR', 9, '#ffd166');
+d.wait.slice(0, 3).forEach((t, i) => { const v = 0.66 - i * 0.2; N.decals.push(R('S', ux(4.35), ux(4.5), v + 0.02, v + 0.09, '#ffd166')); FT(N, 'S', ux(5.95), v + 0.05, t.length > 24 ? t.slice(0, 23) + '..' : t, 5.5, '#e8eeff', 600); });
+hitBox('crew:' + c.k + ':wait', c.name + ' board: waiting and voted down', 4.1, 0, 0.68, 7.4, 0.1, 3.13, 8);
+Bx(0, 1.2, 0.55, 2.4, 2.4, '#4a2c1a', 0, { decals: [R('E', 0.02, 0.98, 0.02, 0.98, '#241810', c.trim, 2)] });
+hitBox('crew:' + c.k + ':shelf', c.name + ' memory shelf', 0, 1.2, 0, 0.55, 3.6, 2.4, 4);
+Bx(2.4, 3.1, 3.2, 1.3, 0.95, '#2d3442', 0, { decals: [R('S', 0, 1, 0.88, 0.97, c.trim)] });
+lamp(2.9, 3.6, 0.95); mug(5.0, 3.9, 0.95);
+Bx(3.7, 3.4, 0.5, 0.6, 0.04, '#8a5a2a', 0.95); Bx(3.75, 3.46, 0.4, 0.48, 0.02, '#f2efe6', 0.99);
+Bx(4.4, 3.5, 0.35, 0.3, 0.1, '#2a2f3d', 0.95);
+Bx(2.2, 6.0, 0.8, 0.7, 0.5, c.chair); Bx(2.2, 6.7, 0.8, 0.15, 1.1, c.chair); Bx(5.0, 6.0, 0.8, 0.7, 0.5, c.chair); Bx(5.0, 6.7, 0.8, 0.15, 1.1, c.chair);
+Pe(4.0, 2.5, { shirt: c.shirt, kind: 'plain', hair: c.hair }); hitPerson('agent:' + c.k, c.name, 4.0, 2.5);
+agentLight([c.k], st);
+return { kicker: c.kicker, title: c.title, sub: c.sub };
+};
+}
+const sceneKalshi = officeScene({ k: 'kalshi', name: 'Ledger', floor: '#16241d', rug: '#12301f', trim: '#2fbf71', band: '#10301f', chair: '#2a6a46', shirt: '#2fbf71', hair: '#3a2a1a', kicker: 'KALSHI OFFICE / LEDGER', title: 'THE KALSHI OFFICE', sub: 'Ledger tests betting strategies with practice money. Live trading stays OFF until Kylar says go.' });
+const sceneJarvis = officeScene({ k: 'jarvis', name: 'Echo', floor: '#162330', rug: '#10283a', trim: '#5ce1ff', band: '#0f2a3f', chair: '#2a5a7a', shirt: '#5ce1ff', hair: '#2a2a3a', kicker: 'JARVIS LAB / ECHO', title: 'THE JARVIS LAB', sub: 'Echo makes Jarvis fast and reliable: alarms, timers, voice, rooms, local AI.' });
+const sceneDesign = officeScene({ k: 'designer', name: 'Muse', floor: '#2a1c26', rug: '#3a1c34', trim: '#ff7ab8', band: '#3a1830', chair: '#8a3a6a', shirt: '#ff7ab8', hair: '#6a2a4a', kicker: 'DESIGN STUDIO / MUSE', title: 'THE DESIGN STUDIO', sub: 'Muse keeps the Starship, Hub and Cockpit looking like one place.' });
 function stripes(x0, y0, x1, y1) { Fl(x0, y0, x1, y1, '#1a1c22', '#3a3d46', 1); const n = 6, h = (y1 - y0) / n; for (let i = 0; i < n; i += 2) Fl(x0, y0 + i * h, x1, y0 + (i + 1) * h, '#e0b020', 'none', 0); }
 function sceneWatch(st) {
 setDims(8, 13);
@@ -844,9 +889,12 @@ const ROOMS = [
 { n: 'Training Room', x: 38.6, y: 0, w: 8, d: 13, door: 'S', built: 'trainer' },
 { n: 'Workshop', x: 50.8, y: 0, w: 8, d: 13, door: 'S', built: 'workshop' },
 { n: 'Data Archive', x: 63.0, y: 0, w: 8, d: 13, door: 'S', built: 'archive' },
-{ n: 'Sleeping Quarters', x: 75.2, y: 0, w: 10, d: 17, door: 'W', gy: 15, built: 'sleeping' }
+{ n: 'Sleeping Quarters', x: 75.2, y: 0, w: 10, d: 17, door: 'W', gy: 15, built: 'sleeping' },
+{ n: 'Kalshi Office', x: 88.4, y: 0, w: 8, d: 13, door: 'S', built: 'kalshiroom' },
+{ n: 'Jarvis Lab', x: 100.6, y: 0, w: 8, d: 13, door: 'S', built: 'jarvisroom' },
+{ n: 'Design Studio', x: 112.8, y: 0, w: 8, d: 13, door: 'S', built: 'designroom' }
 ];
-const BW = 85, BD = 17, WC = '#2f3a4e', TRIM = '#8a9ab5', LOWC2 = '#394559';
+const BW = 121, BD = 17, WC = '#2f3a4e', TRIM = '#8a9ab5', LOWC2 = '#394559';
 function shellRoom(r) {
 WH = 3.4; OX = r.x; OY = r.y;
 const W = r.w, D = r.d, gx = W / 2, gy = r.gy || D / 2;
@@ -1118,7 +1166,7 @@ if (oc.intro) lights = null; else AGK.forEach((k) => { lights[k] = oc.t1 === nul
 }
 LIGHT_OV = lights;
 const st = { health: 'green', on: slow ? (Math.floor(tick / 6) % 2 === 1) : !!(tick % 2), busy: false, gold: 14, pending: INIT_PENDING, log: INIT_LOG, meeting: true, stale: 'ok', gv: 0, mood: 'calm', alert: false };
-const FN = { captain: sceneCaptain, conference: sceneConference, watch: sceneWatch, trainer: sceneTrainer, archive: sceneArchive, workshop: sceneWorkshop, sleeping: sceneSleeping };
+const FN = { kalshiroom: sceneKalshi, jarvisroom: sceneJarvis, designroom: sceneDesign, captain: sceneCaptain, conference: sceneConference, watch: sceneWatch, trainer: sceneTrainer, archive: sceneArchive, workshop: sceneWorkshop, sleeping: sceneSleeping };
 SKIPPE = true;
 ROOMS.forEach((r) => { if (r.built) { OX = r.x; OY = r.y; WOP = 1; FN[r.built](st); } });
 SKIPPE = false; S.texts = S.texts.filter((t) => t.text !== '?');
@@ -1178,7 +1226,7 @@ r.roomHitsData = ROOMS.map((q) => { const w3 = 3.4, pp = [P(q.x, q.y, 0), P(q.x 
 return r;
 }
 
-const SCENES = [['captain', 'Captain', sceneCaptain], ['conference', 'Conference', sceneConference], ['watch', 'Security Office', sceneWatch], ['trainer', 'Training Room', sceneTrainer], ['archive', 'Data Archive', sceneArchive], ['sleeping', 'Sleeping Quarters', sceneSleeping], ['workshop', 'Workshop', sceneWorkshop]];
+const SCENES = [['captain', 'Captain', sceneCaptain], ['conference', 'Conference', sceneConference], ['watch', 'Security Office', sceneWatch], ['trainer', 'Training Room', sceneTrainer], ['archive', 'Data Archive', sceneArchive], ['sleeping', 'Sleeping Quarters', sceneSleeping], ['workshop', 'Workshop', sceneWorkshop], ['kalshiroom', 'Kalshi Office', sceneKalshi], ['jarvisroom', 'Jarvis Lab', sceneJarvis], ['designroom', 'Design Studio', sceneDesign]];
 function buildScene(id, st) {
 COMP = false; TS = 1; PS = 1; OX = 0; OY = 0; WOP = 1; SW = 1280; SH = 900; SKIPPE = false;
 const f = SCENES.filter((q) => q[0] === id)[0] || SCENES[0];
@@ -1298,7 +1346,7 @@ o.backLabel = 'Back'; o.back = () => set({ open: st.prev || null });
 o.actions = [{ label: 'Talk to ' + a.name + ' (later)', bg: '#14204a', edge: '#2a3a6b', go: () => {} }];
 } else if (open.indexOf('ask:') === 0) {
 const a = agent(open.slice(4)); o.title = a.name + ' is waiting for the Captain'; o.sub = 'In line outside his door';
-o.rows = [row('Needs', a.k === 'librarian' ? 'A ruling on how long to keep old minutes' : a.k === 'trainer' ? 'Approval to retrain the wake word' : 'A call on the 4 am Pi-hole restart', '#ff3b3b'), row('Why it is stuck', 'It changes something on the Pi, so only the Captain or Kylar can approve it.'), row('Waiting for', '12 minutes')];
+o.rows = [row('Needs', (CREWD[a.k] ? CREWD[a.k].needs : a.k === 'librarian' ? 'A ruling on how long to keep old minutes' : a.k === 'trainer' ? 'Approval to retrain the wake word' : 'A call on the 4 am Pi-hole restart'), '#ff3b3b'), row('Why it is stuck', 'It changes something on the Pi, so only the Captain or Kylar can approve it.'), row('Waiting for', '12 minutes')];
 } else if (open === 'tray') {
 o.title = 'Paper tray: waiting on you'; o.sub = pending.length + ' waiting';
 pending.forEach((p, i) => { o.rows.push(row(p.what, 'From ' + p.from + ' at ' + p.time + '. Risk: ' + p.risk + '. Signed off by: ' + p.signed + '.', riskEdge(p.risk))); o.actions.push({ label: 'Approve #' + (i + 1), bg: '#14532d', edge: '#2fbf71', go: () => set({ pending: pending.filter((x, j) => j !== i), log: [{ t: 'now', who: 'Kylar', what: 'Approved: ' + p.what, res: 'Approved' }].concat(log) }) }); o.actions.push({ label: 'Not now #' + (i + 1), bg: '#14204a', edge: '#2a3a6b', go: () => {} }); });
@@ -1370,7 +1418,7 @@ lr('Data Archive', 'Bookshelf wall (rule book and minutes). Filing cabinets (a b
 lr('Sleeping Quarters', "Each agent's bunk. The cat sleeps here sometimes."),
 lr('Everywhere', 'Tap any agent to see their role, light, what they are doing now and their history. Tap the cat any time. Inside a room, Show clickable outlines everything you can tap there.', '#5ce1ff')
 ];
-o.actions = [['captain', "Captain's Office"], ['conference', 'Conference Room'], ['watch', 'Security Office'], ['trainer', 'Training Room'], ['workshop', 'Workshop'], ['archive', 'Data Archive'], ['sleeping', 'Sleeping Quarters']].map((q) => ({ label: 'Go to ' + q[1], bg: '#14204a', edge: '#2a3a6b', go: () => { set({ open: null }); if (window.__nav) window.__nav.fly(q[0]); } }));
+o.actions = [['captain', "Captain's Office"], ['conference', 'Conference Room'], ['watch', 'Security Office'], ['trainer', 'Training Room'], ['workshop', 'Workshop'], ['archive', 'Data Archive'], ['sleeping', 'Sleeping Quarters'], ['kalshiroom', 'Kalshi Office'], ['jarvisroom', 'Jarvis Lab'], ['designroom', 'Design Studio']].map((q) => ({ label: 'Go to ' + q[1], bg: '#14204a', edge: '#2a3a6b', go: () => { set({ open: null }); if (window.__nav) window.__nav.fly(q[0]); } }));
 o.backLabel = 'Back to the cat'; o.back = () => set({ open: 'cat' }); o.note = 'Tip: a room that has a button inside a screen (Monitor wall, Filing cabinets) opens the matching Hub page.';
 } else if (open === 'cat') {
 o.title = 'The cat'; o.actions = [{ label: 'Legend: what can I tap?', bg: '#14204a', edge: '#5ce1ff', go: () => set({ open: 'legend' }) }]; o.sub = 'Orange, still unnamed'; o.rows = [row('Purr', 'Purrrr... (heart)', '#ff8a6a'), row('Right now', 'Napping in the bed in the Data Archive'), row('Favorite spots', 'The Archive bed and the bunk room bed'), row('Job', 'None. Just the cat.', '#7be0a0')];
@@ -1384,6 +1432,13 @@ o.title = 'Security locker'; o.sub = 'Security'; o.rows = [row('Contents', 'Spar
 o.title = 'Training board'; o.sub = 'Trainer'; o.rows = [row('Today', 'Wake word practice: Hey Jarvis'), row('Accuracy', 'Hey Jarvis 92%. Needs more quiet-room samples.', '#ffd166'), row('Next', 'Penelope wake word later, once Hey Jarvis is steady.', '#3a5a8a')];
 } else if (open === 'blueprint') {
 o.title = 'Weak spots found'; o.sub = 'Mechanic'; o.rows = [row('Backup script: no error check', 'Risk: high. Fix proposed.', '#ff3b3b'), row('hub-oled: no restart rule', 'Risk: medium. Fix proposed.', '#ffd166'), row('Old key file readable', 'Risk: medium. Waiting on the Captain.', '#ffd166'), row('Unused service', 'Risk: low.', '#2fbf71')];
+} else if (open.indexOf('crew:') === 0) {
+const pp = open.split(':'), a = agent(pp[1]), d = CREWD[pp[1]];
+o.title = a.name + (pp[2] === 'done' ? ': done and looked into' : pp[2] === 'wait' ? ': waiting and voted down' : ': memory shelf'); o.sub = a.role;
+if (pp[2] === 'done') { d.done.forEach((t) => o.rows.push(row('Done', t, '#2fbf71'))); d.looked.forEach((t) => o.rows.push(row('Looked into', t, '#6ab7ff'))); }
+else if (pp[2] === 'wait') { d.wait.forEach((t) => o.rows.push(row('Waiting on Kylar', t, '#ffd166'))); if (!d.down.length) o.rows.push(row('Voted down', 'Nothing yet.')); d.down.forEach((t) => o.rows.push(row('Voted down or dropped', t, '#ff8a6a'))); }
+else { o.rows.push(row('Memory shelf', 'Facts this agent keeps are in memory/crew/' + (pp[1] === 'kalshi' ? 'kalshi' : pp[1]) + '.md in the shared repo. The Librarian files them; the daily check keeps this board in step.')); }
+o.note = 'Real agent. This board shows the latest summary; the full board is its office file in memory/crew/.';
 } else { o.title = 'Details'; o.sub = open; }
 if (open.indexOf('agent:') === 0 || open.indexOf('ask:') === 0) { o.back = () => set({ open: open.indexOf('agent:') === 0 && st.scene === 'captain' ? 'crewboard' : null }); o.backLabel = open.indexOf('agent:') === 0 && st.scene === 'captain' ? 'Back to the crew board' : 'Back to the room'; }
 return o;

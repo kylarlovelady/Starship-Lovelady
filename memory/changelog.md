@@ -19,6 +19,9 @@
 ## 2026-12-19 05:00 Hardware answers filed (voice)
 - Where: pi-home-assistant.md (master bedroom, speaker side, Sharee 4:00 alarm, ReSpeaker plan, enclosure idea), buy-list.md (ReSpeaker + hub). Status: filed; nothing bought; next is the room alarm build.
 
+## 2026-12-19 06:00 Crew agents created and three new Starship rooms
+- Where: memory/crew/ (README, office files for Ledger/Kalshi, Echo/Jarvis, Muse/Designer, Tinker/Hardware, Penny/Quartermaster, vault.md with the $25 stop, conference.md); five REAL scheduled agents created and started (Kalshi every 4 h, Jarvis every 6 h, Designer daily, Hardware daily, Quartermaster daily); index.html: three new rooms (Kalshi Office, Jarvis Lab, Design Studio) each with a clickable Done board, a Waiting-on-Kylar board, a memory shelf, the agent at a desk and a status light; roster, crew board, conference seats (colored name tags and wall portraits), map menu. Status: tested headless (rooms and conference render); rooms are static drawings, agents do not walk yet. Next: Muse polishes and connects boards to the office files.
+
 ## 2026-12-19 04:52 Ladder betting window set to the first 8 minutes
 - Where: markets/ladder.py stop_adding 360 -> 420 s left; kalshi-ai.md. Status: pushed, Pi picks it up on its own.
 
