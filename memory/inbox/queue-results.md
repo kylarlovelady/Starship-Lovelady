@@ -1,53 +1,3 @@
-
-hackernews         tech     ok  20 items, newest 280 min old
-bleepingcomputer   tech     ok  15 items, newest 61 min old
-gnews-outage       tech     ok 100 items, newest 13 min old
-bbc-world          general  ok  23 items, newest 70 min old
-bbc-business       general  ok  57 items, newest 32 min old
-npr                general  ok  10 items, newest 31 min old
-gnews-breaking     general  ok  61 items, newest 10 min old
-
-news_log: 722 new headlines, 1 feeds failed, file now 722 lines
-```
-(exit 0)
-```
-
-## 2026-11-16 04:34:01 tasks/queue/120-regime-and-schema.sh
-```
-# Kalshi regime days (queue 120, Mon 16 04:34, practice money only)
-
-```
-WALLET CURVE v_hold_s500 (pretend money, after fees): 750 settled rounds, Sat 07 10:30 to Mon 16 04:15, 0 unsettled skipped
-  profit now -8313.75 | peak +7352.57 (Mon 09 03:00) | worst drop 18877.85 (Mon 09 03:00 -> Sun 15 19:46) | drop right now 15666.32 from the peak
-  wins 462 (62%), avg win +191.42, avg loss -335.94, avg stake 238.53, avg entry price 54.7 c
-  entry price  0- 40 c: 153 rounds, won  20%, profit  -4622.26
-  entry price 40- 60 c: 225 rounds, won  64%, profit   -787.39
-  entry price 60- 80 c: 368 rounds, won  77%, profit  -2902.38
-  entry price 80-100 c:   4 rounds, won  75%, profit     -1.72
-  bet UP  : 364 rounds, won  58%, profit  -8433.81
-  bet DOWN: 386 rounds, won  65%, profit   +120.06
-  5 best rounds: +2621, +2620, +2620, +2430, +2258  (= -151% of total profit)
-  5 worst rounds: -500, -500, -500, -500, -500
-  longest losing streak: 6 rounds
-  by hour (local): 00:-1593(35)  01:-237(33)  02:+387(31)  03:+1839(31)  04:-1278(33)  05:+861(31)  06:-2591(31)  07:-4341(29)  08:+55(29)  09:-1953(29)  10:-676(29)  11:+1805(32)  12:-1726(30)  13:+1835(31)  14:-1058(31)  15:+1008(27)  16:-4058(30)  17:-2349(
-
-LATEST 30 ROUNDS (time, bet, contracts, avg price c, stake, result, profit, running total)
-  Sun 15 20:16  DOWN    7 @ 72c  stake      5  result UP       -5.14  total -11382.81
-  Sun 15 20:32  DOWN    8 @ 71c  stake      6  result DOWN     +2.20  total -11380.61
-  Sun 15 20:46  UP   3120 @ 15c  stake    472  result UP    +2620.05  total  -8760.56
-  Sun 15 21:06  DOWN  624 @ 79c  stake    492  result UP     -499.60  total  -9260.16
-  Sun 15 21:20  DOWN    8 @ 71c  stake      6  result DOWN     +2.20  total  -9257.96
-  Sun 15 21:32  DOWN  624 @ 79c  stake    492  result DOWN   +124.48  total  -9133.48
-  Sun 15 21:47  DOWN  623 @ 79c  stake    492  result UP     -499.35  total  -9632.83
-  Sun 15 22:30  DOWN  624 @ 79c  stake    492  result DOWN   +124.48  total  -9508.35
-  Sun 15 22:46  DOWN  699 @ 70c  stake    489  result DOWN   +199.42  total  -9308.93
-  Sun 15 23:00  DOWN  637 @ 77c  stake    492  result DOWN   +137.44  total  -9171.49
-  Sun 15 23:30  DOWN    7 @ 75c  stake      5  result DOWN     +1.65  total  -9169.84
-  Sun 15 23:47  DOWN    7 @ 72c  stake      5  result DOWN     +1.86  total  -9167.98
-  Mon 16 00:00  DOWN  699 @ 70c  stake    489  result DOWN   +199.42  total  -8968.56
-  Mon 16 00:16  UP      7 @ 74c  stake      5  result UP       +1.72  total  -8966.84
-  Mon 16 00:32  UP      7 @ 72c  stake      5  result UP       +1.86  total  -8964.98
-  Mon 16 00:45  UP      8 @ 66c  stake      5  result UP       +2.59  total  -8962.39
   Mon 16 01:00  UP   2046 @ 19c  stake    393  result DOWN   -414.82  total  -9377.21
   Mon 16 01:15  UP      8 @ 69c  stake      6  result UP       +2.36  total  -9374.85
   Mon 16 01:30  DOWN    8 @ 70c  stake      6  result UP       -5.72  total  -9380.57
@@ -757,5 +707,32 @@ Traceback (most recent call last):
                               ~~~~~~~~~~~~~~~~~~~~^^^^^
 KeyError: 'h'
 HTTP /hist points: 
+(exit 0)
+```
+
+## 2026-12-19 01:25:03 tasks/queue/205-cockpit-verify2.sh
+```
+--- sample 1
+cockpit: {'ticker': 'KXBTC15M-26DEC190230-30', 'strike': 47070.38, 'close_ep': 1797665400, 'yes_bid': 86.0, 'yes_ask': 87.0, 'volume': 3482837.7, 'oi': 818598.35, 'last': 0.64, 'state': 'open', 'age_book': 0.0}
+checks: [['Bid is below ask', True, '86.0 / 87.0'], ["Book matches Kalshi's market list", False, 'differs by 22.0 cents (list can lag)'], ['Down price = 100 minus Up price', False, 'Down bid 13.0 vs 35.0'], ['Round ends on a quarter hour', True, '07:30 UTC'], ["Target equals last round's final average", True, 'target 47070.38, last final 47070.38'], ['Book is fresh', True, '0.0 s old']]
+prev: {'ticker': 'KXBTC15M-26DEC190215-15', 'result': 'yes', 'final': 47070.38, 'strike': 47024.75, 'close_ep': 1797664500}
+trades: [{'t': 1797665252.102111, 'n': 0.67, 'yes': 86.0, 'side': 'no'}, {'t': 1797665252.101614, 'n': 12.05, 'yes': 86.0, 'side': 'no'}]
+kalshi raw book: best yes bid 91.4 best no bid 8.5 => yes ask 91.5
+kalshi market: strike 47070.38 volume 3639506.29 oi 815018.11 last 0.7900 close 2026-12-19T07:30:00Z
+--- sample 2
+cockpit: {'ticker': 'KXBTC15M-26DEC190230-30', 'strike': 47070.38, 'close_ep': 1797665400, 'yes_bid': 95.3, 'yes_ask': 95.4, 'volume': 3751892.29, 'oi': 806761.91, 'last': 0.86, 'state': 'open', 'age_book': 0.0}
+checks: [['Bid is below ask', True, '95.3 / 95.4'], ["Book matches Kalshi's market list", False, 'differs by 10.3 cents (list can lag)'], ['Down price = 100 minus Up price', False, 'Down bid 4.6 vs 14.0'], ['Round ends on a quarter hour', True, '07:30 UTC'], ["Target equals last round's final average", True, 'target 47070.38, last final 47070.38'], ['Book is fresh', True, '0.0 s old']]
+prev: {'ticker': 'KXBTC15M-26DEC190215-15', 'result': 'yes', 'final': 47070.38, 'strike': 47024.75, 'close_ep': 1797664500}
+trades: [{'t': 1797665256.97255, 'n': 868.15, 'yes': 94.4, 'side': 'no'}, {'t': 1797665256.97255, 'n': 362.35, 'yes': 94.4, 'side': 'no'}]
+kalshi raw book: best yes bid 95.6 best no bid 4.3 => yes ask 95.7
+kalshi market: strike 47070.38 volume 3751892.29 oi 806761.91 last 0.8600 close 2026-12-19T07:30:00Z
+--- sample 3
+cockpit: {'ticker': 'KXBTC15M-26DEC190230-30', 'strike': 47070.38, 'close_ep': 1797665400, 'yes_bid': 97.0, 'yes_ask': 97.1, 'volume': 3751892.29, 'oi': 806761.91, 'last': 0.86, 'state': 'open', 'age_book': 0.0}
+checks: [['Bid is below ask', True, '97.0 / 97.1'], ["Book matches Kalshi's market list", False, 'differs by 12.0 cents (list can lag)'], ['Down price = 100 minus Up price', False, 'Down bid 2.9 vs 14.0'], ['Round ends on a quarter hour', True, '07:30 UTC'], ["Target equals last round's final average", True, 'target 47070.38, last final 47070.38'], ['Book is fresh', True, '0.0 s old']]
+prev: {'ticker': 'KXBTC15M-26DEC190215-15', 'result': 'yes', 'final': 47070.38, 'strike': 47024.75, 'close_ep': 1797664500}
+trades: [{'t': 1797665261.885787, 'n': 1.39, 'yes': 97.1, 'side': 'yes'}, {'t': 1797665261.885787, 'n': 3.23, 'yes': 97.1, 'side': 'yes'}]
+kalshi raw book: best yes bid 96.6 best no bid 3.3000000000000003 => yes ask 96.7
+kalshi market: strike 47070.38 volume 3751892.29 oi 806761.91 last 0.8600 close 2026-12-19T07:30:00Z
+HTTP /hist points: 321
 (exit 0)
 ```
