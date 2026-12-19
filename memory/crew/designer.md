@@ -7,7 +7,7 @@ Fix the Starship and unify the look. (1) Audit index.html (the Starship, 1800 li
 
 ## Checklist (check each run; update the date when you actually researched it)
 - Starship glitch audit: started 2026-12-19 (list below). Next: click test at every zoom, swipe test end to end, bring Kalshi Office, Jarvis Lab, Design Studio and Tinker's Workshop up to the Captain's Office level
-- Theme previews: not started
+- Theme previews: made 2026-12-19 (run 3), images in memory/crew/designer-previews/ (warm-glass.png, apple-crystal-fog.png, dark-gold.png); waiting for Kylar's pick, theme NOT switched
 - Multi-agent visualization research: never
 
 ## Board
@@ -47,7 +47,9 @@ Run once a week unless Kylar says otherwise.
 8. F The page had no viewport meta tag, so iPhones laid it out 980 px wide and shrank it: tiny clock and text, camera maths using the wrong width. Added the tag; clock and chip now readable.
 9. O The Librarian's click area covers the Librarian shelf while she walks past it (animated, acceptable; leave unless Kylar complains).
 10. F Clock was not clickable (pointer-events none); now long-press works for the glitch beacon.
-6. O Theme previews (warm glass, Apple-crystal fog, dark gold) not made yet.
+6. F Theme previews made 2026-12-19 (mock screens with the same room card, menu, panel and chips in each theme). Kylar's pick still open (see waiting.md); do not switch before it.
+11. O VERIFIED 2026-12-19 by screenshot at phone 390x780: Design Studio has one desk, one board, two chairs and a bare floor next to the Captain's Office (flag, lamp, mission board, candle, rug, many props). Same gap as item 3; fill with furniture next run.
+12. O NOT CONFIRMED whether it matters: the page asks fonts.googleapis.com, which the sandbox blocks (403); the page still renders with zero errors. Kylar's phone is not blocked, so no change.
 
 ## TEST LOG (continued)
 - 2026-12-19 Muse: Chrome headless, phone 390x780 and 430x930 (touch) and desktop 1280x800. Whole ship fits at every size; all 10 rooms render (hulls: conference to Tinker's Workshop); flying to each room works; forced Wi-Fi outage then wake ran with zero page errors; node --check passed on all script blocks. Not yet done: per-zoom click test, finger-drag swipe test. Fixed: items 1 and 2 above.
@@ -55,3 +57,5 @@ Run once a week unless Kylar says otherwise.
 
 ## GLITCH BEACON (built 2026-12-19)
 Long-press the clock on the Starship page for about 0.8 s. The page posts camera, zoom, open panel, visible rooms, last 8 page errors and shape count to the Pi (port 8099, /beacon, handler added to voice/phone_voice.py, last 20 kept in voice-data/starship-beacon.json). tasks/status_report.sh copies the newest 8 into memory/inbox/starship-beacon.md, so Claude reads it from the repo. The clock shows REPORT SENT, NO PI LINK or SEND FAILED. It needs the Pi to pull this commit and phone-voice to restart (Echo/Captain: restart service phone-voice once). Not yet included: a picture; browsers cannot capture the screen, so Kylar should also drop an iPhone screen recording in the chat.
+
+- 2026-12-19 Muse run 3 (14:48 Central): no change to index.html this run. Headless Chrome at phone 390x780 (touch) and desktop 1280x800: 2612 SVG shapes drawn, zero page errors, flew to Captain, Kalshi, Jarvis, Design and Tinker rooms with zero errors, node --check passed on all 4 script blocks. Screenshots compared Captain's Office to Design Studio: confirmed glitch 3/11 (sparse rooms). Made the 3 theme previews. Not done: mid/max zoom click tests, pan-then-tap, furniture for the four sparse rooms.

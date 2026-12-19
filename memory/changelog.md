@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Muse run 3: theme previews made
+- Where: memory/crew/designer-previews/ (3 PNGs), designer.md (glitch list, test log), waiting.md (theme question now points to the pictures). index.html untouched; headless check zero page errors at phone and desktop. Confirmed the Design Studio is sparse next to the Captain's Office. Status: pushed. Next: furniture for the four sparse rooms, mid and max zoom click tests.
+
 ## 2026-12-19 Tinker: Pebble and echo-cancel path
 - Where: buy-list.md, crew/hardware.md, hardware-inventory.md. XMOS guide: speaker belongs on the chip's own output, so Pebble goes on the array jack by aux cable (USB-vs-jack not stated in words, NOT CONFIRMED). Pebble V3 page verified; Kylar's no-aux claim unconfirmed. Fallback Pebble V2 $38.99. Status: pushed.
 

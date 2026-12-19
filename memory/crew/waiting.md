@@ -4,7 +4,7 @@ Captain duty: when Kylar answers (voice or text), write the answer under the ite
 
 ## OPEN
 - Ledger: Go-ahead before any real-money automation. Suggested: stay OFF until the practice wallets show a profit over 100+ rounds.
-- Muse: Pick a theme (warm glass / Apple-crystal fog / dark gold) when previews arrive.
+- Muse: Pick a theme. Previews are ready: memory/crew/designer-previews/warm-glass.png, apple-crystal-fog.png, dark-gold.png (same screen in each skin). Say 'warm glass', 'fog' or 'dark gold'. Nothing changes until you pick.
 - Tinker: Order the ReSpeaker XVF3800 mics now (ships online); tell Tinker anything you own that is missing from the shelf.
 - Penny: Your Claude usage page figure for the trial meter (now and then).
 
