@@ -1,6 +1,9 @@
 # Changelog: what Claude did (newest first)
 
 
+## 2026-12-19 04:52 Ladder betting window set to the first 8 minutes
+- Where: markets/ladder.py stop_adding 360 -> 420 s left; kalshi-ai.md. Status: pushed, Pi picks it up on its own.
+
 ## 2026-12-19 02:45 Ladder backtest result + audit
 - Ladder backtest on 768 recent rounds: all five variants lost (-27% to -39% ROI). Live practice wallets keep running. Audit of the voice session: crowd wallets (v_prev, v_prev45, v_mom15, v_consensus), Me/Agent tabs, agent on/off switch, all-markets recorder, Polymarket recorder, trade history pull are NOT built yet (only filed). Built and live: Cockpit, fast Kalshi feed, ladder wallets, book1s recorder.
 

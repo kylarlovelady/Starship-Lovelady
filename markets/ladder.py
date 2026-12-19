@@ -17,11 +17,11 @@ STEP_USD = 1.0
 MAX_LEVEL = 50          # no steps above 50x (2 cents)
 
 VARIANTS = {
-    "lad_fix2":      {"mode": "fix", "tp": 2.0, "trail": 0.0, "be_arm": 0.0, "stop_adding": 360},
-    "lad_trail20":   {"mode": "trail", "tp": 2.0, "trail": 0.20, "be_arm": 0.0, "stop_adding": 360},
-    "lad_trail20_be": {"mode": "trail", "tp": 2.0, "trail": 0.20, "be_arm": 1.5, "stop_adding": 360},
-    "lad_trail35_be": {"mode": "trail", "tp": 2.0, "trail": 0.35, "be_arm": 1.5, "stop_adding": 360},
-    "lad_hold":      {"mode": "hold", "tp": 0.0, "trail": 0.0, "be_arm": 0.0, "stop_adding": 360},
+    "lad_fix2":      {"mode": "fix", "tp": 2.0, "trail": 0.0, "be_arm": 0.0, "stop_adding": 420},
+    "lad_trail20":   {"mode": "trail", "tp": 2.0, "trail": 0.20, "be_arm": 0.0, "stop_adding": 420},
+    "lad_trail20_be": {"mode": "trail", "tp": 2.0, "trail": 0.20, "be_arm": 1.5, "stop_adding": 420},
+    "lad_trail35_be": {"mode": "trail", "tp": 2.0, "trail": 0.35, "be_arm": 1.5, "stop_adding": 420},
+    "lad_hold":      {"mode": "hold", "tp": 0.0, "trail": 0.0, "be_arm": 0.0, "stop_adding": 420},
 }
 
 
