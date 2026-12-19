@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 15:30 Seeed case version is backordered (Jan 13, 2027)
+- Where: buy-list.md. Captain pick withdrawn; plain version arrival still NOT CONFIRMED. Status: pushed.
+
 ## 2026-12-19 15:20 Seeed stock view from Kylar's recording
 - Where: buy-list.md. Case version SKU 114993701 has US warehouse flag. Status: pushed.
 
