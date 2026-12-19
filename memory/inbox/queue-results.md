@@ -1,22 +1,4 @@
-', 'ticker', 'v', 'why']
-== sim_windows.jsonl
-  keys: ['hold_pnl', 'hour', 'outcome', 'pnl', 'src', 'staked', 'strat', 't', 'trades']
-== calls.jsonl
-  keys: ['call', 'conf', 'hi', 'kalshi_yes', 'lo', 'locked_at', 'outcome', 'pnl', 'price0', 'price1', 'score', 'signals(exit 0)
-```
-
-## 2026-11-16 04:37:01 tasks/queue/121-regime-days-fixed.sh
-```
-# Kalshi regime days (queue 121, Mon 16 04:37, practice money only)
-
-```
-REGIME DAYS (pretend money, fees in). Run Mon 16 04:37
-label rule: wild = day range 4%+ or hourly vol 0.5%+; trending = range 2.2%+ and mostly one direction; else calm
-
-day         label       move%  range%  vol/h  s250 pnl   news(n/bad/shock)
-2026-10-06  trending    -2.56    3.26   0.40        +0   0/0/0
-2026-10-07  calm        -1.76    2.18   0.32        +0   1/0/0
-2026-10-08  calm        -0.50    3.23   0.42        +0   2/0/0
+0/0
 2026-10-09  calm        +0.43    1.23   0.26        +0   1/0/0
 2026-10-10  calm        +0.40    0.62   0.12        +0   0/0/0
 2026-10-11  calm        +1.29    1.37   0.23        +0   0/0/0
@@ -742,4 +724,21 @@ keys ['close_time', 'floor_strike', 'last_price_dollars', 'ticker', 'volume_fp',
 ```
 
 ## 2026-12-19 02:28:01 tasks/queue/209-ladder-backtest2.sh
+```
+reading ticks-20261211.jsonl.gz
+reading ticks-20261212.jsonl.gz
+reading ticks-20261213.jsonl.gz
+reading ticks-20261214.jsonl.gz
+reading ticks-20261215.jsonl.gz
+reading ticks-20261216.jsonl.gz
+reading ticks-20261217.jsonl.gz
+reading ticks-20261218.jsonl.gz
+reading ticks-20261219.jsonl
+rounds replayed: 768
+lad_fix2         rounds traded  768 wins  427 profit  -1711.23 invested   6017.58 ROI -28.4%
+lad_trail20      rounds traded  768 wins  406 profit  -2156.95 invested   6017.58 ROI -35.8%
+lad_trail20_be   rounds traded  768 wins  343 profit  -1896.65 invested   5844.79 ROI -32.5%
+lad_trail35_be   rounds traded  768 wins  338 profit  -2291.44 invested   5844.79 ROI -39.2%
+lad_hold         rounds traded  768 wins  355 profit  -1628.76 invested   6044.75 ROI -26.9%
+(exit 0)
 ```

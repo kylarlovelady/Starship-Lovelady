@@ -2,7 +2,7 @@
 Freshness = the git commit time of this file. Ages below are counted at the moment of the snapshot.
 
 ## Pi
-- up 4 weeks, 2 days, 15 hours, 12 minutes; temp 45.0'C; throttled flags 0x0 (0x0 is clean); memory 35%; disk 14%
+- up 4 weeks, 2 days, 15 hours, 12 minutes; temp 44.4'C; throttled flags 0x0 (0x0 is clean); memory 33%; disk 14%
 
 ## Services
 - active: market-agent, phone-voice, tailscaled, docker, hub-dashboard, hub-devices, hub-kdp, hub-lights, hub-memlog, hub-oled, hub-outage, hub-satellite, hub-voice, hub-watchdog
@@ -11,7 +11,7 @@ Freshness = the git commit time of this file. Ages below are counted at the mome
 - containers: alarmd Up 3 days; openwakeword Up 3 days; whisper Up 4 weeks (healthy); piper Up 4 weeks (healthy); pihole Up 4 weeks (healthy); homeassistant Up 3 days
 
 ## Sync and schedule
-- Pi repo copy at: fb3fbafc 6 minutes ago: Ladder backtest: last 10 days, 1 quote/s; queue 210
+- Pi repo copy at: e6dc61a8 10 seconds ago: Jarvis notes and feedback summary sync
 - last notes sync result: notes pushed to the repo
 - cron jobs (script names): crew-update.sh, market-watchdog, market-supervisor, market-lab, memory_sync.sh, starship-alerts, kalshi-data-sync, task-queue, series-catalog, jarvis-mic, jarvis-watch
 
