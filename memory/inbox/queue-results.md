@@ -1,82 +1,4 @@
-0/0
-2026-10-09  calm        +0.43    1.23   0.26        +0   1/0/0
-2026-10-10  calm        +0.40    0.62   0.12        +0   0/0/0
-2026-10-11  calm        +1.29    1.37   0.23        +0   0/0/0
-2026-10-12  calm        -0.94    3.62   0.37        +0   0/0/0
-2026-10-13  calm        +0.42    1.39   0.35        +0   2/0/0
-2026-10-14  wild        -2.47    4.05   0.55        +0   1/0/0
-2026-10-15  calm        +0.63    3.31   0.46        +0   1/0/0
-2026-10-16  calm        -1.06    2.45   0.37        +0   1/1/1
-2026-10-17  calm        +0.25    1.22   0.20        +0   0/0/0
-2026-10-18  calm        +1.24    2.53   0.29        +0   0/0/0
-2026-10-19  calm        -0.57    2.26   0.34        +0   0/0/0
-2026-10-20  calm        +0.90    2.35   0.38        +0   1/0/0
-2026-10-21  calm        +0.01    2.73   0.39        +0   1/0/0
-2026-10-22  trending    -1.60    2.36   0.33        +0   0/0/0
-2026-10-23  calm        -0.96    1.71   0.33        +0   1/0/0
-2026-10-24  calm        +0.10    2.17   0.29        +0   0/0/0
-2026-10-25  calm        -1.01    1.81   0.34        +0   0/0/0
-2026-10-26  calm        -0.51    1.43   0.35        +0   0/0/0
-2026-10-27  calm        +1.44    2.15   0.31        +0   1/0/0
-2026-10-28  calm        -0.82    2.45   0.35        +0   1/1/0
-2026-10-29  wild        -2.67    6.70   0.60        +0   2/0/1
-2026-10-30  trending    -1.57    2.97   0.43        +0   1/0/0
-2026-10-31  calm        +0.77    0.84   0.16        +0   0/0/0
-2026-11-01  calm        +0.69    1.32   0.23        +0   0/0/0
-2026-11-02  trending    -2.13    2.28   0.38        +0   0/0/0
-2026-11-03  trending    +1.52    2.92   0.43        +0   1/0/0
-2026-11-04  wild        +3.26    4.12   0.51        +0   0/0/0
-2026-11-05  wild        -5.90    6.69   0.61        +0   2/1/0
-2026-11-06  calm        +0.53    1.42   0.39        +0   0/0/0
-2026-11-07  calm        -0.31    0.78   0.12      +885   0/0/0
-2026-11-08  trending    -1.74    2.74   0.47      +351   0/0/0
-2026-11-09  calm        +0.39    2.32   0.44      -295   1/0/0
-2026-11-10  calm        -1.12    2.84   0.47     -3097   6/1/0
-2026-11-11  calm        -0.39    1.73   0.42      +597   8/0/0
-2026-11-12  wild        -7.38    7.54   0.55     -1809   39/5/2
-2026-11-13  wild        -1.50    5.01   0.62      -245   93/21/10
-2026-11-14  wild        -3.99    7.95   0.82     -1375   50/10/4
-2026-11-15  wild        +0.23    3.19   0.66      -956   308/111/69
-
-STRATEGY BY KIND OF DAY: total profit (rounds) | profit per round
- CALM (27 days)
-   v_hold_s250                -1911 ( 291) |  -6.57 per round
-   v_hold_s250_cheap100       -1582 ( 198) |  -7.99 per round
-   v_hold_s250_agree          -2251 ( 176) | -12.79 per round
-   v_hold_s100                 -963 ( 291) |  -3.31 per round
-   hold                        -126 ( 436) |  -0.29 per round
-   v_edge10_s100              +1917 (  70) | +27.38 per round
-   v_hold_s500                -4502 ( 291) | -15.47 per round
- TRENDING (6 days)
-   v_hold_s250                 +351 (  95) |  +3.69 per round
-   v_hold_s100                  +17 (  95) |  +0.17 per round
-   hold                        -228 ( 188) |  -1.21 per round
-   v_hold_s500                +1219 (  95) | +12.83 per round
- WILD (8 days)
-   v_hold_s250                -4385 ( 346) | -12.67 per round
-   v_hold_s250_cheap100       -1810 ( 346) |  -5.23 per round
-   v_hold_s250_agree          -2514 ( 304) |  -8.27 per round
-   v_hold_s100                -1307 ( 346) |  -3.78 per round
-   hold                         -47 ( 533) |  -0.09 per round
-   v_edge10_s100              -1080 ( 123) |  -8.78 per round
-   v_hold_s500                -5885 ( 346) | -17.01 per round
-
-(few days per kind means this is a first look only; judge by unseen days.)
-
----- data file field names (keys only) ----
-== calls.jsonl
-  keys: ['call', 'conf', 'hi', 'kalshi_yes', 'lo', 'locked_at', 'outcome', 'pnl', 'price0', 'price1', 'score', 'signals', 'src', 'start', 'strike', 'ticker']
-   signals -> ['bigtrades', 'book', 'fng', 'funding', 'levels', 'momentum', 'news', 'trend_1h', 'trend_24h', 'trend_4h', 'trend_7d', 'trend_h', 'trend_w', 'whales']
-```
-(exit 0)
-```
-
-## 2026-11-16 04:43:02 tasks/queue/122-check-wild-variant.sh
-REFUSED: header must be '#!/bin/bash' then '# QUEUE-OK'
-
-## 2026-11-22 21:10:02 tasks/queue/123-kdp-soft-pink.sh
-```
-KDP black-gold + pink build started in the background (log ~/kdp-build-g.log)
+ground (log ~/kdp-build-g.log)
 (exit 0)
 ```
 
@@ -740,5 +662,63 @@ lad_trail20      rounds traded  768 wins  406 profit  -2156.95 invested   6017.5
 lad_trail20_be   rounds traded  768 wins  343 profit  -1896.65 invested   5844.79 ROI -32.5%
 lad_trail35_be   rounds traded  768 wins  338 profit  -2291.44 invested   5844.79 ROI -39.2%
 lad_hold         rounds traded  768 wins  355 profit  -1628.76 invested   6044.75 ROI -26.9%
+(exit 0)
+```
+
+## 2026-12-19 05:19:03 tasks/queue/211-ledger-judge.sh
+```
+== live ladder wallets (collector /ladder) ==
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    d=json.load(sys.stdin)
+  File "/usr/lib/python3.13/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+== practice leaderboard (head) ==
+LEADERBOARD (pretend money, after fees). Run Sat 19 05:19. 338490 practice trade rows, 115 strategies.
+
+A) RANKED by profit per dollar staked (best first). 'last14' = last 14 days. 'ret' = profit / total staked.
+  strategy                       rounds     profit   win%   avg/rnd  ret%   1st half   2nd half     r14     last14 last round
+  v_mom3_100                        103      +1125    71%    +10.93 +11.4%       -664      +1789     103      +1125 Fri 18 22:50
+  v_x76521521                       194       +291    56%     +1.50 +6.9%       +181       +110     194       +291 Sat 19 03:30
+  v_x76521532                       197       +112    56%     +0.57 +3.2%        +35        +77     197       +112 Sat 19 03:30
+  v_x12512272                       213       +151    54%     +0.71 +3.0%       +329       -177     213       +151 Sat 19 03:30
+  v_hold_s100_nypm                   30        +52    50%     +1.72 +2.6%       -184       +235      30        +52 Fri 18 14:45
+  v_hold_s100_wkend                  37        +43    59%     +1.16 +2.0%       -160       +203      37        +43 Sat 19 03:30
+  v_x48507312                       193        -35    56%     -0.18 -0.9%         +4        -40     193        -35 Sat 19 03:30
+  v_x84517132                       190        -41    56%     -0.22 -1.1%         -1        -40     190        -41 Sat 19 03:30
+  v_x60222031                      1751       -705    48%     -0.40 -1.7%       -130       -575       0         +0 Sat 28 07:07
+  v_x8220762                       1769       -831    45%     -0.47 -2.0%       -510       -322       0         +0 Sat 28 07:07
+  v_x12229262                      1741       -800    59%     -0.46 -2.7%       -135       -666       0         +0 Sat 28 07:07
+  v_x64216772                      1788       -381    59%     -0.21 -3.0%        +94       -475       0         +0 Sat 28 07:07
+  v_x28219982                      1790       -946    53%     -0.53 -3.0%       -266       -680       0         +0 Sat 28 07:07
+  v_x96220861                      1762      -1577    46%     -0.90 -3.3%       -782       -796       0         +0 Sat 28 07:07
+  v_x60222032                      1762       -412    59%     -0.23 -3.3%        +50       -462       0         +0 Sat 28 07:07
+  v_x68220542                      1681       -995    53%     -0.59 -3.5%       -374       -621       0         +0 Thu 26 21:45
+  v_x64216771                      1453      -1993    48%     -1.37 -3.6%      -1089       -904       0         +0 Sun 22 20:38
+  v_x68220541                      1760      -2343    44%     -1.33 -3.7%      -1617       -726       0         +0 Sat 28 07:09
+  v_x40223631                      1749       -454    59%     -0.26 -3.7%         +0       -454       0         +0 Sat 28 07:07
+  v_edge10_s100_dd                  809       -954    33%     -1.18 -3.7%        -33       -921       9       -195 Sat 05 13:00
+  v_x20503541                       190       -170    51%     -0.89 -3.9%       -182        +13     190       -170 Sat 19 03:30
+== book1s recorder size ==
+-rw-r--r-- 1 kylarlovelady kylarlovelady 325599 Dec 19 05:15 /home/kylarlovelady/market-data/book1s.jsonl
+13 /home/kylarlovelady/market-data/book1s.jsonl
+(exit 0)
+```
+
+## 2026-12-19 05:19:39 tasks/queue/211-stt-cloud-vs-local.sh
+```
+done
 (exit 0)
 ```
