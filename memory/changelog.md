@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 16:35 Wide camera idea filed
+- Where: ideas.md (living-room fisheye + Frigate). Status: pushed. Tinker to pick the exact Pi 5 camera.
+
 ## 2026-12-19 16:20 Presence sensor research
 - Where: ideas.md (living-room MR60BHA2, false-trigger notes). Status: pushed.
 
