@@ -1,12 +1,4 @@
-ue/124-kdp-softer-pink.sh
-```
-KDP black-gold + pink build started in the background (log ~/kdp-build-g.log)
-(exit 0)
-```
-
-## 2026-11-22 21:58:01 tasks/queue/125-kdp-bubblegum.sh
-```
-KDP black-gold + pink build started in the background (log ~/kdp-build-h.log)
+ld started in the background (log ~/kdp-build-h.log)
 (exit 0)
 ```
 
@@ -722,5 +714,13 @@ done
 ## 2026-12-19 05:22:03 tasks/queue/212-alarm-facts.sh
 ```
 done
+(exit 0)
+```
+
+## 2026-12-19 06:01:02 tasks/queue/211-starship-copy.sh
+```
+/home/kylarlovelady/starship/index.html /home/kylarlovelady/crew-web/index.html differ: byte 35103, line 430
+copied new index.html
+4
 (exit 0)
 ```
