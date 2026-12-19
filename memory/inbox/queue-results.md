@@ -1,8 +1,4 @@
-ground (log ~/kdp-build-g.log)
-(exit 0)
-```
-
-## 2026-11-22 21:25:02 tasks/queue/124-kdp-softer-pink.sh
+ue/124-kdp-softer-pink.sh
 ```
 KDP black-gold + pink build started in the background (log ~/kdp-build-g.log)
 (exit 0)
@@ -718,6 +714,12 @@ A) RANKED by profit per dollar staked (best first). 'last14' = last 14 days. 're
 ```
 
 ## 2026-12-19 05:19:39 tasks/queue/211-stt-cloud-vs-local.sh
+```
+done
+(exit 0)
+```
+
+## 2026-12-19 05:22:03 tasks/queue/212-alarm-facts.sh
 ```
 done
 (exit 0)
