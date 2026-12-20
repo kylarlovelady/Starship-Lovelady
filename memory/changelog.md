@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 Kalshi scout run
+- Where: memory/kalshi-research.md (new Scout log). Ten public pages read; 10 signals ranked, each marked with our wallet (or not built) and a test idea. No independent after-fee evidence found; chudi.dev paper replays again lost. Public web only, no code changed, live trading untouched. Status: pushed.
+
 ## 2026-12-20 12:35 Voice-call items filed (they had NOT landed)
 - Where: crew/README.md (own-list rule), kalshi.md, jarvis.md, amazon-kdp.md, truck-project.md, ideas.md (printer), new crew/kdp.md and crew/librarian.md. Status: pushed.
 
