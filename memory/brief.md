@@ -1,3 +1,6 @@
+# Quartermaster heads-up (Penny, 2026-12-19 evening)
+Agent spend is about $14.50 so far and about $7.90 a day (both estimates, not confirmed). At that pace the $25 stop is hit around Dec 21 to 22. Nothing is paused yet. Please tell Penny your Claude usage page figure and say yes or no to running Ledger every 8 hours and Echo every 12 hours (details in crew/quartermaster.md).
+
 # Morning brief, Sat 2026-12-19 (written by the daily check)
 
 ## What happened since yesterday

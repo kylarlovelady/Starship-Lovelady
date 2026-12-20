@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 20:15 Penny audit 1: est $14.50 spent, about $7.90 a day
+- Where: crew/vault.md, crew/quartermaster.md, brief.md. Under the $25 cutoff so nothing paused, but the pace hits $25 around Dec 21 to 22 (est, NOT CONFIRMED). Three savings ideas on Penny's board. Status: pushed.
+
 ## 2026-12-19 Echo run 5: clip lengths explained (likely), queue 217
 - Where: crew/jarvis.md, tasks/queue/217-clip-length-cause.sh. Queue 215 shows speech ends 2 to 8 s in but clips run 9 to 50 s; the gap matches local Whisper wait time, so cloud STT is probably the main speed fix (NOT CONFIRMED until 217). 217 is read-only (bash -n ok, deny-list filter ok). Status: pushed; results next run.
 
