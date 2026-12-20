@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 Ledger run 11: v_multi100 multi-scale trend wallet built, Pi still quiet
+- Where: markets/sim.py (new practice wallet v_multi100, CANDLE mode 10, helper _multiscale), memory/crew/kalshi.md, projects.md. Bigger trend (4 h, 24 h, 7 d, 30 d) sets the bias, short scales (round move, 5 and 15 min) time the entry, fights the bigger trend only on a strong move. 3 h, 6 h, 12 h and 2-week scales NOT built yet (need collector.py). Nothing to judge: no Pi sync commit since 12-19 18:30 and queues 218 to 221 have no results (cause NOT CONFIRMED). py_compile ok, tested on made-up data; practice money only, live trading off. Status: pushed; judge at 100 rounds against v_mom15_100.
+
 ## 2026-12-20 Muse run 4: furnished the four sparse offices
 - Where: index.html (new officeDecor), crew/designer.md, crew/designer-previews/studio-after-furniture.png. Kalshi Office, Jarvis Lab, Design Studio and Tinker's Workshop got plants, side table, floor lamp, door mat and one signature prop each. Headless Chrome phone and desktop: zero page errors, node --check ok. Theme NOT switched. Status: pushed.
 

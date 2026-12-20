@@ -111,6 +111,7 @@ VARIANTS = {
     "v_late100": ('Crowd test (2026-12-20, Ledger): bet $100 WITH the BTC move since the round opened (0.08% or more) checked late, at minute 10, 11 and 12, only if the side costs 92c or less, hold to the end (late certainty)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 7, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_early100": ('Crowd test (2026-12-20, Ledger): bet $100 WITH the BTC move since the round opened (0.03% or more) checked early, at minute 2, 3, 4 and 5, hold to the end (timing test)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 8, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_lag100": ('Crowd test (2026-12-20, Ledger): LAG test, bet $100 WITH the BTC move since the round opened (0.05% or more, checked at minutes 3 to 10) but ONLY while that side still costs 60c or less, i.e. Kalshi has not priced the move in yet; hold to the end', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 9, 'MAX_TRADES': 1, 'RAW': 1}),
+    "v_multi100": ('Multi-scale trend test (2026-12-20, Ledger, Kylar top priority): the bigger trend (4 h, 24 h, 7 d, 30 d) sets the bias, the short scales (round move, 5 min, 15 min) time the entry; bets $100 WITH the BTC move since the round opened (0.04% or more, minutes 3 to 8) when it agrees with the bigger trend, and only fights the bigger trend on a strong move (0.12% or more); hold to the end. Same entry signal as v_mom15_100, so the two are a clean A/B', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 10, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_prev45_100": ('Crowd test (2026-12-19, Ledger): same as v_prev100 but only when that side costs 45c or less (PREVIOUS_2)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 4, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_hold_s100_nyam": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York mornings 9:30 to 12 (the best session in the study)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 9.5, 'GATE_TO': 12.0}),
     "v_hold_s100_nypm": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York afternoons 12 to 4 pm (the worst session; control to see if it keeps losing)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 12.0, 'GATE_TO': 16.0}),
@@ -143,7 +144,7 @@ VARIANTS = {
 }
 # CLEANUP (Kylar 2026-11-28): weeks of tests, almost all lost after fees (see memory/kalshi-retired.md). Only this short list keeps trading.
 # Everything else stays defined in VARIANTS_RETIRED (nothing deleted) and its history stays in trades.jsonl. To bring one back, add its key here.
-KEEP_VARIANTS = {"v_mult25_raw", "v_engulf100", "v_mom3_100", "v_prev100", "v_prev45_100", "v_mom15_100", "v_consensus100", "v_late100", "v_early100", "v_lag100", "v_hold_s100_nyam", "v_hold_s100_nypm", "v_hold_s100_wkend", "v_hold_s100_london", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_snipe"}
+KEEP_VARIANTS = {"v_mult25_raw", "v_engulf100", "v_mom3_100", "v_prev100", "v_prev45_100", "v_mom15_100", "v_consensus100", "v_late100", "v_early100", "v_lag100", "v_multi100", "v_hold_s100_nyam", "v_hold_s100_nypm", "v_hold_s100_wkend", "v_hold_s100_london", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_snipe"}
 VARIANTS_RETIRED = {k: v for k, v in VARIANTS.items() if k not in KEEP_VARIANTS}
 VARIANTS = {k: v for k, v in VARIANTS.items() if k in KEEP_VARIANTS}
 STRATS.update({k: v[0] for k, v in VARIANTS.items()})
@@ -910,8 +911,48 @@ def run_equity(a, bid, ask):
     return a["bal"] + (p["c"] * (bid if p["side"] == "UP" else 1 - ask) if p else 0.0)
 
 
-def _candle_side(sim, el, mode):
+def _multiscale(sim, el, sigs):
+    """Multi-scale trend test (2026-12-20, Ledger). Returns (side or None, one-line reason). Bigger trend sets the bias, short scales time the entry.
+    Scales read: round move and 5/15 min tape (short); trend_4h, trend_24h, trend_7d, trend_w = 30-day blend (big). 3 h, 6 h, 12 h, 2 week are NOT in the signal feed yet."""
+    mk = sim.get("mk") or {}
+    side = None; r0 = 0.0
+    for cp in (180, 240, 300, 360, 420, 480):
+        if cp <= el <= cp + 20:
+            try:
+                r0 = (mk[str(cp // 60)] - mk["0"]) / mk["0"]
+            except (KeyError, ZeroDivisionError):
+                continue
+            if abs(r0) >= 0.0004:
+                side = "UP" if r0 > 0 else "DOWN"
+                break
+    if side is None:
+        return None, "no short-scale move yet"
+    d = 1 if side == "UP" else -1
+    tape = sim.get("tape") or []
+    if tape:
+        now_t, now_p = tape[-1][0], tape[-1][1]
+        for secs in (300, 900):
+            old = _tape_at(tape, now_t - secs)
+            if old and tape[0][0] <= now_t - secs and old[1] and (now_p / old[1] - 1) * d < -0.0003:
+                return None, "%d-minute move points against the entry" % (secs // 60)
+    big = [(0.2, "trend_4h"), (0.3, "trend_24h"), (0.3, "trend_7d"), (0.2, "trend_w")]
+    num = den = 0.0
+    for w_, k in big:
+        v = (sigs.get(k) or {})
+        if v.get("ok") and v.get("score") is not None:
+            num += w_ * v["score"]; den += w_
+    bias = num / den if den else 0.0
+    if abs(bias) < 0.10 or bias * d > 0:
+        return side, "bigger trend %+.2f agrees or is flat" % bias
+    if abs(r0) >= 0.0012:
+        return side, "strong move %.2f%% fights the bigger trend %+.2f" % (100 * r0, bias)
+    return None, "bigger trend %+.2f says the other way and the move is not strong" % bias
+
+
+def _candle_side(sim, el, mode, sigs=None):
     """Candle test: the 1-minute closes of this round (minute marks 0..14) say UP, DOWN or nothing. Same rules as markets/tape_study.py."""
+    if mode == 10:   # multi-scale trend (see _multiscale)
+        return _multiscale(sim, el, sigs or {})[0]
     if mode == 8:   # early timing (2026-12-20, Ledger): bet WITH the BTC move since the round opened if it is 0.03% or more, checked only at minute 2, 3, 4 and 5 (tests whether the early minutes are the cheap, informative ones)
         mk = sim.get("mk") or {}
         for cp in (120, 180, 240, 300):
@@ -1216,7 +1257,7 @@ def step(S, now, win, window_len, price, strike, pm, kal, sigs, score, enabled, 
         elif w["first"] is None and w["trades"] == 0 and not _in_session(win):
             act = "skipped"; why += " Outside this strategy's trading hours (time-of-day test), so no new bet this round."
         elif CANDLE and w["first"] is None and w["trades"] == 0 and not a["pos"]:
-            _cs = _candle_side(sim, window_len - left, CANDLE)
+            _cs = _candle_side(sim, window_len - left, CANDLE, sigs)
             if _cs and CANDLE == 4 and ask_s(_cs) > 0.45:
                 _cs = None   # PREVIOUS_2: wait for a cheap price
             if _cs and CANDLE == 9 and ask_s(_cs) > 0.60:
