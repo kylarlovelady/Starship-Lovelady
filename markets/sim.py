@@ -109,6 +109,7 @@ VARIANTS = {
     "v_mom15_100": ('Crowd test (2026-12-19, Ledger): bet $100 WITH the BTC move since the round opened (0.04% or more, checked at minute 3, 5 and 7), hold to the end (MOM15)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 5, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_consensus100": ('Crowd test (2026-12-19, Ledger): same as v_mom15_100 but only when the side that won the last round agrees (CONSENSUS of two crowd signals)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 6, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_late100": ('Crowd test (2026-12-20, Ledger): bet $100 WITH the BTC move since the round opened (0.08% or more) checked late, at minute 10, 11 and 12, only if the side costs 92c or less, hold to the end (late certainty)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 7, 'MAX_TRADES': 1, 'RAW': 1}),
+    "v_early100": ('Crowd test (2026-12-20, Ledger): bet $100 WITH the BTC move since the round opened (0.03% or more) checked early, at minute 2, 3, 4 and 5, hold to the end (timing test)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 8, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_prev45_100": ('Crowd test (2026-12-19, Ledger): same as v_prev100 but only when that side costs 45c or less (PREVIOUS_2)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 4, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_hold_s100_nyam": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York mornings 9:30 to 12 (the best session in the study)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 9.5, 'GATE_TO': 12.0}),
     "v_hold_s100_nypm": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York afternoons 12 to 4 pm (the worst session; control to see if it keeps losing)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 12.0, 'GATE_TO': 16.0}),
@@ -141,7 +142,7 @@ VARIANTS = {
 }
 # CLEANUP (Kylar 2026-11-28): weeks of tests, almost all lost after fees (see memory/kalshi-retired.md). Only this short list keeps trading.
 # Everything else stays defined in VARIANTS_RETIRED (nothing deleted) and its history stays in trades.jsonl. To bring one back, add its key here.
-KEEP_VARIANTS = {"v_mult25_raw", "v_engulf100", "v_mom3_100", "v_prev100", "v_prev45_100", "v_mom15_100", "v_consensus100", "v_late100", "v_hold_s100_nyam", "v_hold_s100_nypm", "v_hold_s100_wkend", "v_hold_s100_london", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_snipe"}
+KEEP_VARIANTS = {"v_mult25_raw", "v_engulf100", "v_mom3_100", "v_prev100", "v_prev45_100", "v_mom15_100", "v_consensus100", "v_late100", "v_early100", "v_hold_s100_nyam", "v_hold_s100_nypm", "v_hold_s100_wkend", "v_hold_s100_london", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_snipe"}
 VARIANTS_RETIRED = {k: v for k, v in VARIANTS.items() if k not in KEEP_VARIANTS}
 VARIANTS = {k: v for k, v in VARIANTS.items() if k in KEEP_VARIANTS}
 STRATS.update({k: v[0] for k, v in VARIANTS.items()})
@@ -910,6 +911,17 @@ def run_equity(a, bid, ask):
 
 def _candle_side(sim, el, mode):
     """Candle test: the 1-minute closes of this round (minute marks 0..14) say UP, DOWN or nothing. Same rules as markets/tape_study.py."""
+    if mode == 8:   # early timing (2026-12-20, Ledger): bet WITH the BTC move since the round opened if it is 0.03% or more, checked only at minute 2, 3, 4 and 5 (tests whether the early minutes are the cheap, informative ones)
+        mk = sim.get("mk") or {}
+        for cp in (120, 180, 240, 300):
+            if cp <= el <= cp + 20:
+                try:
+                    r0 = (mk[str(cp // 60)] - mk["0"]) / mk["0"]
+                except (KeyError, ZeroDivisionError):
+                    continue
+                if abs(r0) >= 0.0003:
+                    return "UP" if r0 > 0 else "DOWN"
+        return None
     if mode == 7:   # late certainty (2026-12-20, Ledger): at minute 10, 11 or 12 bet WITH the BTC move since the round opened if it is 0.08% or more (the price entry cap is applied by the caller)
         mk = sim.get("mk") or {}
         for cp in (600, 660, 720):

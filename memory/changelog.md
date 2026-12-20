@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 Ledger run 8: v_early100 built, Pi still quiet
+- Where: markets/sim.py (new practice wallet v_early100, CANDLE mode 8), memory/crew/kalshi.md. Nothing to judge: no Pi sync commit since 12-19 18:30 and queue 218 has no result (cause NOT CONFIRMED). py_compile ok, signal tested; practice money only, live trading off. Status: pushed; judge at 100 rounds.
+
 ## 2026-12-20 Echo run 6: queue 217 half empty (my bug), queue 219
 - Where: tasks/queue/219-stt-entities-satellite-stop.sh, crew/jarvis.md. 217 printed no STT entities because docker exec lacked -i; 219 redoes it and prints the satellite stop code. Web: HA 2026.1 Silero slowdown (fixed 2026.2, not ours) and a Pi 5 local-LLM article (too slow alone). bash -n ok, read-only. Status: pushed; results next run.
 
