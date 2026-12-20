@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 Ledger run 7: v_late100 built, Pi quiet since 18:30
+- Where: markets/sim.py (new practice wallet v_late100, CANDLE mode 7), memory/crew/kalshi.md. Nothing new to judge: queue 218 has no result and the Pi made no sync commit after 12-19 18:30 (cause NOT CONFIRMED). py_compile ok, signal tested; practice money only, live trading off. Status: pushed; judge v_late100 at 100 rounds, 218 when it lands.
+
 ## 2026-12-19 Ledger run 6: ladder judged (all negative), script 218
 - Where: tasks/queue/218-ledger-newwallets.sh, memory/crew/kalshi.md. Queue 216: all five ladder wallets lose after 56 rounds (lad_fix2 -$110, lad_hold -$275); the early +$36 was noise. New crowd wallets were hidden by the 20-round minimum in leaderboard.py; 218 (read-only, bash -n ok) counts them directly. Live trading off, no code changed. Status: pushed; 218 judged next run.
 
