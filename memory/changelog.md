@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 Ledger run 9: Polymarket probe 221, Pi still quiet
+- Where: tasks/queue/221-ledger-polyprobe.sh, memory/crew/kalshi.md. Nothing to judge (no Pi commit since 12-19 18:30, queues 218 to 220 unanswered, cause NOT CONFIRMED). Sandbox cannot reach Polymarket, so 221 (read-only, bash -n ok) prints the real BTC 5m and 15m market shape on the Pi; recorder is built from it next run. Live trading off, no code paths changed. Status: pushed.
+
 ## 2026-12-20 Echo run 7: local AI research, queue 220
 - Where: tasks/queue/220-local-ai-capacity.sh, crew/jarvis.md. Pi still silent since 12-19 18:30 (no results for 217 to 219; cause NOT CONFIRMED). Read Kiwix sizes and Pi 5 model speeds (1B to 1.5B models about 10 tok/s, 3B about 5, too slow for voice). 220 checks the Pi's RAM, SSD space and disk speed. bash -n ok. Status: pushed; results next run.
 
