@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 17:05 Pi offline, queue 222
+- Where: tasks/queue/222-why-network-dropped.sh, pi-home-assistant.md. Kylar's Tailscale screenshot shows hub and hub screen offline, PC online. Status: pushed, waits for the Pi.
+
 ## 2026-12-20 Tinker run: Saturday cart written, live prices still blocked
 - Where: buy-list.md (new RUN NOTE and cart at top), crew/hardware.md. Seeed, SparkFun, CanaKit and Creative reads refused again and searches returned no prices, so numbers are the 12-19 verified ones: 2 x XVF3800 $109.80 + Pi 5 2GB $70.00 + 27W supply $17.25 = $197.05, plus about $12 EST cables. No hub needed with a Pi 5. Not confirmed: Seeed stock and arrival, Zero 2 W fit, echo cancel through the jack. Inventory file already started 12-19, unchanged. Nothing bought. Status: pushed.
 
