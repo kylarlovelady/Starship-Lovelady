@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 Echo run 7: local AI research, queue 220
+- Where: tasks/queue/220-local-ai-capacity.sh, crew/jarvis.md. Pi still silent since 12-19 18:30 (no results for 217 to 219; cause NOT CONFIRMED). Read Kiwix sizes and Pi 5 model speeds (1B to 1.5B models about 10 tok/s, 3B about 5, too slow for voice). 220 checks the Pi's RAM, SSD space and disk speed. bash -n ok. Status: pushed; results next run.
+
 ## 2026-12-20 06:19 Daily check (Central)
 - Where: brief.md, projects.md header. Pi has made no sync commit since Sat 12-19 18:30 Central (about 12 h; threshold 2 h), cause NOT CONFIRMED, so inbox data is 12 h old; queue 218 and 219 have no results. No new Jarvis notes to file (only the auto wake report and feedback summary). Flags: Kalshi rounds flag 21st day (30 of 96), agent spend est $14.50 heading to the $25 stop around Dec 21 to 22, Kylar-blocked items now 28 to 41 days. Read-only toward the Pi and Kalshi. Status: pushed (see git log).
 
