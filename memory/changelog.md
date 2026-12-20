@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 Tinker run: Saturday cart written, live prices still blocked
+- Where: buy-list.md (new RUN NOTE and cart at top), crew/hardware.md. Seeed, SparkFun, CanaKit and Creative reads refused again and searches returned no prices, so numbers are the 12-19 verified ones: 2 x XVF3800 $109.80 + Pi 5 2GB $70.00 + 27W supply $17.25 = $197.05, plus about $12 EST cables. No hub needed with a Pi 5. Not confirmed: Seeed stock and arrival, Zero 2 W fit, echo cancel through the jack. Inventory file already started 12-19, unchanged. Nothing bought. Status: pushed.
+
 ## 2026-12-20 Ledger run 11: v_multi100 multi-scale trend wallet built, Pi still quiet
 - Where: markets/sim.py (new practice wallet v_multi100, CANDLE mode 10, helper _multiscale), memory/crew/kalshi.md, projects.md. Bigger trend (4 h, 24 h, 7 d, 30 d) sets the bias, short scales (round move, 5 and 15 min) time the entry, fights the bigger trend only on a strong move. 3 h, 6 h, 12 h and 2-week scales NOT built yet (need collector.py). Nothing to judge: no Pi sync commit since 12-19 18:30 and queues 218 to 221 have no results (cause NOT CONFIRMED). py_compile ok, tested on made-up data; practice money only, live trading off. Status: pushed; judge at 100 rounds against v_mom15_100.
 

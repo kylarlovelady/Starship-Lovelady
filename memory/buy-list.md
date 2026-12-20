@@ -1,5 +1,21 @@
 # Buy list (all projects). THIS FILE IS THE BUY-LIST WALL IN TINKER'S OFFICE (one place; Tinker keeps it current, Kylar can add or strike anything)
 
+## RUN NOTE (Tinker, 2026-12-20 4:30 pm Central): LIVE RE-CHECK BLOCKED AGAIN, SATURDAY CART BELOW USES LAST VERIFIED NUMBERS
+Tried to read Seeed (store and wiki), SparkFun (Pi 5 2GB, 27W supply), CanaKit and Creative (Pebble V3) live. Every fetch was refused (permission request unanswered, nothing returned). Two web searches returned only page titles and links, no price, stock or spec text. So NO number was re-verified today; nothing below is new. Not guessed, not changed.
+SATURDAY CART (as of last verified reads, 2026-12-19; confirm totals at checkout):
+| Where | Item | Qty | Price | Status |
+|---|---|---|---|---|
+| Seeed (seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html) | reSpeaker XVF3800 USB 4-Mic Array, plain, SKU 101991441 | 2 now (master bedroom + living room); 4 if the test is skipped | $54.90 each = $109.80 for 2 | PRICE VERIFIED 12-19 (Kylar's screenshot and page text). "100+ in stock", ships from CN warehouse. Arrival date NOT CONFIRMED. Holiday banner mentions Dec 27 and Dec 29 to 31 order cutoffs, so order today. |
+| SparkFun (sparkfun.com/raspberry-pi-5-2gb.html) | Raspberry Pi 5 2GB, master bedroom | 1 | $70.00 | Last read 12-19 by the Captain, in stock. NOT re-read. Backup CanaKit $77.50 (VERIFIED 12-19). |
+| SparkFun | Raspberry Pi 27W USB-C supply, black | 1 | $17.25 | Last read 12-19. NOT re-read. |
+| Local store | 3.5 mm male-to-male aux cable (array jack to Pebble aux-in), short | 1 | about $6 EST | Not in inventory. Price EST. |
+| Local store | USB-A to USB-C cable for the array (Seeed box has only the array) | 1 | about $6 EST | EST. Skip if a spare is on hand. |
+TOTAL for the master bedroom unit plus the living room mic: $109.80 + $70.00 + $17.25 = $197.05 VERIFIED-as-of 12-19, plus about $12 EST cables = about $209 before tax and shipping.
+Kitchen: mic is NOT on this list because the kitchen is a screen with its own Pi 5 4GB and no satellite job yet; add a third array only if Kylar wants one there.
+Small powered USB hub: NOT needed for the master bedroom, because it gets a Pi 5 (4 USB ports; decision 12-19, Pi Zero 2 W has one port). If the Zero 2 W is used instead, add a Pi Zero micro-B to USB-A OTG adapter $3.95 (SparkFun) and a powered hub (price NOT CONFIRMED, not researched).
+Compatibility, plainly: (1) XVF3800 plain model with USB audio on a Raspberry Pi: community fork of linux-voice-assistant supports it (commit 2026-01-12). Upstream README does not mention it. (2) Pi Zero 2 W with the array: NOT CONFIRMED, only a warning for a different ReSpeaker board. (3) Pebble on the array's 3.5 mm jack: the jack is an output (Seeed wiki); echo cancel through it is NOT CONFIRMED; Pebble V3 has aux-in per Creative page (stored copy), Kylar says his has none, conflict NOT CONFIRMED. Fallback is free: Pebble on the Pi's own USB audio.
+Still needed to close these: someone with page access to read the live Seeed price, stock and shipping, and the Creative Pebble page.
+
 ## RUN NOTE (Tinker, 2026-12-19 4:23 pm Central): LIVE RE-CHECK BLOCKED, NOTHING CHANGED
 Every page read this run (Seeed XVF3800, SparkFun Pi 5 2GB, SparkFun 27W supply, SparkFun OTG adapter, CanaKit Pi 5 2GB) was refused by the fetch tool (permission request unanswered, no page returned). A web search returned only wiki and article links with no price, stock or Zero 2 W/AEC facts. So NO price in this file was re-verified today after the earlier reads: the v5 and FINAL ORDER SHEET numbers below stand as last read (mic $54.90 VERIFIED on Seeed 2026-12-19 earlier; SparkFun Pi $70.00 and supply $17.25 as the Captain read them, NOT re-read by Tinker). Still NOT CONFIRMED: stock and shipping time for the Seeed mic, SparkFun stock/price at checkout, Saturday local pickup, echo cancel over the array's 3.5 mm jack. Confirm the cart total at checkout. Nothing was bought.
 
