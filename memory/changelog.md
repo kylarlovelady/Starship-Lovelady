@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 Ledger run 10: v_lag100 built, Pi still quiet
+- Where: markets/sim.py (new practice wallet v_lag100, CANDLE mode 9), memory/crew/kalshi.md. Nothing to judge: no Pi sync commit since 12-19 18:30 and queues 218 to 221 have no results (cause NOT CONFIRMED). py_compile ok, signal tested; practice money only, live trading off. Status: pushed; judge at 100 rounds.
+
 ## 2026-12-20 Ledger run 9: Polymarket probe 221, Pi still quiet
 - Where: tasks/queue/221-ledger-polyprobe.sh, memory/crew/kalshi.md. Nothing to judge (no Pi commit since 12-19 18:30, queues 218 to 220 unanswered, cause NOT CONFIRMED). Sandbox cannot reach Polymarket, so 221 (read-only, bash -n ok) prints the real BTC 5m and 15m market shape on the Pi; recorder is built from it next run. Live trading off, no code paths changed. Status: pushed.
 
