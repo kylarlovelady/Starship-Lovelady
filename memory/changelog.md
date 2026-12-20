@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 Muse run 4: furnished the four sparse offices
+- Where: index.html (new officeDecor), crew/designer.md, crew/designer-previews/studio-after-furniture.png. Kalshi Office, Jarvis Lab, Design Studio and Tinker's Workshop got plants, side table, floor lamp, door mat and one signature prop each. Headless Chrome phone and desktop: zero page errors, node --check ok. Theme NOT switched. Status: pushed.
+
 ## 2026-12-20 Kalshi scout run
 - Where: memory/kalshi-research.md (new Scout log). Ten public pages read; 10 signals ranked, each marked with our wallet (or not built) and a test idea. No independent after-fee evidence found; chudi.dev paper replays again lost. Public web only, no code changed, live trading untouched. Status: pushed.
 

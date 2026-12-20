@@ -627,9 +627,30 @@ Bx(3.7, 3.4, 0.5, 0.6, 0.04, '#8a5a2a', 0.95); Bx(3.75, 3.46, 0.4, 0.48, 0.02, '
 Bx(4.4, 3.5, 0.35, 0.3, 0.1, '#2a2f3d', 0.95);
 Bx(2.2, 6.0, 0.8, 0.7, 0.5, c.chair); Bx(2.2, 6.7, 0.8, 0.15, 1.1, c.chair); Bx(5.0, 6.0, 0.8, 0.7, 0.5, c.chair); Bx(5.0, 6.7, 0.8, 0.15, 1.1, c.chair);
 Pe(4.0, 2.5, { shirt: c.shirt, kind: 'plain', hair: c.hair }); hitPerson('agent:' + c.k, c.name, 4.0, 2.5);
+officeDecor(c);
 agentLight([c.k], st);
 return { kicker: c.kicker, title: c.title, sub: c.sub };
 };
+}
+function officeDecor(c) {
+plant(7.3, 1.0); plant(0.9, 12.2); plant(7.3, 12.2);
+Bx(0.7, 8.6, 1.1, 0.9, 0.55, '#4a2c1a'); Bx(0.75, 8.65, 1.0, 0.8, 0.04, '#6a4326', 0.55); lamp(1.0, 9.05, 0.59); mug(1.5, 9.0, 0.59);
+Cy(7.3, 9.6, 0.2, 0.05, '#2a2f3d'); Cy(7.3, 9.6, 0.04, 1.5, '#8a95a8', 0.05); Cy(7.3, 9.6, 0.3, 0.3, '#ffd166', 1.5, { top: '#fff0b0' }); glow(7.3, 9.6, 1.7, 40, '#ffd166', 0.12);
+Fl(3.0, 10.2, 5.0, 12.0, c.band, c.trim, 1);
+if (c.k === 'designer') {
+Bx(6.3, 5.4, 0.1, 0.1, 1.5, '#8a6a4a'); Bx(7.5, 5.4, 0.1, 0.1, 1.5, '#8a6a4a'); Bx(6.35, 5.9, 0.1, 0.1, 1.1, '#8a6a4a');
+Bx(6.15, 5.5, 1.6, 0.1, 1.15, '#f2efe6', 0.55, { decals: [R('S', 0.08, 0.92, 0.08, 0.92, '#ffe9f2', c.trim, 1.5), R('S', 0.18, 0.5, 0.5, 0.82, '#ff7ab8'), R('S', 0.5, 0.82, 0.2, 0.55, '#5ce1ff'), R('S', 0.3, 0.6, 0.15, 0.35, '#ffd166')] });
+['#ff7ab8', '#5ce1ff', '#ffd166', '#2fbf71', '#b48aff'].forEach((cc, i) => Bx(6.2 + i * 0.3, 6.9, 0.22, 0.22, 0.12, cc, 0.05));
+} else if (c.k === 'kalshi') {
+Bx(6.3, 5.0, 1.5, 0.15, 1.5, '#0a1426', 0.4, { decals: [R('S', 0.05, 0.95, 0.06, 0.94, '#10301f', c.trim, 1.5), R('S', 0.12, 0.2, 0.2, 0.55, '#2fbf71'), R('S', 0.28, 0.36, 0.3, 0.75, '#2fbf71'), R('S', 0.44, 0.52, 0.25, 0.5, '#ff3b3b'), R('S', 0.6, 0.68, 0.4, 0.85, '#2fbf71'), R('S', 0.76, 0.84, 0.35, 0.6, '#ff3b3b')] });
+Bx(6.7, 5.0, 0.7, 0.5, 0.4, '#2a2f3d');
+} else if (c.k === 'jarvis') {
+Bx(6.4, 5.0, 1.2, 0.9, 2.0, '#1d2230', 0, { decals: [R('S', 0.08, 0.92, 0.1, 0.9, '#10283a', c.trim, 1.5)] });
+[0.5, 0.9, 1.3, 1.7].forEach((z, i) => { Bx(6.5, 4.95, 0.9, 0.06, 0.1, '#0a1426', z); Bx(7.2, 4.92, 0.1, 0.05, 0.06, i % 2 ? '#2fbf71' : '#5ce1ff', z + 0.02); });
+} else if (c.k === 'hardware') {
+Bx(6.2, 5.0, 1.6, 0.9, 0.9, '#6b4a2a'); Bx(6.2, 5.0, 1.6, 0.9, 0.05, '#8a6a2a', 0.9);
+Bx(6.4, 5.2, 0.5, 0.4, 0.1, '#1f6a3a', 0.95); Bx(7.1, 5.3, 0.4, 0.3, 0.2, '#f0b84a', 0.95); Cy(7.0, 5.7, 0.1, 0.25, '#c0c6d0', 0.95);
+}
 }
 const sceneKalshi = officeScene({ k: 'kalshi', name: 'Ledger', floor: '#16241d', rug: '#12301f', trim: '#2fbf71', band: '#10301f', chair: '#2a6a46', shirt: '#2fbf71', hair: '#3a2a1a', kicker: 'KALSHI OFFICE / LEDGER', title: 'THE KALSHI OFFICE', sub: 'Ledger tests betting strategies with practice money. Live trading stays OFF until Kylar says go.' });
 const sceneJarvis = officeScene({ k: 'jarvis', name: 'Echo', floor: '#162330', rug: '#10283a', trim: '#5ce1ff', band: '#0f2a3f', chair: '#2a5a7a', shirt: '#5ce1ff', hair: '#2a2a3a', kicker: 'JARVIS LAB / ECHO', title: 'THE JARVIS LAB', sub: 'Echo makes Jarvis fast and reliable: alarms, timers, voice, rooms, local AI.' });
