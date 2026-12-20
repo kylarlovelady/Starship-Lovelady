@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Ledger run 6: ladder judged (all negative), script 218
+- Where: tasks/queue/218-ledger-newwallets.sh, memory/crew/kalshi.md. Queue 216: all five ladder wallets lose after 56 rounds (lad_fix2 -$110, lad_hold -$275); the early +$36 was noise. New crowd wallets were hidden by the 20-round minimum in leaderboard.py; 218 (read-only, bash -n ok) counts them directly. Live trading off, no code changed. Status: pushed; 218 judged next run.
+
 ## 2026-12-19 20:15 Penny audit 1: est $14.50 spent, about $7.90 a day
 - Where: crew/vault.md, crew/quartermaster.md, brief.md. Under the $25 cutoff so nothing paused, but the pace hits $25 around Dec 21 to 22 (est, NOT CONFIRMED). Three savings ideas on Penny's board. Status: pushed.
 
