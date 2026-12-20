@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-19 Echo run 5: clip lengths explained (likely), queue 217
+- Where: crew/jarvis.md, tasks/queue/217-clip-length-cause.sh. Queue 215 shows speech ends 2 to 8 s in but clips run 9 to 50 s; the gap matches local Whisper wait time, so cloud STT is probably the main speed fix (NOT CONFIRMED until 217). 217 is read-only (bash -n ok, deny-list filter ok). Status: pushed; results next run.
+
 ## 2026-12-19 Tinker run: live re-check blocked
 - Where: buy-list.md (RUN NOTE at top), crew/hardware.md. Seeed, SparkFun and CanaKit page reads were all refused, so no price was re-verified; last verified numbers kept ($197.05 or $314.75 sheet as written there). Nothing bought. Status: pushed. Next: retry reads, confirm mic stock and shipping.
 
