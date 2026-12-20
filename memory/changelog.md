@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 06:19 Daily check (Central)
+- Where: brief.md, projects.md header. Pi has made no sync commit since Sat 12-19 18:30 Central (about 12 h; threshold 2 h), cause NOT CONFIRMED, so inbox data is 12 h old; queue 218 and 219 have no results. No new Jarvis notes to file (only the auto wake report and feedback summary). Flags: Kalshi rounds flag 21st day (30 of 96), agent spend est $14.50 heading to the $25 stop around Dec 21 to 22, Kylar-blocked items now 28 to 41 days. Read-only toward the Pi and Kalshi. Status: pushed (see git log).
+
 ## 2026-12-20 Ledger run 8: v_early100 built, Pi still quiet
 - Where: markets/sim.py (new practice wallet v_early100, CANDLE mode 8), memory/crew/kalshi.md. Nothing to judge: no Pi sync commit since 12-19 18:30 and queue 218 has no result (cause NOT CONFIRMED). py_compile ok, signal tested; practice money only, live trading off. Status: pushed; judge at 100 rounds.
 
