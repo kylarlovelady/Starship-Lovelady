@@ -106,3 +106,9 @@ Cover size check: studio formula (spine = pages x 0.0025 cream + 0.189; width = 
 - 2026-11-09 11:00 (Kylar): more titles will come later. He MIGHT drop Production Director (undecided; keep it on the list until he says drop). If dropped: 12 new titles = 48 new books, 52 with Process Operator.
 
 - 2026-11-16 (Kylar by voice): ADD two colours: black and gold (F) and a pink girly one (G, white lettering, gold only as a thin border/accent if at all); purple (E) is the one he may drop, but it is live so leave it until the new colours are up and he decides. Built in tasks/kdp_series.json (F #0C0C0E + gold #D6B45A; G rose #C93C74 + white), tasks/kdp_build.py takes per-scheme lettering; queue 118 builds them for both titles. Kylar wants everything ready in one easy place, no reminders: memory/inbox/kdp-ready/README.md. Open: blush vs hot pink (built as deeper rose).
+
+## KDP agent list (owner: KDP agent; Kylar voice 2026-12-19, filed 12-20 by Captain)
+- To do: QR code on the LAST page of every interior, linking to Kylar's Amazon author page (stable address). Needs the interior files updated and re-uploaded, together with the Process Operator book interiors. Test the code with a real phone, large with white space. Author page is only partly set up (no photo or bio yet).
+- To do: research how niche workbook and notebook books actually get sold (Amazon ads, free word of mouth, TikTok). Sales so far: NONE. Kylar bought some copies and author copies and gave some away. Next phase: more titles, same color schemes.
+- Kylar will find blue-collar TikTok creators himself, do not build that list. Idea: send a few free copies to small creators, QR code in the book first.
+- Create the KDP office (crew/kdp.md) and the Librarian office (crew/librarian.md).

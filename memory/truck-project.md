@@ -37,3 +37,8 @@ Engine: 6.7L Power Stroke diesel (confirmed by Kylar 2026-11-05).
 
 ## Done
 (Finished items go here with the date, newest first. Never delete.)
+
+## Truck to-do (Kylar voice 2026-12-19, filed 12-20 by Captain)
+- Coolant: green coolant seen in the engine valley near the turbo (6.7 Power Stroke). Temp gauge steady so far. NOT CONFIRMED where it comes from. Kylar's guesses: upper radiator hose, a fitting and hose near the valley. Plan: with the engine COLD mark the reservoir level, recheck in a few days; with it running and warm, wipe the area clean and look with a flashlight and inspection mirror, hands and sleeves clear of the belt and fan. If the level drops or the gauge climbs, stop driving it. Research the usual leak spots for his truck with sources (Captain or Tinker, not done yet).
+- Noise: a grinding sound while DRIVING from the rear right (not at idle, correction by Kylar). First test the floating center caps (pull one, drive a loop). Then jack up, spin the wheel, rock at 12/6 and 3/9 for play. Not confirmed to be the bearing.
+- Buy: engine-bay work platform or tall platform ladder for the 6 inch lift and 38 inch tires. Kylar weighs about 300 lb, so rated 400 lb or more, wide base. Not yet researched, not priced.

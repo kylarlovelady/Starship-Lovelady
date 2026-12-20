@@ -41,3 +41,8 @@ Own the PRACTICE agent. Drive Kylar's list: (1) read memory/kalshi-ai.md, kalshi
 
 ## After the trial
 Run once a week unless Kylar says otherwise.
+
+## Ledger list additions (Kylar, 2026-12-19 voice, filed 12-20 by Captain)
+- TOP PRIORITY, built not noted, due: next 3 Ledger runs. Multi-scale trend scoring: live, 5 min, 15 min, 1 h, 3 h, 6 h, 12 h, 5 day, 2 week, 1 month. Bigger trend sets the bias, short scales time the entry, only fight the bigger trend on a strong signal. Cockpit has scale buttons 5 min to 12 h; the 5 day to 1 month scales are not there yet. Kylar: this should have been built long ago.
+- Right behind it: the news test (do headlines move Bitcoin before price). The news log has run since November, 23 free feeds, test never run.
+- SIZING RULE: bet size follows the signal, never the streak. Hard cap per bet as a share of the wallet. Kylar's own history: the early win run used $20, $100, sometimes $300-400 bets, then he got greedy at $600-700 and lost it fast. He read the 1 hour trend and bought dips on an up day. Whether that was skill or one lucky up day is NOT CONFIRMED until the real trade history is pulled (no new API key yet, on hold).

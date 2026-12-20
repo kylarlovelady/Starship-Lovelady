@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 12:35 Voice-call items filed (they had NOT landed)
+- Where: crew/README.md (own-list rule), kalshi.md, jarvis.md, amazon-kdp.md, truck-project.md, ideas.md (printer), new crew/kdp.md and crew/librarian.md. Status: pushed.
+
 ## 2026-12-20 Echo run 8: Pi still silent, research only
 - Where: crew/jarvis.md. No Pi sync since 12-19 18:30 (cause NOT CONFIRMED), so no results for queues 217 to 221 and I wrote no new queue script. Web: Home Assistant newest patch is 2026.12.3 (update target), Linux Voice Assistant has timers and a stop word but no alarms, ElevenLabs Scribe v2 Realtime claims 150 ms (price NOT CONFIRMED). Nothing on the Pi changed. Status: pushed.
 
