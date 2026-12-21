@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 12:45 Echo run 12: Kiwix probe queued, local-LLM research
+- Where: tasks/queue/226-echo-kiwix-probe.sh, crew/jarvis.md. Pi still silent about 42 h (cause NOT CONFIRMED). Read-only probe for the offline Wikipedia API (bash -n ok); two sources agree rules-first then LLM, no Pi timings found, so nothing recommended yet. No code changed. Status: pushed.
+
 ## 2026-12-21 12:30 Ledger run 16: Time Machine wallet v_sim100 built
 - Where: markets/sim.py, crew/kalshi.md. Nothing to judge (Pi silent since 12-19 18:30, cause NOT CONFIRMED). New practice wallet simulates the rest of each round 1,000 times and bets only when its odds beat the Kalshi ask by 10 points; py_compile ok, tested on made-up prices only. Live trading off. Vault note: est spend is past $25 and STATUS was still RUNNING, so this run went ahead; Kylar's call is pending. Status: pushed.
 
