@@ -2,7 +2,7 @@
  - context_for(text): quick live facts pulled in ONLY when your words ask for them (Pi status, Kalshi agent, Pi-hole, what Claude changed lately).
  - home_command(text): "turn off the kitchen light" -> Home Assistant (lights, switches and fans only; nothing that locks, unlocks or opens).
 Everything reads local files or the Pi's own services. Nothing here sends data out. Never raises."""
-import json, os, re, time, urllib.request
+import json, os, re, time, urllib.request, urllib.parse
 
 HOME = os.path.expanduser("~")
 STOP = {"the", "a", "an", "my", "light", "lights", "lamp", "in", "on", "off", "please", "to", "for", "up", "down", "switch", "turn", "set", "jarvis", "hey", "all", "of"}
@@ -103,6 +103,36 @@ def context_for(text):
                 if r: out.append(r)
             except Exception: pass
     return "\n\n".join(out)[:4500]
+
+
+# ------------------------------------------------------------- offline Wikipedia (kiwix-serve), NOT wired in yet
+KIWIX = os.environ.get("KIWIX_URL", "http://127.0.0.1:8089")
+
+
+def wiki_lookup(term, book=None, max_chars=900):
+    """Offline Wikipedia lookup. Returns "" if kiwix-serve is not running (so it is safe to call anywhere).
+    VERIFIED endpoints (kiwix-tools docs, read 2026-12-21): /catalog/v2/entries?name=, /suggest?content=BOOK&term=&count=, /content/BOOK/PATH.
+    NOT CONFIRMED: the /suggest JSON field names, so this reads a list of dicts and tries the keys path, url, link, value, label.
+    Not called from RULES until the Pi has a kiwix-serve and a real response has been checked (queue script to come)."""
+    try:
+        if not term or not book:
+            return ""
+        q = urllib.parse.quote(term)
+        sug = _http("%s/suggest?content=%s&term=%s&count=3" % (KIWIX, urllib.parse.quote(book), q), timeout=3)
+        for it in (sug if isinstance(sug, list) else []):
+            if not isinstance(it, dict): continue
+            path = next((it[k] for k in ("path", "url", "link") if isinstance(it.get(k), str) and it[k]), "")
+            if not path: continue
+            path = path.split("/content/%s/" % book)[-1].lstrip("/")
+            req = urllib.request.Request("%s/content/%s/%s" % (KIWIX, urllib.parse.quote(book), urllib.parse.quote(path)))
+            with urllib.request.urlopen(req, timeout=4) as r:
+                html = r.read(400000).decode("utf-8", "ignore")
+            html = re.sub(r"(?is)<(script|style|table|sup)[^>]*>.*?</\1>", " ", html)
+            text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+            if len(text) > 80: return text[:max_chars]
+    except Exception:
+        pass
+    return ""
 
 
 # ------------------------------------------------------------- Home Assistant control
