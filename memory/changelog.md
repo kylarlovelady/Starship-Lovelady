@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 23:50 More home lab answers and a TikTok idea filed
+- Where: projects/local-ai-host.md (cabinet, budget, stages, businesses, access, open question), ideas.md (harness and evals video, partial). Status: pushed.
+
 ## 2026-12-20 23:35 Home lab vision answers and move-off-GitHub filed
 - Where: projects/local-ai-host.md (vision answers, to-do 6 Gitea home git server, 7 correction-to-habit flow, 8 face recognition rules). Kylar said yes to moving off GitHub; plan and research first, nothing moved. Status: pushed.
 
