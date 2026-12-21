@@ -43,3 +43,5 @@ One line per project. Status: idea / in progress / stalled / done. Finish what i
 - 2026-11-05: Jarvis streaming replies, barge-in, truck mode, Lab, replay log, voice ID basics.
 - 2026-11-05: Siri Shortcut door to Jarvis.
 - 2026-11-05: Pi to repo notes sync.
+| Study tools for Kylar's new position (deadline about 2 months, from 2026-12-21; second priority after the master bedroom alarm) | planning | Captain: file received (text Q&A, about 498 questions, plant sections). Waiting on Kylar: OK to build flashcards + daily quiz, and the plant drawings. CONTENT STAYS OUT OF THIS PUBLIC REPO (employer training material) | none, kept private |
+

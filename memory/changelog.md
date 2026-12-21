@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 00:30 Study project noted (no content filed)
+- Where: projects.md one row only. Kylar's work Q&A document stays out of the repo. Status: pushed.
+
 ## 2026-12-21 00:20 One chat for everything; Starship talk buttons must open this chat
 - Where: projects/local-ai-host.md. Widget cannot pick a chat (verified); session link plan needs Kylar's test. Status: pushed.
 
