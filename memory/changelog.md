@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 16:30 Tinker run: live prices blocked again, cart unchanged
+- Where: buy-list.md (new RUN NOTE on top), crew/hardware.md. Seeed and SparkFun reads refused; no price re-verified; 3 HA/GitHub XVF3800 leads filed unread. Saturday Dec 20 has passed, whether Kylar bought is NOT CONFIRMED; Seeed holiday cutoffs near Dec 27 noted. Nothing bought. Status: pushed.
+
 ## 2026-12-21 16:20 Ledger run 17: liquidity-sweep wallet and random baseline
 - Where: markets/sim.py (v_sweep100 mode 12, v_rand100 mode 13, both in KEEP_VARIANTS), crew/kalshi.md. py_compile ok, signals tested on made-up prices only. Pi still silent since 12-19 18:30 (git log only), so nothing to judge and the new wallets have not started. Practice only, live OFF. Status: pushed.
 
