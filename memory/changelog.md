@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 00:20 Study app v1 built (content private, not in repo)
+- Where: private Claude artifact (link in chat only), projects.md row updated. Flashcards, ask-my-notes, draw mode. Not tested on Kylar's phone yet. Status: pushed.
+
 ## 2026-12-21 00:30 Study project noted (no content filed)
 - Where: projects.md one row only. Kylar's work Q&A document stays out of the repo. Status: pushed.
 
