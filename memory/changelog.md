@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 10:55 Captain: Hugging Face standing rule
+- Where: CLAUDE.md (new standing rule), projects/local-ai-host.md. Kylar (voice): Hugging Face is a site to check regularly for models. Rule says check model cards and leaderboards before choosing any model, label VERIFIED or NOT CONFIRMED. Status: pushed.
+
 ## 2026-12-21 08:15 Ledger run 15: all-15-minute-markets recorder and lead-lag test built (offline)
 - Where: markets/multi15_recorder.py, markets/multi15_leadlag.py, tasks/queue/225-ledger-multi15probe.sh, crew/kalshi.md. Nothing to judge (Pi silent since 12-19 18:30, cause NOT CONFIRMED). py_compile ok, tested on a fake server and made-up data only (real Kalshi blocked from the sandbox). Not running as a service yet. Live trading off. Status: pushed.
 

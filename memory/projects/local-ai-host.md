@@ -49,3 +49,6 @@ Kylar calls the whole thing the home lab. Main goal: the most helpful AI agent f
 - Claude's mobile app answers to claude:// links and to https://claude.ai/code/... universal links, which can open an existing Code session (Claude help center "Open the Claude mobile app with a link"; I saw the Italian/German/Portuguese copies, the English table was cut off, so the exact session link format is NOT CONFIRMED). This chat's session link is in the commit trailers (claude.ai/code/session_...). Plan: Starship buttons are plain links to that session URL; Kylar tests once on his iPhone that it lands in this same chat. NOT CONFIRMED until he tests.
 - Limit: a link only opens the chat; it cannot send his typed text into it. A Starship text box would need to pass text another way (prefill is documented only for new chats): NOT CONFIRMED, Echo to research with 3+ sources.
 
+
+## Model sources (Kylar voice 2026-12-21)
+- Hugging Face (huggingface.co) is a regular source for choosing and checking models for the home lab: model cards, leaderboards, community discussions. Standing rule is in CLAUDE.md. Which model for hard answers is still undecided; Echo to compare candidates on Hugging Face plus 2 other independent sources.
