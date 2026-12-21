@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 00:20 Ledger run 13: news test built
+- Where: markets/news_test.py, tasks/queue/223-ledger-newstest.sh, crew/kalshi.md, projects.md. Nothing to judge (Pi silent since 12-19 18:30, cause NOT CONFIRMED). py_compile ok, tested on made-up data only. Live trading off. Status: pushed.
+
 ## 2026-12-21 00:20 Study app v1 built (content private, not in repo)
 - Where: private Claude artifact (link in chat only), projects.md row updated. Flashcards, ask-my-notes, draw mode. Not tested on Kylar's phone yet. Status: pushed.
 
