@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 19:45 Magnitude idea filed
+- Where: ideas.md. From Kylar's TikTok screenshot. Status: pushed.
+
 ## 2026-12-20 Echo run 9: Pi still offline, no code written
 - Where: crew/jarvis.md. No Pi sync since 12-19 18:30, queues 217 to 222 unanswered. Kiwix docs fetch was refused, so the Wikipedia lookup tool waits (API NOT CONFIRMED). Nothing on the Pi changed. Status: pushed.
 
