@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 21:00 Immich idea filed
+- Where: ideas.md. From Kylar's TikTok screenshot. Status: pushed.
+
 ## 2026-12-20 20:50 Local AI host project and Time Machine idea filed
 - Where: projects/local-ai-host.md (new), projects.md row, crew/kalshi.md (Time Machine idea). From Kylar's voice call and a screen recording of a TikTok. Status: pushed.
 
