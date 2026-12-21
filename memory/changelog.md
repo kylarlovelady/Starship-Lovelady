@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 16:20 Ledger run 17: liquidity-sweep wallet and random baseline
+- Where: markets/sim.py (v_sweep100 mode 12, v_rand100 mode 13, both in KEEP_VARIANTS), crew/kalshi.md. py_compile ok, signals tested on made-up prices only. Pi still silent since 12-19 18:30 (git log only), so nothing to judge and the new wallets have not started. Practice only, live OFF. Status: pushed.
+
 ## 2026-12-21 15:05 Muse run 5: wall art for the four newest offices
 - Where: index.html (officeDecor), crew/designer.md, designer-previews/walls-*.png. Framed art and signs on the side wall of Kalshi Office, Jarvis Lab, Design Studio, Tinker's Workshop. Headless Chrome phone and desktop: zero page errors, 2917 to 2955 shapes, node --check ok. Theme NOT switched (Kylar's pick still open). Status: pushed.
 

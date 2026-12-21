@@ -113,6 +113,8 @@ VARIANTS = {
     "v_lag100": ('Crowd test (2026-12-20, Ledger): LAG test, bet $100 WITH the BTC move since the round opened (0.05% or more, checked at minutes 3 to 10) but ONLY while that side still costs 60c or less, i.e. Kalshi has not priced the move in yet; hold to the end', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 9, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_multi100": ('Multi-scale trend test (2026-12-20, Ledger, Kylar top priority): the bigger trend (4 h, 24 h, 7 d, 30 d) sets the bias, the short scales (round move, 5 min, 15 min) time the entry; bets $100 WITH the BTC move since the round opened (0.04% or more, minutes 3 to 8) when it agrees with the bigger trend, and only fights the bigger trend on a strong move (0.12% or more); hold to the end. Same entry signal as v_mom15_100, so the two are a clean A/B', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 10, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_sim100": ('Time Machine test (2026-12-21, Ledger, idea from Kylar\'s TikTok): at minutes 4 to 11 it simulates the rest of the round 1,000 times from this round\'s own 1-minute moves (shrunk toward a typical size) and gets the odds the BTC price finishes above the round-open price; it bets $100 on a side only when its own odds beat the Kalshi ask by 10 points or more (fee margin), hold to the end. Judge after 100 rounds against v_mom15_100 and v_lag100', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 11, 'MAX_TRADES': 1, 'RAW': 1}),
+    "v_sweep100": ('Liquidity sweep test (2026-12-21, Ledger, idea from Kylar\'s TikTok; evidence for the pattern NOT CONFIRMED): on 1-minute closes only (no wicks), when the previous minute closed beyond the round\'s earlier low (or high) by 0.02% or more and this minute closed back inside it, bet $100 on the reversal, checked at minutes 3 to 11, hold to the end. Judge against v_rand100', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 12, 'MAX_TRADES': 1, 'RAW': 1}),
+    "v_rand100": ('Random baseline (2026-12-21, Ledger): at minute 3 it bets $100 on a coin-flip side (fixed by the round-open price, so it is repeatable), hold to the end. This is the yardstick: any strategy that cannot beat it after fees has no edge', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 13, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_prev45_100": ('Crowd test (2026-12-19, Ledger): same as v_prev100 but only when that side costs 45c or less (PREVIOUS_2)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'CANDLE': 4, 'MAX_TRADES': 1, 'RAW': 1}),
     "v_hold_s100_nyam": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York mornings 9:30 to 12 (the best session in the study)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 9.5, 'GATE_TO': 12.0}),
     "v_hold_s100_nypm": ('Time-of-day test (2026-12-12): v_hold_s100 but only weekday New York afternoons 12 to 4 pm (the worst session; control to see if it keeps losing)', "distance", {'STOP_ON': 0, 'EXIT_ON': 0, 'ODDS_SELL': 0, 'CAP': 100.0, 'FLAT_BET': 100.0, 'GATE_DAYS': 1, 'GATE_FROM': 12.0, 'GATE_TO': 16.0}),
@@ -145,7 +147,7 @@ VARIANTS = {
 }
 # CLEANUP (Kylar 2026-11-28): weeks of tests, almost all lost after fees (see memory/kalshi-retired.md). Only this short list keeps trading.
 # Everything else stays defined in VARIANTS_RETIRED (nothing deleted) and its history stays in trades.jsonl. To bring one back, add its key here.
-KEEP_VARIANTS = {"v_mult25_raw", "v_engulf100", "v_mom3_100", "v_prev100", "v_prev45_100", "v_mom15_100", "v_consensus100", "v_late100", "v_early100", "v_lag100", "v_multi100", "v_sim100", "v_hold_s100_nyam", "v_hold_s100_nypm", "v_hold_s100_wkend", "v_hold_s100_london", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_snipe"}
+KEEP_VARIANTS = {"v_mult25_raw", "v_engulf100", "v_mom3_100", "v_prev100", "v_prev45_100", "v_mom15_100", "v_consensus100", "v_late100", "v_early100", "v_lag100", "v_multi100", "v_sim100", "v_sweep100", "v_rand100", "v_hold_s100_nyam", "v_hold_s100_nypm", "v_hold_s100_wkend", "v_hold_s100_london", "v_edge10_s100", "v_edge10_s100_dd", "v_hold_s100", "v_take25", "v_snipe"}
 VARIANTS_RETIRED = {k: v for k, v in VARIANTS.items() if k not in KEEP_VARIANTS}
 VARIANTS = {k: v for k, v in VARIANTS.items() if k in KEEP_VARIANTS}
 STRATS.update({k: v[0] for k, v in VARIANTS.items()})
@@ -993,6 +995,30 @@ def _time_machine(sim, el):
 
 def _candle_side(sim, el, mode, sigs=None):
     """Candle test: the 1-minute closes of this round (minute marks 0..14) say UP, DOWN or nothing. Same rules as markets/tape_study.py."""
+    if mode == 13:   # random baseline (2026-12-21, Ledger): coin-flip side at minute 3, seeded by the round-open price so reruns agree
+        mk = sim.get("mk") or {}
+        if 180 <= el <= 200 and mk.get("0"):
+            import random
+            return "UP" if random.Random(int(mk["0"] * 100)).random() < 0.5 else "DOWN"
+        return None
+    if mode == 12:   # liquidity sweep (2026-12-21, Ledger), closes only: minute k-1 closed beyond the earlier low/high of marks 0..k-2 by 0.02%+, minute k closed back inside, so bet the reversal
+        mk = sim.get("mk") or {}
+        for cp in (180, 240, 300, 360, 420, 480, 540, 600, 660):
+            if cp <= el <= cp + 20:
+                k = cp // 60
+                try:
+                    prior = [mk[str(i)] for i in range(k - 1)]
+                    brk = mk[str(k - 1)]; now_ = mk[str(k)]
+                except KeyError:
+                    continue
+                if len(prior) < 2 or not min(prior):
+                    continue
+                lo, hi = min(prior), max(prior)
+                if brk < lo * (1 - 0.0002) and now_ > lo:
+                    return "UP"
+                if brk > hi * (1 + 0.0002) and now_ < hi:
+                    return "DOWN"
+        return None
     if mode == 11:   # Time Machine (see _time_machine); the caller checks the odds against the ask
         sd_, p_ = _time_machine(sim, el)
         sim["tm_side_p"] = p_
