@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 22:35 Claude add-ons TikTok filed
+- Where: ideas.md (Superpowers, second brain, YouTube transcriber). Status: pushed.
+
 ## 2026-12-20 21:25 Second sim-futures TikTok noted
 - Where: crew/kalshi.md. Status: pushed.
 
