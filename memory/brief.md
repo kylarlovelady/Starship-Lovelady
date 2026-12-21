@@ -1,5 +1,7 @@
 # Morning brief, Sun 2026-12-20 (written by the daily check, 6:19 am Central)
 
+> **Penny cost watch (2026-12-20 8 pm):** agents have cost about $23.00 est of the $25 stop (about $8.50 a day est, NOT CONFIRMED). The line is passed around 6 am Dec 21. Tell Penny your Claude usage figure; Ledger and Echo could be paused while the Pi is offline to save about $4.80 a day (memory/crew/quartermaster.md).
+
 ## What happened since yesterday
 - **The Pi has gone quiet.** Its last report to the repo was Sat 6:30 pm Central, about 12 hours ago (normal is every 30 minutes). Last good snapshot: all services running, 46.6 C, disk 14%, up 4 weeks. Cause NOT CONFIRMED: it could be power, Wi-Fi/internet, or the sync job. I cannot reach the Pi from here and did not run anything on it.
 - Because of that, nothing new came in overnight: no new Kalshi practice results, no Jarvis numbers, and the queued jobs (218, 219) have no results yet.

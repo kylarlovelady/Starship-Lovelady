@@ -8,16 +8,18 @@ Audit cost and efficiency of everything: (1) maintain memory/crew/vault.md (runs
 ## Checklist (check each run; update the date when you actually researched it)
 - Claude usage page figure from Kylar: not yet given (asked 2026-12-19)
 - ElevenLabs and Whisper spend: unknown
-- Scheduler runs per agent: count each audit (last done 2026-12-19 20:15; list_triggers gives only the last run, so count changelog run numbers too)
+- Scheduler runs per agent: count each audit (last done 2026-12-20 20:11; list_triggers gives only the last run, so count changelog run numbers too)
 
 ## Board
 ### Done
 ### Looked into
+- 2026-12-20: audit 2. Est $23.00 so far (Ledger 11 runs, Echo 9, Muse 4, Tinker 6, Penny 2, daily 2, scout 1), about $8.50/day, about $255/month est. Under $25 so no pause, but the line is passed about 6 am Dec 21, before my next run, so I asked the 6:17 am daily check to re-add and pause if needed (vault.md). Kylar's usage figure still not given.
 - 2026-12-19: first audit. Est $14.50 so far, about $7.90/day, about $237/month est. Logged in vault.md. No pause yet.
 ### Proposed
+0. NEW 2026-12-20, biggest saving: pause Ledger and Echo while the Pi is silent. The Pi has made no sync since Dec 19 18:30, so Ledger runs 7 to 11 and Echo runs 6 to 9 could not judge or test anything (Echo 8 and 9 changed nothing on the Pi, Ledger only built wallets with no results to compare). Ten runs a day, about $4.80 a day est. Turn them back on when pi-status.md updates again. Kylar's call; I have not touched them (under $25).
 1. Ledger from every 4 h to every 8 h (or daily): its last run took 42 s, and the ladder only changes as fast as the Pi gathers rounds. Saves about $1.20 a day est.
 2. Echo from every 6 h to every 12 h until the cloud speech-to-text fix is live: about $1.20 a day est.
-3. Stop big re-reads: tell every agent to read only the top 40 lines of changelog.md and to grep (not open) kalshi-ai.md (63 KB), buy-list.md (23 KB) and pi-home-assistant.md (24 KB). Tinker's price re-checks were refused by Seeed, SparkFun and CanaKit, so repeat re-checks are waste until Kylar pastes screenshots. Also consider a smaller model for Ledger and Echo watch runs (Kylar's call; I will not change models myself).
+3. Stop big re-reads (audit 2 sizes: changelog.md 38 KB, kalshi-ai.md 63 KB, buy-list.md 26 KB, all still read by many agents; rotate older changelog entries into changelog-archive.md): tell every agent to read only the top 40 lines of changelog.md and to grep (not open) kalshi-ai.md (63 KB), buy-list.md (23 KB) and pi-home-assistant.md (24 KB). Tinker's price re-checks were refused by Seeed, SparkFun and CanaKit, so repeat re-checks are waste until Kylar pastes screenshots. Also consider a smaller model for Ledger and Echo watch runs (Kylar's call; I will not change models myself).
 ### Waiting on Kylar
 - Please read your Claude usage page (Settings, Usage) and tell Penny the dollar figure so the estimate becomes real. Also OK or no on proposals 1 and 2.
 ### Voted down / dropped (with reason)
