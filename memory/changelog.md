@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 08:15 Ledger run 15: all-15-minute-markets recorder and lead-lag test built (offline)
+- Where: markets/multi15_recorder.py, markets/multi15_leadlag.py, tasks/queue/225-ledger-multi15probe.sh, crew/kalshi.md. Nothing to judge (Pi silent since 12-19 18:30, cause NOT CONFIRMED). py_compile ok, tested on a fake server and made-up data only (real Kalshi blocked from the sandbox). Not running as a service yet. Live trading off. Status: pushed.
+
 ## 2026-12-21 06:35 Echo run 11: Kiwix proven-builds research
 - Where: crew/jarvis.md only. Pi still silent about 36 h (last sync 12-19 18:30, cause NOT CONFIRMED). Docker run line for kiwix-serve agrees across 3 sources; Pi 5 speed and the /suggest field names still NOT CONFIRMED. No code changed. Status: pushed.
 
