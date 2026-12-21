@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 06:35 Echo run 11: Kiwix proven-builds research
+- Where: crew/jarvis.md only. Pi still silent about 36 h (last sync 12-19 18:30, cause NOT CONFIRMED). Docker run line for kiwix-serve agrees across 3 sources; Pi 5 speed and the /suggest field names still NOT CONFIRMED. No code changed. Status: pushed.
+
 ## 2026-12-21 06:19 Daily check
 - Where: brief.md, projects.md (header line), crew/vault.md. Pi still silent about 36 h (last sync 12-19 18:30, cause NOT CONFIRMED); no new Jarvis notes to file; inbox files are the old Pi snapshots, left in place. Agent spend est about $25.40 passed Penny's $25 stop; I did not disable any scheduled tasks (decision left to Kylar, flagged in the brief). Nothing run on the Pi or Kalshi. Status: pushed.
 
