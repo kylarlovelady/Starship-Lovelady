@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 Echo run 9: Pi still offline, no code written
+- Where: crew/jarvis.md. No Pi sync since 12-19 18:30, queues 217 to 222 unanswered. Kiwix docs fetch was refused, so the Wikipedia lookup tool waits (API NOT CONFIRMED). Nothing on the Pi changed. Status: pushed.
+
 ## 2026-12-20 17:05 Pi offline, queue 222
 - Where: tasks/queue/222-why-network-dropped.sh, pi-home-assistant.md. Kylar's Tailscale screenshot shows hub and hub screen offline, PC online. Status: pushed, waits for the Pi.
 
