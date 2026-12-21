@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 11:50 Captain: Agent-Reach idea filed
+- Where: ideas.md only. Kylar sent a TikTok about the Agent-Reach tool; researched from 4 write-ups, nothing installed or tested. Status: pushed.
+
 ## 2026-12-21 10:55 Captain: Hugging Face standing rule
 - Where: CLAUDE.md (new standing rule), projects/local-ai-host.md. Kylar (voice): Hugging Face is a site to check regularly for models. Rule says check model cards and leaderboards before choosing any model, label VERIFIED or NOT CONFIRMED. Status: pushed.
 
