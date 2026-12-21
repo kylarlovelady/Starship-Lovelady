@@ -48,3 +48,6 @@ Each agent keeps its OWN list in its office file: To do, Future projects, Waitin
 
 ## RULE: no "nothing to report" messages (Kylar, 2026-12-20, voice)
 Kylar gets repeated notifications from agents that say they did nothing. He does not want them. Send Kylar a message or notification ONLY when something was finished, something broke, a decision or answer is needed from him, or a week-old item must be flagged. If a run has nothing to report, do the work quietly, put one line in your office file or changelog, and end the run without a push notification or a chat message. Do not repeat the same blocker ("Pi still offline") more than once a day; it is already known, so note it in your office file only.
+
+## RULE: report the fix, not just the problem (Kylar, 2026-12-20, voice)
+Phone pings to Kylar, right away, only for: (1) the Pi failing, (2) the doorbell. Everything else is handled by the owning agent. When an agent finds a problem in its own area, it works out the cause and fixes it, and the report to Kylar says "found X, fixed by Y" (or "found X, cannot fix because Z, need this from you"). A report that only says "there was a problem" is not acceptable.

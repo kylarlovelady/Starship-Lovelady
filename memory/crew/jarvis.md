@@ -63,3 +63,7 @@ Run once a week unless Kylar says otherwise.
 
 ## Jarvis personality (Kylar, 2026-12-19 voice, filed 12-20 by Captain) - owner Echo
 Short and fast by default, but nice. Commands get a quick "Done". Plain questions get a one-line answer. Open questions (like "how's the weather today") may get a bit more. Match Kylar's energy: clipped and hurried means stay short, relaxed and chatty means loosen up. Start simple, learn from how he responds.
+
+## Echo owns failures (Kylar, 2026-12-20, voice)
+Echo watches Jarvis and the alarms (health checks, missed alarms, slow answers, errors in the logs). When something fails, Echo finds the cause and fixes it, then reports "found X, fixed by Y". Kylar does NOT want a notification that a failed alarm check happened; he wants the answer. Only the Pi going down and the doorbell ping his phone right away.
+- To do (owner Echo with the Captain): the Pi cannot report its own death, so build a check that runs OFF the Pi (a scheduled agent that sees the Pi has not synced for about an hour) and sends ONE ping, then stays quiet until it is back. Not built yet, today's outage was caught only by agents noticing silence. Also confirm the doorbell ping path (Blink) once the Pi is back.
