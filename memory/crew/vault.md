@@ -1,6 +1,7 @@
 # Vault (agent spending meter)
 STATUS: RUNNING (trial Dec 19 to Dec 26, 2026; cutoff $25 then PAUSED and ask Kylar)
 Spent so far (Kylar-reported or Penny estimate): about $23.00 est as of 2026-12-20 20:11 Central (NOT CONFIRMED; Kylar's usage page figure would replace it). EST CROSSES $25 AROUND 6 AM CENTRAL DEC 21, BEFORE PENNY'S NEXT RUN (Dec 21 8:11 pm). Captain's 6:17 am daily check: re-add the changelog run counts, and if the est is $25 or more, set STATUS: PAUSED and disable Ledger, Echo, Muse, Tinker and Penny with update_trigger (never the daily check)
+2026-12-21 06:19 daily check: est about $25.40 (run counts from changelog: Ledger 14, Echo 10). Over the $25 line, but NOT PAUSED by the daily check because disabling other scheduled tasks was not in its instructions; Kylar was asked in the brief ("pause the crew"). Real cost NOT CONFIRMED.
 How Penny estimates: counts finished runs per agent from the scheduler, times a typical cost per run measured against Kylar's Claude usage page when he gives a figure. Estimates are marked "est".
 | date | agent runs | est spend | reported spend | note |
 |---|---|---|---|---|

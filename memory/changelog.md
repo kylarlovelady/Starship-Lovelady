@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 06:19 Daily check
+- Where: brief.md, projects.md (header line), crew/vault.md. Pi still silent about 36 h (last sync 12-19 18:30, cause NOT CONFIRMED); no new Jarvis notes to file; inbox files are the old Pi snapshots, left in place. Agent spend est about $25.40 passed Penny's $25 stop; I did not disable any scheduled tasks (decision left to Kylar, flagged in the brief). Nothing run on the Pi or Kalshi. Status: pushed.
+
 ## 2026-12-21 04:15 Ledger run 14: market-making study built (offline)
 - Where: markets/mm_study.py, tasks/queue/224-ledger-mmstudy.sh, crew/kalshi.md. Nothing to judge (Pi silent since 12-19 18:30, cause NOT CONFIRMED). py_compile ok, tested on made-up data only. Live trading off. Status: pushed.
 
