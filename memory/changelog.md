@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 22:45 Adam carousel, all slides
+- Where: ideas.md (TradingView, vidIQ, Claude in Chrome added). Status: pushed.
+
 ## 2026-12-20 22:35 Claude add-ons TikTok filed
 - Where: ideas.md (Superpowers, second brain, YouTube transcriber). Status: pushed.
 
