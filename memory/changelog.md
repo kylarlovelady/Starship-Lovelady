@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 22:50 Quiet-agents rule and Kylar's Ledger answers
+- Where: crew/README.md (no nothing-to-report messages), crew/kalshi.md, pi-home-assistant.md (trial clock, return checklist). Note: the scheduled-task notification setting cannot be changed from the Captain chat, so the rule is in the README every run reads. Status: pushed.
+
 ## 2026-12-20 22:45 Adam carousel, all slides
 - Where: ideas.md (TradingView, vidIQ, Claude in Chrome added). Status: pushed.
 
