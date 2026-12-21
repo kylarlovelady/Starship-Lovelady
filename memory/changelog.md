@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 Ledger run 12: multi-scale feed finished (3 h to 30 d), Pi still quiet
+- Where: markets/collector.py (new extra_scales, sigs_sim), markets/sim.py (_multiscale uses 8 scales, SIGLAB labels), memory/crew/kalshi.md, projects.md. Adds trend 3 h, 6 h, 12 h, 5 d, 2 w, 30 d for practice wallets only; not in WEIGHTS so the live score is untouched. py_compile ok, tested on made-up candles. Nothing to judge: no Pi sync since 12-19 18:30 (cause NOT CONFIRMED). Live trading off. Status: pushed; effective when the Pi restarts market-agent.
+
 ## 2026-12-20 20:11 Penny audit 2: est $23.00 spent, about $8.50 a day
 - Where: crew/vault.md, crew/quartermaster.md, brief.md. Run counts from changelog (Ledger 11, Echo 9, Muse 4, Tinker 6, Penny 2, daily 2, scout 1), est $23.00, about $255 a month est, NOT CONFIRMED (no usage figure from Kylar). Under $25 so no pause, but the line is passed about 6 am Dec 21 before Penny's next run, so the daily check is asked to re-add and pause. Top saving idea: pause Ledger and Echo while the Pi is silent (about $4.80 a day est). Status: pushed.
 

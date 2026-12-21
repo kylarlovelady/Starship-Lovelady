@@ -123,6 +123,26 @@ def _pc(x):
     return "%+.1f%%" % (100 * x)
 
 
+def extra_scales(cd, price):
+    """More trend scales for the practice wallets only (2026-12-20, Ledger): 3 h, 6 h, 12 h from hourly candles; 5 day, 2 week, 30 day from daily candles.
+    Same z-score method as trend_signals. NOT in WEIGHTS, so they never touch the live call or the score; sim.step gets them as extra signals."""
+    h, d = cd.get("h") or [], cd.get("d") or []
+    out = {}
+    if len(h) >= 30:
+        cl = [c[4] for c in h]
+        sh = _sd([math.log(b / a) for a, b in zip(cl, cl[1:])][-72:]) or 0.004
+        for n in (3, 6, 12):
+            r = price / cl[-1 - n] - 1
+            out["trend_%dh" % n] = (clamp(math.tanh((r / (sh * math.sqrt(n))) / 1.5)), "%d hours %s" % (n, _pc(r)))
+    if len(d) >= 31:
+        cl = [c[4] for c in d]
+        sd_ = _sd([math.log(b / a) for a, b in zip(cl, cl[1:])][-60:]) or 0.025
+        for n, nm in ((5, "5d"), (14, "2w"), (30, "30d")):
+            r = price / cl[-n] - 1
+            out["trend_" + nm] = (clamp(math.tanh(r / (sd_ * math.sqrt(n)) / 1.5)), "%d days %s" % (n, _pc(r)))
+    return out
+
+
 def trend_signals(cd, price):
     """Reads the chart the way a trader does: the trend on several time scales, then support and resistance.
     Returns {name: (score -1..1, plain-English detail)}. The learner decides afterwards which of these actually work."""
@@ -874,6 +894,12 @@ def run_cycle(now, S):
             sigs[k_] = {"score": round(ts_[k_][0], 3), "detail": ts_[k_][1], "ok": True}
         else:
             sigs[k_] = {"score": None, "detail": "needs chart history", "ok": False}
+    sigs_sim = dict(sigs)                      # practice wallets also get the extra scales; the live score above never sees them
+    try:
+        for k_, v_ in extra_scales(cache.get("candles") or {}, price).items():
+            sigs_sim[k_] = {"score": round(v_[0], 3), "detail": v_[1], "ok": True}
+    except Exception as e:
+        print("extra scales failed:", e, flush=True)
     cache["last"] = {k: v for k, v in sigs.items() if k in EVERY}
     if due("recent"):
         try:
@@ -999,7 +1025,7 @@ def run_cycle(now, S):
     try:
         import sim as _sim
         live_tick(_sim)
-        simout = _sim.step(S, now, win, WINDOW, price_k, k.get("strike"), pm, (cache.get("kalshi") if sync else None), sigs, score,
+        simout = _sim.step(S, now, win, WINDOW, price_k, k.get("strike"), pm, (cache.get("kalshi") if sync else None), sigs_sim, score,
                            load(os.path.join(DIR, "control.json"), {"on": True}).get("on", True), DIR, C,
                            load(os.path.join(DIR, "run.json"), {}), get_result)
     except Exception as e:

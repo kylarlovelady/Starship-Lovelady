@@ -631,7 +631,7 @@ def resolve_pending(sim, now, price, result_fn, DIR):
 SIGLAB = {"book": "Order book", "momentum": "Price momentum", "whales": "Whale moves",
           "bigtrades": "Big exchange trades", "news": "News vibe", "fng": "Fear & Greed", "funding": "Funding rate",
           "trend_h": "Hourly and daily trend", "trend_w": "Weekly and monthly trend", "levels": "Support and resistance",
-          "trend_1h": "Trend, 1 hour", "trend_4h": "Trend, 4 hours", "trend_24h": "Trend, 24 hours", "trend_7d": "Trend, 7 days"}
+          "trend_1h": "Trend, 1 hour", "trend_4h": "Trend, 4 hours", "trend_24h": "Trend, 24 hours", "trend_7d": "Trend, 7 days", "trend_3h": "Trend, 3 hours", "trend_6h": "Trend, 6 hours", "trend_12h": "Trend, 12 hours", "trend_5d": "Trend, 5 days", "trend_2w": "Trend, 2 weeks", "trend_30d": "Trend, 30 days"}
 
 
 def newwin(win, sigs):
@@ -913,7 +913,7 @@ def run_equity(a, bid, ask):
 
 def _multiscale(sim, el, sigs):
     """Multi-scale trend test (2026-12-20, Ledger). Returns (side or None, one-line reason). Bigger trend sets the bias, short scales time the entry.
-    Scales read: round move and 5/15 min tape (short); trend_4h, trend_24h, trend_7d, trend_w = 30-day blend (big). 3 h, 6 h, 12 h, 2 week are NOT in the signal feed yet."""
+    Scales read: round move and 5/15 min tape (short); trend_3h/6h/12h/24h, 5d/7d/2w/30d (big, from collector.extra_scales; falls back to 4h/24h/7d/30d blend if the feed lacks them)."""
     mk = sim.get("mk") or {}
     side = None; r0 = 0.0
     for cp in (180, 240, 300, 360, 420, 480):
@@ -935,7 +935,10 @@ def _multiscale(sim, el, sigs):
             old = _tape_at(tape, now_t - secs)
             if old and tape[0][0] <= now_t - secs and old[1] and (now_p / old[1] - 1) * d < -0.0003:
                 return None, "%d-minute move points against the entry" % (secs // 60)
-    big = [(0.2, "trend_4h"), (0.3, "trend_24h"), (0.3, "trend_7d"), (0.2, "trend_w")]
+    # bigger trend: 3 h to 30 days, weights grow with the scale; any scale missing from the feed is skipped and the rest are re-normalised
+    big = [(0.08, "trend_3h"), (0.08, "trend_6h"), (0.10, "trend_12h"), (0.12, "trend_24h"), (0.16, "trend_5d"), (0.16, "trend_7d"), (0.14, "trend_2w"), (0.16, "trend_30d")]
+    if not any((sigs.get(k) or {}).get("ok") for _, k in big[:3] + big[4:]):   # old feed (no extra scales): fall back to the first version
+        big = [(0.2, "trend_4h"), (0.3, "trend_24h"), (0.3, "trend_7d"), (0.2, "trend_w")]
     num = den = 0.0
     for w_, k in big:
         v = (sigs.get(k) or {})
