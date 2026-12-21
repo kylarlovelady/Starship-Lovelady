@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 14:50 Captain: weight-space TikTok idea filed
+- Where: ideas.md only. Checked the MIT blog, the author's X post, a news summary and a critic check (title only). Nothing installed. Status: pushed.
+
 ## 2026-12-21 13:45 Captain: five-tools TikTok idea filed
 - Where: ideas.md only. Checked 4 of 5 tools from search results. Nothing installed. Status: pushed.
 
