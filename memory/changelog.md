@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 00:05 Neon researched
+- Where: ideas.md. Neon = Google Gemini 4 Neon; six sources, sources disagree on cost; cloud only. Status: pushed.
+
 ## 2026-12-20 23:50 More home lab answers and a TikTok idea filed
 - Where: projects/local-ai-host.md (cabinet, budget, stages, businesses, access, open question), ideas.md (harness and evals video, partial). Status: pushed.
 
