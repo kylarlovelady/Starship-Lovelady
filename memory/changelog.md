@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 21:15 Liquidity sweep test idea filed
+- Where: crew/kalshi.md (Ledger list). From Kylar's TikTok recording. Status: pushed.
+
 ## 2026-12-20 21:00 Immich idea filed
 - Where: ideas.md. From Kylar's TikTok screenshot. Status: pushed.
 
