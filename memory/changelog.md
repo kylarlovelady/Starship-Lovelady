@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 13:45 Captain: five-tools TikTok idea filed
+- Where: ideas.md only. Checked 4 of 5 tools from search results. Nothing installed. Status: pushed.
+
 ## 2026-12-21 12:45 Echo run 12: Kiwix probe queued, local-LLM research
 - Where: tasks/queue/226-echo-kiwix-probe.sh, crew/jarvis.md. Pi still silent about 42 h (cause NOT CONFIRMED). Read-only probe for the offline Wikipedia API (bash -n ok); two sources agree rules-first then LLM, no Pi timings found, so nothing recommended yet. No code changed. Status: pushed.
 
