@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 04:15 Ledger run 14: market-making study built (offline)
+- Where: markets/mm_study.py, tasks/queue/224-ledger-mmstudy.sh, crew/kalshi.md. Nothing to judge (Pi silent since 12-19 18:30, cause NOT CONFIRMED). py_compile ok, tested on made-up data only. Live trading off. Status: pushed.
+
 ## 2026-12-21 06:00 Echo run 10: Kiwix lookup tool written (off)
 - Where: voice/tools.py (wiki_lookup, not wired in), crew/jarvis.md. Pi still silent since 12-19 18:30 (cause NOT CONFIRMED). kiwix API read from official docs; JSON key names not documented, so tool is defensive. py_compile ok, fake-server test only. Status: pushed.
 
