@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 12:00 Captain: NVIDIA PAIR idea filed
+- Where: ideas.md only. Kylar sent a TikTok screenshot; checked NVIDIA's own blog and GitHub plus write-ups. Nothing installed. Status: pushed.
+
 ## 2026-12-21 11:50 Captain: Agent-Reach idea filed
 - Where: ideas.md only. Kylar sent a TikTok about the Agent-Reach tool; researched from 4 write-ups, nothing installed or tested. Status: pushed.
 
