@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 21:25 Second sim-futures TikTok noted
+- Where: crew/kalshi.md. Status: pushed.
+
 ## 2026-12-20 21:15 Liquidity sweep test idea filed
 - Where: crew/kalshi.md (Ledger list). From Kylar's TikTok recording. Status: pushed.
 
