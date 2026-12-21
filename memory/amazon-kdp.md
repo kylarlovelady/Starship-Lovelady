@@ -112,3 +112,10 @@ Cover size check: studio formula (spine = pages x 0.0025 cream + 0.189; width = 
 - To do: research how niche workbook and notebook books actually get sold (Amazon ads, free word of mouth, TikTok). Sales so far: NONE. Kylar bought some copies and author copies and gave some away. Next phase: more titles, same color schemes.
 - Kylar will find blue-collar TikTok creators himself, do not build that list. Idea: send a few free copies to small creators, QR code in the book first.
 - Create the KDP office (crew/kdp.md) and the Librarian office (crew/librarian.md).
+
+## KDP agent list, Kylar's answers 2026-12-20 (voice, filed by Captain)
+- Book ideas: NOT needed, Kylar has plenty of titles to make. The agent does production and selling help only.
+- Workflow Kylar likes: the agent makes a PDF per cover and title and puts it in the shared folder; Kylar views it, saves it, uploads it himself. The agent never touches his Amazon account. The interior is the same for every color, so keep one interior PDF; per book only the title on the cover changes.
+- QR code on the last page of EVERY new interior, and also on the books already live on Amazon. Do all re-uploads in one pass together with the Process Operator interiors.
+- Order: (1) Amazon author page (photo and bio; Kylar says this is low priority and he will do it when he gets there, the QR code can point at the page as it is); (2) new interior with the QR code; (3) re-upload each live title.
+- Marketing research (how niche books get sold) stays on this list; Kylar finds TikTok creators himself.

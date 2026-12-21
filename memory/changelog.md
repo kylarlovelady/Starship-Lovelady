@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 23:05 KDP answers filed
+- Where: amazon-kdp.md (KDP agent list). Status: pushed.
+
 ## 2026-12-20 23:00 Fix-not-problem reports, pings only Pi and doorbell
 - Where: crew/README.md, crew/jarvis.md (Echo owns failures; off-Pi Pi-down check to build). Status: pushed, check not built yet.
 
