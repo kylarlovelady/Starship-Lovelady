@@ -40,4 +40,12 @@ Kylar calls the whole thing the home lab. Main goal: the most helpful AI agent f
 - Stages (Captain proposed, Kylar did not object): 1 mics, bedroom Pi, rock-solid alarms. 2 hosting box and cameras. 3 grow the box as needs get clear. Every big purchase gets the proven-build check first.
 - Businesses: wants AI help with ALL of it (books, 3D printing, Kalshi, house), no first pick ("whatever needs it"). So buy for headroom: extra GPU slots, lots of RAM, fast storage; each business gets its own agent sharing the local models.
 - Access: phone, work laptop and at home, all through Tailscale (no open public ports). Work-laptop Tailscale needs a test; notes say it connected on work Wi-Fi earlier (NOT re-verified).
-- OPEN question to Kylar: one chat window for everything, or separate apps (cockpit, Starship, Jarvis)? Not answered yet.
+- ANSWERED 12-20 23:56: ONE place for everything. The Starship is home base with the cockpit, Jarvis and each agent's office inside it. Keep a home-screen shortcut straight to the cockpit (trading one tap away).
+
+## Talk to the Captain from the Starship (Kylar voice 2026-12-20 23:56; owner Echo to build, Captain filed)
+- Wants BOTH voice and a text box in the Starship, used ONLY to talk to the Captain (this chat, the "Lovelady AI assistant" chat). The Captain passes work to the right agent. Same memory whether he calls or types.
+- HARD REQUIREMENT: the talk buttons must open THIS existing chat with its history. NEVER start a new session. Kylar says the Claude phone widget starts a new session every time.
+- Checked 12-20: the Claude iPhone widget only offers "start a new chat" and "dictation mode" buttons (Claude help center article on iOS widgets). No chat picker found: VERIFIED that the widget cannot be pointed at one chat.
+- Claude's mobile app answers to claude:// links and to https://claude.ai/code/... universal links, which can open an existing Code session (Claude help center "Open the Claude mobile app with a link"; I saw the Italian/German/Portuguese copies, the English table was cut off, so the exact session link format is NOT CONFIRMED). This chat's session link is in the commit trailers (claude.ai/code/session_...). Plan: Starship buttons are plain links to that session URL; Kylar tests once on his iPhone that it lands in this same chat. NOT CONFIRMED until he tests.
+- Limit: a link only opens the chat; it cannot send his typed text into it. A Starship text box would need to pass text another way (prefill is documented only for new chats): NOT CONFIRMED, Echo to research with 3+ sources.
+

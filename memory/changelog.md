@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 00:20 One chat for everything; Starship talk buttons must open this chat
+- Where: projects/local-ai-host.md. Widget cannot pick a chat (verified); session link plan needs Kylar's test. Status: pushed.
+
 ## 2026-12-21 00:05 Neon researched
 - Where: ideas.md. Neon = Google Gemini 4 Neon; six sources, sources disagree on cost; cloud only. Status: pushed.
 
