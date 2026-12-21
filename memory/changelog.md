@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 23:35 Home lab vision answers and move-off-GitHub filed
+- Where: projects/local-ai-host.md (vision answers, to-do 6 Gitea home git server, 7 correction-to-habit flow, 8 face recognition rules). Kylar said yes to moving off GitHub; plan and research first, nothing moved. Status: pushed.
+
 ## 2026-12-20 23:20 Rule: proven builds first, several sources
 - Where: CLAUDE.md, crew/README.md. Kylar (voice) on the dongle mic and conference mic misses. Status: pushed.
 

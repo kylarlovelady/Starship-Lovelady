@@ -17,3 +17,19 @@ Boundary: the Captain helps with hosting, picking and tuning models, and buildin
 5. Check whether Magnitude helps on the 2060 desktop (Echo).
 
 ## Model council (owner Tinker, idea): "deep research" keyword fans one question out to about 10 models and the Captain compares answers and disagreements. Free chat sites cannot be used by a program; use pay-per-use through one router service with one key (NOT CONFIRMED which service or prices). Monthly cap tracked by Penny against the $100 budget. Keep personal questions out of council prompts. Keys live on the Pi only, never in the repo. Tinker prices router options and cost per question.
+
+## Kylar's vision answers (voice interview 2026-12-20 23:18, filed by Captain)
+Kylar calls the whole thing the home lab. Main goal: the most helpful AI agent for his family, everything connected, running at home.
+- Reliability first: alarms, timers and Hue lights work every single time (about 100%).
+- Truth: answers must be factual, not softened or censored (he says American and Chinese models both do it). Captain's honest note: no model is a perfect truth machine, local ones also make things up; the fix is checking against real sources and showing them (model council). Kept in plan.
+- Self-healing and hardened: it notices problems and fixes them. He wants control and deep customization.
+- Learning from corrections: a correction applies ONCE right then. Jarvis then asks "want me to do it that way from now on?" and only a yes makes it a permanent habit. Jarvis keeps a list of what it has learned that Kylar can view and delete from. (Owner: Echo, TO BUILD.)
+- Cameras that know who people are: recognize EVERYONE (family, friends, regular visitors) and flag unknown faces. At the door, an unknown person gets BOTH a spoken announcement and a snapshot sent to his phone, ONE alert per visit. Face profiles and snapshots stay on the Pi only, never in the repo or cloud, deletable per person with one command. Tell regular visitors they are recognized. Cameras still ON HOLD (research first). Owner: Tinker for hardware, Echo for software.
+- Everything local: learning and memory live on the Pi at home. Phone reaches the Pi through Tailscale (private tunnel).
+- Move off GitHub to a home code server: YES (Kylar, "Yes, definitely"). See to-do 6.
+- Also wants: help the family be smarter and better stewards of the earth (long-term, no plan yet).
+
+## To do additions
+6. Self-hosted Git server at home to replace public GitHub (owner Echo, with Tinker for hardware). Gitea is the free option the Captain named; NOT CONFIRMED as the best pick. Per the proven-builds rule: find 3+ dated owner reports of Gitea (and alternatives such as Forgejo) running on a Pi 5 or home server, and how agents, the Pi cron pull, Claude scheduled agents and phone access would work. Open problem: the scheduled agents and the Captain reach the repo through GitHub from the cloud, so a home-only server needs a safe way in (Tailscale) or a mirror; this must be solved before moving. Do not move anything until Kylar approves the plan. Until then GitHub stays, and no secrets go in it.
+7. Corrections-to-habits flow with confirm and viewable learned list (Echo).
+8. Face recognition plan with the privacy rules above (Tinker research, Echo build), after cameras are un-held.
