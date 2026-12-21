@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 23:20 Rule: proven builds first, several sources
+- Where: CLAUDE.md, crew/README.md. Kylar (voice) on the dongle mic and conference mic misses. Status: pushed.
+
 ## 2026-12-20 23:05 KDP answers filed
 - Where: amazon-kdp.md (KDP agent list). Status: pushed.
 
