@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-20 20:50 Local AI host project and Time Machine idea filed
+- Where: projects/local-ai-host.md (new), projects.md row, crew/kalshi.md (Time Machine idea). From Kylar's voice call and a screen recording of a TikTok. Status: pushed.
+
 ## 2026-12-20 Ledger run 12: multi-scale feed finished (3 h to 30 d), Pi still quiet
 - Where: markets/collector.py (new extra_scales, sigs_sim), markets/sim.py (_multiscale uses 8 scales, SIGLAB labels), memory/crew/kalshi.md, projects.md. Adds trend 3 h, 6 h, 12 h, 5 d, 2 w, 30 d for practice wallets only; not in WEIGHTS so the live score is untouched. py_compile ok, tested on made-up candles. Nothing to judge: no Pi sync since 12-19 18:30 (cause NOT CONFIRMED). Live trading off. Status: pushed; effective when the Pi restarts market-agent.
 
