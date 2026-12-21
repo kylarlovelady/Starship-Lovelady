@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 15:05 Muse run 5: wall art for the four newest offices
+- Where: index.html (officeDecor), crew/designer.md, designer-previews/walls-*.png. Framed art and signs on the side wall of Kalshi Office, Jarvis Lab, Design Studio, Tinker's Workshop. Headless Chrome phone and desktop: zero page errors, 2917 to 2955 shapes, node --check ok. Theme NOT switched (Kylar's pick still open). Status: pushed.
+
 ## 2026-12-21 14:50 Captain: weight-space TikTok idea filed
 - Where: ideas.md only. Checked the MIT blog, the author's X post, a news summary and a critic check (title only). Nothing installed. Status: pushed.
 
