@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 12:30 Ledger run 16: Time Machine wallet v_sim100 built
+- Where: markets/sim.py, crew/kalshi.md. Nothing to judge (Pi silent since 12-19 18:30, cause NOT CONFIRMED). New practice wallet simulates the rest of each round 1,000 times and bets only when its odds beat the Kalshi ask by 10 points; py_compile ok, tested on made-up prices only. Live trading off. Vault note: est spend is past $25 and STATUS was still RUNNING, so this run went ahead; Kylar's call is pending. Status: pushed.
+
 ## 2026-12-21 12:00 Captain: NVIDIA PAIR idea filed
 - Where: ideas.md only. Kylar sent a TikTok screenshot; checked NVIDIA's own blog and GitHub plus write-ups. Nothing installed. Status: pushed.
 
