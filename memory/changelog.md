@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 18:30 Echo run 13: local-LLM proven builds read
+- Where: crew/jarvis.md only. Pi still silent about 48 h (cause NOT CONFIRMED), no queue results. Read two HA forum owner builds: rules first then LLM confirmed; Pi-only LLM too slow, an 8 GB GPU answers in about 3 s. No code, queue or Pi change. Status: pushed.
+
 ## 2026-12-21 16:30 Tinker run: live prices blocked again, cart unchanged
 - Where: buy-list.md (new RUN NOTE on top), crew/hardware.md. Seeed and SparkFun reads refused; no price re-verified; 3 HA/GitHub XVF3800 leads filed unread. Saturday Dec 20 has passed, whether Kylar bought is NOT CONFIRMED; Seeed holiday cutoffs near Dec 27 noted. Nothing bought. Status: pushed.
 
