@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-22 06:19 Daily check (Captain)
+- Where: brief.md, projects.md, changelog.md. Pi still silent about 83 h (last sync 12-19 18:30, cause NOT CONFIRMED), so no new Kalshi, Jarvis or health data; inbox had nothing new to file. Crew vault STATUS is PAUSED (est $30.90, NOT CONFIRMED) and no agent pushed since 12-21 20:12. No Pi or Kalshi action taken. Status: pushed.
+
 ## 2026-12-21 20:11 Penny audit 3: est $30.90, STATUS set to PAUSED
 - Where: crew/vault.md, crew/quartermaster.md, brief.md (banner). Over the $25 stop. Disabling the other agents' scheduled tasks was refused by the scheduler (needs Kylar's approval in a live chat), so only the PAUSED line protects us. Real cost NOT CONFIRMED. Status: pushed.
 
