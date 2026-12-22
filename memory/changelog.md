@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-21 20:11 Penny audit 3: est $30.90, STATUS set to PAUSED
+- Where: crew/vault.md, crew/quartermaster.md, brief.md (banner). Over the $25 stop. Disabling the other agents' scheduled tasks was refused by the scheduler (needs Kylar's approval in a live chat), so only the PAUSED line protects us. Real cost NOT CONFIRMED. Status: pushed.
+
 ## 2026-12-21 18:30 Echo run 13: local-LLM proven builds read
 - Where: crew/jarvis.md only. Pi still silent about 48 h (cause NOT CONFIRMED), no queue results. Read two HA forum owner builds: rules first then LLM confirmed; Pi-only LLM too slow, an 8 GB GPU answers in about 3 s. No code, queue or Pi change. Status: pushed.
 

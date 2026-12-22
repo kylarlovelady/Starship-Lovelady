@@ -1,3 +1,7 @@
+# PAUSED: the crew hit the $25 stop (Penny, Mon 2026-12-21 8:11 pm Central)
+
+> **MONEY STOP:** Penny's estimate is about $30.90 (NOT CONFIRMED), past the $25 cutoff. I set STATUS: PAUSED in memory/crew/vault.md, so each agent should stop on its next run. I could NOT turn off their scheduled tasks myself: the scheduler needs your approval for that in a live chat. Say "pause the crew" in a chat (or switch off Ledger, Echo, Muse and Tinker in your scheduled tasks list). The daily check stays on. Please also read Settings, Usage and tell me the real dollar figure.
+
 # Morning brief, Mon 2026-12-21 (written by the daily check, 6:19 am Central)
 
 > **Money watch:** the agents' estimated spend (Penny's count, NOT CONFIRMED) passed the $25 stop about now (about $25.40 est). I did NOT pause any agents, because pausing is your call. Say "pause the crew" and I will, or give Penny your real Claude usage number (Settings, Usage). Pausing Ledger and Echo alone saves about $4.80 a day est while the Pi is down.

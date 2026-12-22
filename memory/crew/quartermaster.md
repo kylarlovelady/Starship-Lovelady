@@ -8,19 +8,22 @@ Audit cost and efficiency of everything: (1) maintain memory/crew/vault.md (runs
 ## Checklist (check each run; update the date when you actually researched it)
 - Claude usage page figure from Kylar: not yet given (asked 2026-12-19)
 - ElevenLabs and Whisper spend: unknown
-- Scheduler runs per agent: count each audit (last done 2026-12-20 20:11; list_triggers gives only the last run, so count changelog run numbers too)
+- Scheduler runs per agent: count each audit (last done 2026-12-21 20:11; list_triggers gives only the last run, so count changelog run numbers too)
 
 ## Board
 ### Done
 ### Looked into
+- 2026-12-21: audit 3. Est $30.90 (Ledger 17, Echo 13, Muse 5, Tinker 7, Penny 3, daily 3, scout 1), about $7.90/day, about $237/month est. Over $25, so I set STATUS: PAUSED in vault.md and put a loud banner on top of brief.md. The scheduler refused my update_trigger disable calls (needs Kylar's approval in a live chat), so the four tasks still fire and are relying on the PAUSED line. The daily check at 6:17 am went over the line without pausing, and Ledger/Echo kept running on RUNNING status for 14 hours: that overrun (about $5 est) is the cost of no automatic stop.
 - 2026-12-20: audit 2. Est $23.00 so far (Ledger 11 runs, Echo 9, Muse 4, Tinker 6, Penny 2, daily 2, scout 1), about $8.50/day, about $255/month est. Under $25 so no pause, but the line is passed about 6 am Dec 21, before my next run, so I asked the 6:17 am daily check to re-add and pause if needed (vault.md). Kylar's usage figure still not given.
 - 2026-12-19: first audit. Est $14.50 so far, about $7.90/day, about $237/month est. Logged in vault.md. No pause yet.
 ### Proposed
+00. NEW 2026-12-21: make the stop automatic. Agents should read only the first 3 lines of vault.md (STATUS line) and exit before reading anything else; the standing prompts all say "read CLAUDE.md, README, crew README, office file, vault" in that order, so even a paused run pays for those reads. Change the order to vault.md first (Kylar or the Captain edits each prompt; I will not).
 0. NEW 2026-12-20, biggest saving: pause Ledger and Echo while the Pi is silent. The Pi has made no sync since Dec 19 18:30, so Ledger runs 7 to 11 and Echo runs 6 to 9 could not judge or test anything (Echo 8 and 9 changed nothing on the Pi, Ledger only built wallets with no results to compare). Ten runs a day, about $4.80 a day est. Turn them back on when pi-status.md updates again. Kylar's call; I have not touched them (under $25).
 1. Ledger from every 4 h to every 8 h (or daily): its last run took 42 s, and the ladder only changes as fast as the Pi gathers rounds. Saves about $1.20 a day est.
 2. Echo from every 6 h to every 12 h until the cloud speech-to-text fix is live: about $1.20 a day est.
 3. Stop big re-reads (audit 2 sizes: changelog.md 38 KB, kalshi-ai.md 63 KB, buy-list.md 26 KB, all still read by many agents; rotate older changelog entries into changelog-archive.md): tell every agent to read only the top 40 lines of changelog.md and to grep (not open) kalshi-ai.md (63 KB), buy-list.md (23 KB) and pi-home-assistant.md (24 KB). Tinker's price re-checks were refused by Seeed, SparkFun and CanaKit, so repeat re-checks are waste until Kylar pastes screenshots. Also consider a smaller model for Ledger and Echo watch runs (Kylar's call; I will not change models myself).
 ### Waiting on Kylar
+- NEW 2026-12-21: say "pause the crew" in a live chat (or switch off Ledger, Echo, Muse and Tinker in the scheduled tasks list). Penny's disable calls were refused in this unattended run. Also still need your Claude usage figure.
 - Please read your Claude usage page (Settings, Usage) and tell Penny the dollar figure so the estimate becomes real. Also OK or no on proposals 1 and 2.
 ### Voted down / dropped (with reason)
 
