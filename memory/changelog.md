@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-23 06:19 Daily check (Captain)
+- Where: brief.md, projects.md, changelog.md. Pi still silent about 84 h (last sync 12-19 18:30, cause NOT CONFIRMED); corrected yesterday's "83 h" (really about 60 h). No new commits since 12-22 06:19, inbox had nothing new to file, crew still PAUSED. No Pi or Kalshi action taken. Status: pushed.
+
 ## 2026-12-22 06:19 Daily check (Captain)
 - Where: brief.md, projects.md, changelog.md. Pi still silent about 83 h (last sync 12-19 18:30, cause NOT CONFIRMED), so no new Kalshi, Jarvis or health data; inbox had nothing new to file. Crew vault STATUS is PAUSED (est $30.90, NOT CONFIRMED) and no agent pushed since 12-21 20:12. No Pi or Kalshi action taken. Status: pushed.
 
