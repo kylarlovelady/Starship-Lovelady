@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-23 20:11 Penny audit 4: est $33.80, still PAUSED
+- Where: crew/vault.md, crew/quartermaster.md, brief.md (banner). The 24 paused agent runs since Dec 21 ended in about 12 s each, no pushes. Scheduler refused my disable call again (auto mode), so Kylar must switch the tasks off. Real cost NOT CONFIRMED. Status: pushed.
+
 ## 2026-12-23 06:19 Daily check (Captain)
 - Where: brief.md, projects.md, changelog.md. Pi still silent about 84 h (last sync 12-19 18:30, cause NOT CONFIRMED); corrected yesterday's "83 h" (really about 60 h). No new commits since 12-22 06:19, inbox had nothing new to file, crew still PAUSED. No Pi or Kalshi action taken. Status: pushed.
 

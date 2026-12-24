@@ -8,15 +8,17 @@ Audit cost and efficiency of everything: (1) maintain memory/crew/vault.md (runs
 ## Checklist (check each run; update the date when you actually researched it)
 - Claude usage page figure from Kylar: not yet given (asked 2026-12-19)
 - ElevenLabs and Whisper spend: unknown
-- Scheduler runs per agent: count each audit (last done 2026-12-21 20:11; list_triggers gives only the last run, so count changelog run numbers too)
+- Scheduler runs per agent: count each audit (last done 2026-12-23 20:11; list_triggers gives only the last run, so count changelog run numbers too)
 
 ## Board
 ### Done
 ### Looked into
+- 2026-12-23: audit 4. Est $33.80 (up $2.90 in 48 h): the 24 fired Ledger, Echo, Muse and Tinker runs all ended in about 12 s as PAUSED stubs (est $0.05 each), plus 2 daily checks and this run. Pause is working: no agent pushed since Dec 21 20:12. Tried update_trigger enabled=false on Ledger once; auto mode refused again, so I did not retry or try the others. Paused burn about $1.70 a day est, about $51 a month est, versus about $237 resumed.
 - 2026-12-21: audit 3. Est $30.90 (Ledger 17, Echo 13, Muse 5, Tinker 7, Penny 3, daily 3, scout 1), about $7.90/day, about $237/month est. Over $25, so I set STATUS: PAUSED in vault.md and put a loud banner on top of brief.md. The scheduler refused my update_trigger disable calls (needs Kylar's approval in a live chat), so the four tasks still fire and are relying on the PAUSED line. The daily check at 6:17 am went over the line without pausing, and Ledger/Echo kept running on RUNNING status for 14 hours: that overrun (about $5 est) is the cost of no automatic stop.
 - 2026-12-20: audit 2. Est $23.00 so far (Ledger 11 runs, Echo 9, Muse 4, Tinker 6, Penny 2, daily 2, scout 1), about $8.50/day, about $255/month est. Under $25 so no pause, but the line is passed about 6 am Dec 21, before my next run, so I asked the 6:17 am daily check to re-add and pause if needed (vault.md). Kylar's usage figure still not given.
 - 2026-12-19: first audit. Est $14.50 so far, about $7.90/day, about $237/month est. Logged in vault.md. No pause yet.
 ### Proposed
+000. NEW 2026-12-23: Penny weekly instead of daily while PAUSED (this audit found nothing new; saves about $0.43 a day est). Daily check should read only the top 40 lines of changelog.md (now 49 KB; rotate older entries into changelog-archive.md) and grep, not open, kalshi-ai.md (63 KB). If Kylar wants to cut the idle stubs too, switching off the four tasks saves about $0.60 a day est, but only matters if the trial runs past Dec 26.
 00. NEW 2026-12-21: make the stop automatic. Agents should read only the first 3 lines of vault.md (STATUS line) and exit before reading anything else; the standing prompts all say "read CLAUDE.md, README, crew README, office file, vault" in that order, so even a paused run pays for those reads. Change the order to vault.md first (Kylar or the Captain edits each prompt; I will not).
 0. NEW 2026-12-20, biggest saving: pause Ledger and Echo while the Pi is silent. The Pi has made no sync since Dec 19 18:30, so Ledger runs 7 to 11 and Echo runs 6 to 9 could not judge or test anything (Echo 8 and 9 changed nothing on the Pi, Ledger only built wallets with no results to compare). Ten runs a day, about $4.80 a day est. Turn them back on when pi-status.md updates again. Kylar's call; I have not touched them (under $25).
 1. Ledger from every 4 h to every 8 h (or daily): its last run took 42 s, and the ladder only changes as fast as the Pi gathers rounds. Saves about $1.20 a day est.

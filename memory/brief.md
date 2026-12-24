@@ -1,6 +1,6 @@
 # Morning brief, Wed 2026-12-23 (written by the daily check, 6:19 am Central)
 
-> **MONEY STOP still on:** Penny's estimate was about $30.90 (NOT CONFIRMED), past the $25 cutoff, and the crew is set to PAUSED in memory/crew/vault.md. The agents can only stop themselves; I cannot switch off their scheduled tasks from here. Say "pause the crew" in a live chat (or turn off Ledger, Echo, Muse and Tinker in your scheduled tasks list), and tell me the real figure from Settings, Usage.
+> **MONEY STOP still on (Penny, Dec 23 8:11 pm):** estimate is now about $33.80 (NOT CONFIRMED), past the $25 cutoff; crew is PAUSED in memory/crew/vault.md. Paused agents stop in about 12 seconds, but their scheduled tasks are still ON because the scheduler refused my disable request again. To really stop them: say "pause the crew" in a live chat, or turn off Ledger, Echo, Muse and Tinker in your scheduled tasks list. Also tell me the real figure from Settings, Usage.
 
 ## What happened since yesterday
 - **The Pi is still silent: about 84 hours (3.5 days).** Its last report to the repo was Sat Dec 19, 6:30 pm Central (normal is every 30 minutes). Correction: yesterday's brief said 83 hours, which was about 24 hours too many (it was really about 60); today's 84 is counted from the commit time. Last good snapshot: all services running, 46.6 C, disk 14%, up 4 weeks. Cause NOT CONFIRMED (power, Wi-Fi or the sync job). I cannot reach the Pi from here and ran nothing on it.
