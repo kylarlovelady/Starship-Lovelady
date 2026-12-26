@@ -1,6 +1,6 @@
 # Morning brief, Fri 2026-12-25 (written by the daily check, 6:19 am Central). Merry Christmas.
 
-> **MONEY STOP (Penny, Dec 24 8:11 pm):** estimate is about $35.50 (NOT CONFIRMED), past the $25 cutoff. The crew is PAUSED in memory/crew/vault.md; paused agents stop in about 12 seconds (about $1.70 a day est). I could not switch their scheduled tasks off (auto mode refused). To really stop them, turn off Ledger, Echo, Muse and Tinker in your scheduled tasks list, or say "pause the crew" in a live chat. Also send your Settings, Usage dollar figure.
+> **MONEY STOP (Penny, Dec 25 8:11 pm):** estimate is about $37.20 (NOT CONFIRMED), past the $25 cutoff. The crew is PAUSED in memory/crew/vault.md; paused agents stop in about 12 seconds (about $1.70 a day est). I could not switch their scheduled tasks off (auto mode refused). To really stop them, turn off Ledger, Echo, Muse and Tinker in your scheduled tasks list, or say "pause the crew" in a live chat. Also send your Settings, Usage dollar figure.
 
 ## What happened since yesterday
 - **The Pi is still silent: about 132 hours (5.5 days).** Its last report was Sat Dec 19, about 6:30 pm Central (normal is every 30 minutes). Last good snapshot: all services running, 46.6 C, disk 14%. Cause NOT CONFIRMED (power, Wi-Fi or the sync job). I cannot reach the Pi from here and ran nothing on it.
