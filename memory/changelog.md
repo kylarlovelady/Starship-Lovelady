@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-27 12:40 Kalshi scout run
+- Where: kalshi-research.md (new 2026-12-27 Scout log at the end), changelog.md. 9 new public pages read; no new verified after-fee edge found; main new item is a rolling 60 s 0.3% move trigger with cooldown (test idea for v_lag100) and a maker-fill logging idea. No trading code touched, live mode untouched. Status: pushed.
+
 ## 2026-12-27 06:19 Daily check (Captain)
 - Where: brief.md, projects.md, changelog.md. Pi still silent about 180 h (last sync 12-19 18:30, cause NOT CONFIRMED); no commits since the 12-26 20:12 Penny audit, inbox had nothing new to file (queue jobs 218 to 226 still no results), crew still PAUSED. ElevenLabs renewal (Dec 26) and Seeed cutoff flagged. No Pi or Kalshi action taken. Status: pushed.
 
