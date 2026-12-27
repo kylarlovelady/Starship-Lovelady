@@ -8,11 +8,12 @@ Audit cost and efficiency of everything: (1) maintain memory/crew/vault.md (runs
 ## Checklist (check each run; update the date when you actually researched it)
 - Claude usage page figure from Kylar: not yet given (asked 2026-12-19)
 - ElevenLabs and Whisper spend: unknown
-- Scheduler runs per agent: count each audit (last done 2026-12-25 20:11; list_triggers gives only the last run, so count changelog run numbers too)
+- Scheduler runs per agent: count each audit (last done 2026-12-26 20:11; list_triggers gives only the last run, so count changelog run numbers too)
 
 ## Board
 ### Done
 ### Looked into
+- 2026-12-26: audit 7. Est $38.85 (up $1.65 in 24 h): 11 PAUSED stubs (about 11 to 16 s each), 1 daily check, this run; no agent pushed. Trial day is over. I did not retry update_trigger enabled=false (auto mode refused it four times); the six tasks are still enabled in the scheduler list and the stubs keep costing. Pi still silent 156 h per brief.
 - 2026-12-25: audit 6. Est $37.20 (up $1.70 in 24 h): 12 PAUSED stubs (about 15 s each), 1 daily check, this run; no agent pushed. Tried update_trigger enabled=false on Ledger once; auto mode refused a fourth time, so I did not try the others. Trial ends Dec 26, about $38.90 est by then. Pi still silent per brief.
 - 2026-12-24: audit 5. Est $35.50 (up $1.70 in 24 h): 12 PAUSED stubs, 1 daily check, this run; no agent pushed since the 6:20 am daily check. Tried update_trigger enabled=false on Ledger once; auto mode refused a third time, so I did not try the others. Trial ends Dec 26, about $38.90 est by then. Pi still silent per brief, so nothing real for Ledger and Echo to do anyway.
 - 2026-12-23: audit 4. Est $33.80 (up $2.90 in 48 h): the 24 fired Ledger, Echo, Muse and Tinker runs all ended in about 12 s as PAUSED stubs (est $0.05 each), plus 2 daily checks and this run. Pause is working: no agent pushed since Dec 21 20:12. Tried update_trigger enabled=false on Ledger once; auto mode refused again, so I did not retry or try the others. Paused burn about $1.70 a day est, about $51 a month est, versus about $237 resumed.
@@ -20,6 +21,7 @@ Audit cost and efficiency of everything: (1) maintain memory/crew/vault.md (runs
 - 2026-12-20: audit 2. Est $23.00 so far (Ledger 11 runs, Echo 9, Muse 4, Tinker 6, Penny 2, daily 2, scout 1), about $8.50/day, about $255/month est. Under $25 so no pause, but the line is passed about 6 am Dec 21, before my next run, so I asked the 6:17 am daily check to re-add and pause if needed (vault.md). Kylar's usage figure still not given.
 - 2026-12-19: first audit. Est $14.50 so far, about $7.90/day, about $237/month est. Logged in vault.md. No pause yet.
 ### Proposed
+000000. NEW 2026-12-26, trial is over so this is the decision: switch off Ledger, Echo, Muse, Tinker (saves about $0.55 a day est, about $17 a month est) and move Penny to weekly (about $0.43 a day est). Your tap in the scheduled tasks list; I cannot do it. Also the Kalshi scout fires Sunday Dec 27 at 12:38 pm and would cost a full run (about $0.60 est) with the Pi silent and no vault check in its prompt: switch it off too unless you want it.
 00000. NEW 2026-12-25: after the trial ends tomorrow, the only paid-for activity left is stubs, a daily check and me. Cheapest plan: Kylar switches off Ledger, Echo, Muse, Tinker (about $0.60 a day est) and I go weekly (saves about $0.43 a day est); that leaves about $20 a month est. Same ask as 0000, now one day away.
 0000. NEW 2026-12-24: end the stub burn on Dec 26 when the trial ends: switch off Ledger, Echo, Muse and Tinker (12 stubs a day, about $0.60 a day est, about $18 a month est), and keep only the daily check; Penny weekly. Kylar's tap in the scheduled tasks list, since auto mode blocks me.
 000. NEW 2026-12-23: Penny weekly instead of daily while PAUSED (this audit found nothing new; saves about $0.43 a day est). Daily check should read only the top 40 lines of changelog.md (now 49 KB; rotate older entries into changelog-archive.md) and grep, not open, kalshi-ai.md (63 KB). If Kylar wants to cut the idle stubs too, switching off the four tasks saves about $0.60 a day est, but only matters if the trial runs past Dec 26.

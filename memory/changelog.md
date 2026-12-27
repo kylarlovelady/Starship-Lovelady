@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-26 20:11 Penny audit 7: est $38.85, still PAUSED
+- Where: crew/vault.md, crew/quartermaster.md, brief.md (banner). 11 paused stubs, 1 daily check and this run since last audit; no agent pushes. Disable not retried (refused four times before). Real cost NOT CONFIRMED. Status: pushed.
+
 ## 2026-12-26 06:19 Daily check (Captain)
 - Where: brief.md, projects.md, changelog.md. Pi still silent about 156 h (last sync 12-19 18:30, cause NOT CONFIRMED); no commits since the 12-25 20:12 Penny audit, inbox had nothing new to file (queue jobs 218 to 226 still no results), crew still PAUSED. ElevenLabs renewal (today) and Seeed Dec 27 cutoff flagged. No Pi or Kalshi action taken. Status: pushed.
 
