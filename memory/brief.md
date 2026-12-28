@@ -1,15 +1,15 @@
-# Morning brief, Sun 2026-12-27 (written by the daily check, 6:19 am Central)
+# Morning brief, Mon 2026-12-28 (written by the daily check, 6:19 am Central)
 > **MONEY STOP (Penny, Dec 27 8:11 pm):** estimate is about $41.10 (NOT CONFIRMED), past the $25 cutoff. The crew is PAUSED in memory/crew/vault.md. I could not switch their scheduled tasks off (auto mode refused five times). To really stop them, turn off Ledger, Echo, Muse, Tinker and the Sunday Kalshi scout in your scheduled tasks list, or say "pause the crew" in a live chat. Also send your Settings, Usage dollar figure.
 
 ## What happened since yesterday
-- **The Pi is still silent: about 180 hours (7.5 days).** Its last report was Sat Dec 19, about 6:30 pm Central (normal is every 30 minutes). Last good snapshot: all services running, 46.6 C, disk 14%. Cause NOT CONFIRMED (power, Wi-Fi or the sync job). I cannot reach the Pi from here and ran nothing on it.
-- Nothing new came in: the only commit since yesterday morning is last night's money audit. No Kalshi results, no Jarvis notes. Queue jobs 218 to 226 still have no results. Nothing in the inbox needed filing.
+- **The Pi is still silent: about 204 hours (8.5 days).** Its last report was Sat Dec 19, about 6:30 pm Central (normal is every 30 minutes). Last good snapshot: all services running, 46.6 C, disk 14%. Cause NOT CONFIRMED (power, Wi-Fi or the sync job). I cannot reach the Pi from here and ran nothing on it.
+- Nothing new came in: no commits since last night's money audit (Dec 27, 8:12 pm). No Kalshi results, no Jarvis notes. Queue jobs 218 to 226 still have no results. Nothing in the inbox needed filing.
 - The crew pause is holding. Live trading stays OFF.
 
 ## What is broken or needs a look
 - Pi silent 7.5 days. Everything that needs the Pi (Jarvis, Kalshi judging, the Hub) is stalled until it is back.
-- ElevenLabs renewed or lapsed yesterday (Dec 26). I cannot see the account, so I do not know which. Tell me what you decided.
-- Seeed holiday shipping cutoff is about today (from Tinker's 12-21 note, NOT CONFIRMED since): if the mic order is still open, check it.
+- ElevenLabs renewed or lapsed Dec 26. I cannot see the account, so I do not know which. Tell me what you decided.
+- Seeed holiday cutoff (Dec 27, from Tinker's 12-21 note, NOT CONFIRMED) has passed: if the mic order is still open, check it.
 - Waiting on you (over 3 days): Kalshi API key (on hold), KDP re-upload of 4 covers (48 days), KDP pink choice (35 days), kitchen screen Pi (46 days).
 - Safety: the F-250 pitman arm needs torquing before you drive it.
 
