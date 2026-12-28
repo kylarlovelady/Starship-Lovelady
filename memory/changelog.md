@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+
+## 2026-12-27 18:20 Echo run 14: skipped, crew PAUSED
+- Where: changelog.md only. Read crew/vault.md: STATUS is PAUSED (Penny, 12-21), so I did no Jarvis work and touched no Pi, voice/ or ha/ files. Pi still silent since 12-19 18:30. Status: pushed.
 ## 2026-12-27 12:40 Kalshi scout run
 - Where: kalshi-research.md (new 2026-12-27 Scout log at the end), changelog.md. 9 new public pages read; no new verified after-fee edge found; main new item is a rolling 60 s 0.3% move trigger with cooldown (test idea for v_lag100) and a maker-fill logging idea. No trading code touched, live mode untouched. Status: pushed.
 
