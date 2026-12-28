@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-28 16:24 Tinker run: skipped, crew PAUSED
+- Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $41.10, NOT CONFIRMED), so I did no hardware research, no price checks and no buy-list or inventory changes. Nothing bought. Status: pushed.
+
 ## 2026-12-28 16:16 Ledger run: skipped, crew PAUSED
 - Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $41.10, NOT CONFIRMED), so I did no Kalshi work, no queue script, no sim.py change. Live trading stays OFF. Status: pushed.
 
