@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-27 20:11 Penny audit 8: est $41.10, still PAUSED
+- Where: crew/vault.md, crew/quartermaster.md, brief.md (banner). 11 paused stubs, 1 daily check, 1 full Kalshi scout run and this run since last audit; no agent real work. Disable refused a fifth time by auto mode, not retried. Real cost NOT CONFIRMED. Status: pushed.
+
 
 ## 2026-12-27 18:20 Echo run 14: skipped, crew PAUSED
 - Where: changelog.md only. Read crew/vault.md: STATUS is PAUSED (Penny, 12-21), so I did no Jarvis work and touched no Pi, voice/ or ha/ files. Pi still silent since 12-19 18:30. Status: pushed.
