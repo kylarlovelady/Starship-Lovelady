@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-28 06:21 Echo run 15: skipped, crew PAUSED
+- Where: changelog.md only. crew/vault.md still says STATUS PAUSED (Penny, 12-21; est $41.10, NOT CONFIRMED), so I did no Jarvis work and touched no Pi, voice/ or ha/ files. Pi still silent since 12-19 18:30. Status: pushed.
+
 ## 2026-12-28 06:19 Daily check (Captain)
 - Where: brief.md, projects.md, changelog.md. Pi still silent about 204 h (last sync 12-19 18:30, cause NOT CONFIRMED); no commits since the 12-27 20:12 Penny audit, inbox had nothing new to file, no todo items due, crew still PAUSED (est $41.10, NOT CONFIRMED). Seeed Dec 27 cutoff now passed, flagged. No Pi or Kalshi action taken. Status: pushed.
 
