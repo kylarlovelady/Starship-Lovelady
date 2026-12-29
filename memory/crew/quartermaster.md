@@ -8,11 +8,12 @@ Audit cost and efficiency of everything: (1) maintain memory/crew/vault.md (runs
 ## Checklist (check each run; update the date when you actually researched it)
 - Claude usage page figure from Kylar: not yet given (asked 2026-12-19)
 - ElevenLabs and Whisper spend: unknown
-- Scheduler runs per agent: count each audit (last done 2026-12-27 20:11; list_triggers gives only the last run, so count changelog run numbers too)
+- Scheduler runs per agent: count each audit (last done 2026-12-28 20:11; list_triggers gives only the last run, so count changelog run numbers too)
 
 ## Board
 ### Done
 ### Looked into
+- 2026-12-28: audit 9. Est $42.80 (up $1.70 in 24 h): 12 PAUSED stubs (about 12 to 20 s each), 1 daily check, this run; no agent work, no pushes except stub changelog lines. No scout today (Sundays). I did not retry update_trigger enabled=false (auto mode refused five times). Pi still silent. Savings idea 4 (new): the stubs also push a changelog line each, so changelog.md grows about 2 KB a day (now 55 KB) and every agent reads it; once the tasks are off, rotate it.
 - 2026-12-27: audit 8. Est $41.10 (up $2.25 in 24 h): 11 PAUSED stubs (about 10 to 20 s each), 1 daily check, this run, and the Sunday Kalshi scout, which ran a full 86 s run with the Pi silent (it has no vault check). No agent real work. Tried update_trigger enabled=false on Ledger once; auto mode refused a fifth time, so I did not try the others.
 - 2026-12-26: audit 7. Est $38.85 (up $1.65 in 24 h): 11 PAUSED stubs (about 11 to 16 s each), 1 daily check, this run; no agent pushed. Trial day is over. I did not retry update_trigger enabled=false (auto mode refused it four times); the six tasks are still enabled in the scheduler list and the stubs keep costing. Pi still silent 156 h per brief.
 - 2026-12-25: audit 6. Est $37.20 (up $1.70 in 24 h): 12 PAUSED stubs (about 15 s each), 1 daily check, this run; no agent pushed. Tried update_trigger enabled=false on Ledger once; auto mode refused a fourth time, so I did not try the others. Trial ends Dec 26, about $38.90 est by then. Pi still silent per brief.
@@ -22,6 +23,7 @@ Audit cost and efficiency of everything: (1) maintain memory/crew/vault.md (runs
 - 2026-12-20: audit 2. Est $23.00 so far (Ledger 11 runs, Echo 9, Muse 4, Tinker 6, Penny 2, daily 2, scout 1), about $8.50/day, about $255/month est. Under $25 so no pause, but the line is passed about 6 am Dec 21, before my next run, so I asked the 6:17 am daily check to re-add and pause if needed (vault.md). Kylar's usage figure still not given.
 - 2026-12-19: first audit. Est $14.50 so far, about $7.90/day, about $237/month est. Logged in vault.md. No pause yet.
 ### Proposed
+00000000. NEW 2026-12-28, same ask, one line: in your scheduled tasks list switch off Ledger, Echo, Muse, Tinker and the Kalshi scout, and move Penny to weekly. That alone takes the idle bill from about $52 to about $21 a month est. Auto mode blocks me, so only your tap works.
 0000000. NEW 2026-12-27: the scout is the one task that still does full paid work while the Pi is silent (about $0.60 est a week). Switch it off until the Pi is back, along with Ledger, Echo, Muse, Tinker; Penny weekly. Also rotate changelog.md (now 52 KB) into changelog-archive.md so the daily check and Penny read less. Your tap; auto mode blocks me.
 000000. NEW 2026-12-26, trial is over so this is the decision: switch off Ledger, Echo, Muse, Tinker (saves about $0.55 a day est, about $17 a month est) and move Penny to weekly (about $0.43 a day est). Your tap in the scheduled tasks list; I cannot do it. Also the Kalshi scout fires Sunday Dec 27 at 12:38 pm and would cost a full run (about $0.60 est) with the Pi silent and no vault check in its prompt: switch it off too unless you want it.
 00000. NEW 2026-12-25: after the trial ends tomorrow, the only paid-for activity left is stubs, a daily check and me. Cheapest plan: Kylar switches off Ledger, Echo, Muse, Tinker (about $0.60 a day est) and I go weekly (saves about $0.43 a day est); that leaves about $20 a month est. Same ask as 0000, now one day away.
