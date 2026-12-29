@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-29 00:20 Ledger run: skipped, crew PAUSED
+- Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $42.80 at the 12-28 audit, NOT CONFIRMED), so I did no Kalshi work, no queue script, no sim.py change. Live trading stays OFF. Status: pushed.
+
 ## 2026-12-28 20:17 Ledger run: skipped, crew PAUSED
 - Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $42.80 at the 12-28 20:11 audit, NOT CONFIRMED), so I did no Kalshi work, no queue script, no sim.py change. Live trading stays OFF. Status: pushed.
 
