@@ -1,5 +1,8 @@
 # Changelog: what Claude did (newest first)
 
+## 2026-12-28 20:17 Ledger run: skipped, crew PAUSED
+- Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $42.80 at the 12-28 20:11 audit, NOT CONFIRMED), so I did no Kalshi work, no queue script, no sim.py change. Live trading stays OFF. Status: pushed.
+
 ## 2026-12-28 20:11 Penny audit 9: est $42.80, still PAUSED
 - Where: crew/vault.md (row, update line, projection), crew/quartermaster.md board, brief.md banner. Est up $1.70 in 24 h from 12 PAUSED stubs, the daily check and this run; no agent work. Disable of the crew's scheduled tasks not retried (refused five times by auto mode); Kylar must switch them off. Real cost NOT CONFIRMED. Status: pushed.
 
