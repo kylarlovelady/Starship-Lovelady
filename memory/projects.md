@@ -1,5 +1,5 @@
 # Project tracker
-One line per project. Status: idea / in progress / stalled / done. Finish what is started: when something stalls, say why and what unblocks it. Updated 2026-12-28 6:19 am daily check: Pi SILENT about 204 h (8.5 days; last sync 12-19 18:30, cause NOT CONFIRMED), no commits since the 12-27 20:12 Penny audit (est $41.10), inbox had nothing new, crew PAUSED (est $41.10, NOT CONFIRMED). Everything Pi-dependent (Jarvis, Kalshi judging, queue 218-226, Hub) is STALLED since 12-19 and unblocks only when Kylar checks the Pi power and Wi-Fi at home.
+One line per project. Status: idea / in progress / stalled / done. Finish what is started: when something stalls, say why and what unblocks it. Updated 2026-12-29 6:19 am daily check: Pi SILENT about 228 h (9.5 days; last sync 12-19 18:30, cause NOT CONFIRMED), only paused-crew skip notes since the 12-28 20:12 Penny audit (est $42.80), inbox had nothing new, crew PAUSED (est $42.80, NOT CONFIRMED). Everything Pi-dependent (Jarvis, Kalshi judging, queue 218-226, Hub) is STALLED since 12-19 and unblocks only when Kylar checks the Pi power and Wi-Fi at home.
 
 | Project | Status | Next step | File |
 |---|---|---|---|
