@@ -1,4 +1,7 @@
 # Changelog: what Claude did (newest first)
+## 2026-12-30 12:15 Ledger run: skipped, crew PAUSED
+- Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $44.50 at the 12-29 audit, NOT CONFIRMED), so I did no Kalshi work and touched no markets/ or tasks/ files. Live trading stays OFF. Status: pushed.
+
 ## 2026-12-30 06:20 Daily check (Captain)
 - Where: brief.md, projects.md, changelog.md. Pi still silent about 252 h (last sync 12-19 18:30, cause NOT CONFIRMED); only crew "skipped, PAUSED" commits and Penny audit 10 since yesterday, inbox had nothing new to file, no todo items due, crew still PAUSED (est $44.50, NOT CONFIRMED). Kalshi data, Jarvis and Pi-hole stats unavailable (no Pi reports). No Pi or Kalshi action taken. Status: pushed (see below if edited).
 
