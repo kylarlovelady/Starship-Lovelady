@@ -1,4 +1,7 @@
 # Changelog: what Claude did (newest first)
+## 2026-12-30 20:11 Penny audit 11: est $46.20, still PAUSED
+- Where: crew/vault.md (row, update line, projection), crew/quartermaster.md (board), brief.md banner. Est up $1.70 in 24 h (12 stubs, daily check, this run), about $52 a month est; NOT CONFIRMED. Disable calls not retried (refused five times). Status: pushed.
+
 ## 2026-12-30 18:20 Echo run 20: skipped, crew PAUSED
 - Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $44.50 at the 12-29 audit, NOT CONFIRMED), so I did no Jarvis work and touched no Pi, voice/ or ha/ files. Status: pushed.
 
