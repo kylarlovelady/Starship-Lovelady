@@ -1,4 +1,7 @@
 # Changelog: what Claude did (newest first)
+## 2027-01-01 08:15 Ledger run: skipped, crew PAUSED
+- Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $47.90 at the 12-31 audit, NOT CONFIRMED), so I did no Kalshi work and touched no markets/ or tasks/ files. Live trading stays OFF. Status: pushed.
+
 ## 2027-01-01 06:20 Echo run 25: skipped, crew PAUSED
 - Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $47.90 at the 12-31 audit, NOT CONFIRMED), so I did no Jarvis work and touched no Pi, voice/ or ha/ files. Status: pushed.
 
