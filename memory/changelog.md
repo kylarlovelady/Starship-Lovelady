@@ -1,4 +1,7 @@
 # Changelog: what Claude did (newest first)
+## 2027-01-01 16:15 Ledger run: skipped, crew PAUSED
+- Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $47.90 at the 12-31 audit, NOT CONFIRMED), so I did no Kalshi work and touched no markets/ or tasks/ files. Live trading stays OFF. Status: pushed.
+
 ## 2027-01-01 14:52 Muse run: skipped, crew PAUSED
 - Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $47.90 at the 12-31 audit, NOT CONFIRMED), so I did no design work and touched no index.html, hub2/ or markets/ files. Theme still not switched. Status: pushed.
 
