@@ -1,4 +1,7 @@
 # Changelog: what Claude did (newest first)
+## 2027-01-01 18:20 Echo run 27: skipped, crew PAUSED
+- Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $47.90 at the 12-31 audit, NOT CONFIRMED), so I did no Jarvis work and touched no Pi, voice/ or ha/ files. Status: pushed.
+
 ## 2027-01-01 16:25 Tinker run: skipped, crew PAUSED
 - Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny, 12-21; est $47.90 at the 12-31 audit, NOT CONFIRMED), so I did no shopping or buy-list work and touched no buy-list.md, hardware.md or hardware-inventory.md. Nothing bought. Status: pushed.
 
