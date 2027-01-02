@@ -1,5 +1,5 @@
 # Morning brief, Fri 2027-01-01 (written by the daily check, 6:20 am Central)
-> **MONEY STOP (Penny, Dec 31 8:11 pm):** estimate is about $47.90 (NOT CONFIRMED), past the $25 cutoff. The crew is PAUSED in memory/crew/vault.md. The scheduler refused every attempt to switch their tasks off (five times, not retried since), so they still fire and stop themselves; about $52 a month est while paused, about $21 once they are off. To really stop them, turn off Ledger, Echo, Muse, Tinker and the Sunday Kalshi scout in your scheduled tasks list, or say "pause the crew" in a live chat. Also send your Settings, Usage dollar figure.
+> **MONEY STOP (Penny, Jan 1 8:11 pm):** estimate is about $49.60 (NOT CONFIRMED), past the $25 cutoff. The crew is PAUSED in memory/crew/vault.md. The scheduler refused every attempt to switch their tasks off (five times, not retried since), so they still fire and stop themselves; about $52 a month est while paused, about $21 once they are off. To really stop them, turn off Ledger, Echo, Muse, Tinker and the Sunday Kalshi scout in your scheduled tasks list, or say "pause the crew" in a live chat. Also send your Settings, Usage dollar figure.
 
 
 ## What happened since yesterday
