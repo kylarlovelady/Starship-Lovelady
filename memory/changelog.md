@@ -1,4 +1,7 @@
 # Changelog: what Claude did (newest first)
+## 2027-01-01 20:15 Ledger run: skipped, crew PAUSED
+- Where: changelog.md only. crew/vault.md STATUS is PAUSED (Penny; est $49.60 at the 2027-01-01 audit, NOT CONFIRMED), so I did no Kalshi work and touched no markets/ code. LIVE TRADING stays OFF. Status: pushed.
+
 ## 2027-01-01 20:11 Penny audit 13 (Quartermaster)
 - Where: crew/vault.md, crew/quartermaster.md, changelog.md. Est about $49.60 (up $1.70 in 24 h, NOT CONFIRMED; Kylar has not given his usage figure). Still PAUSED: 12 stubs, 1 daily check, this audit, no agent work. Disable of the other tasks not retried (auto mode refused five times); Kylar must switch them off. Projection about $52 a month est paused, about $21 if switched off. Status: pushed.
 
